@@ -62,7 +62,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 1.5 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 1.6 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>
 {
 // ---------- texts ----------
@@ -142,28 +142,49 @@ function colM(d,pos,sx,sy,sz){let ref=Math.abs(d[2])<.9?[0,0,1]:[1,0,0];const x=
 function limb(A,B,r,c,o){const d=sub(B,A),L=Math.hypot(...d),mid=[(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2];return Object.assign({m:'cyl',p:mid,M:colM(nrm(d),mid,2*r,L,2*r),c:C(c),s:[2*r,L,2*r]},o||{})}
 function ball(Cn,r,c,o){return Object.assign({m:'sph',p:Cn,M:mul(T(...Cn),S(2*r,2*r,2*r)),c:C(c),s:[2*r,2*r,2*r]},o||{})}
 const HG=(pv,ax,max)=>({pv,ax,max,a:0,t:0});
+
+// ---- human rig ----
+const va=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],vs=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],vm=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],vl=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u];
+function frame(x,y,z,p){const m=I();m[0]=x[0];m[1]=x[1];m[2]=x[2];m[4]=y[0];m[5]=y[1];m[6]=y[2];m[8]=z[0];m[9]=z[1];m[10]=z[2];m[12]=p[0];m[13]=p[1];m[14]=p[2];return m}
+function setLimb(p,A,B,r){const d=sub(B,A),L=Math.hypot(...d)||1e-4;p.M=colM(vs(d,1/L),vm(A,B),2*r,L,2*r)}
+function setBall(p,c,r){p.M=mul(T(...c),S(2*r,2*r,2*r))}
+function ik(S0,H,a,b,pole){const d=sub(H,S0);let L=Math.hypot(...d)||1e-4;const dir=vs(d,1/L);L=Math.min(L,a+b-1e-3);const x=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(0,a*a-x*x));const pp=nrm(sub(pole,vs(dir,dot(pole,dir))));return[va(va(S0,vs(dir,x)),vs(pp,h)),va(S0,vs(dir,L))]}
+function human(o){o=o||{};const U=o.u||'#22324a',Pn=o.pn||'#1b2638',K=o.skin||'#e3a27c',B='#111111',k=o.k||1,mk=(c,m)=>P(m||'cyl',[0,0,0],[1,1,1],c);
+ const h={k,head:mk(K,'sph'),neckp:mk(K),torso:mk(U,'box'),pelv:mk(Pn,'box'),belt:mk(B,'box'),uaL:mk(U),faL:mk(U),hdL:mk(K,'sph'),uaR:mk(U),faR:mk(U),hdR:mk(K,'sph'),shL:mk(U,'sph'),shR:mk(U,'sph'),
+  thL:mk(Pn),snL:mk(Pn),knL:mk(Pn,'sph'),thR:mk(Pn),snR:mk(Pn),knR:mk(Pn,'sph'),ftL:mk(B,'box'),ftR:mk(B,'box')};
+ if(!o.civil){h.cap=mk(Pn);h.brim=mk(Pn,'box');h.badge=mk('#c9a227','box');h.lbF=P('quad',[0,0,0],[1,1,1],'#ffffff',{tex:'sec'});h.lbB=P('quad',[0,0,0],[1,1,1],'#ffffff',{tex:'sec'})}
+ h.parts=Object.keys(h).filter(q=>h[q]&&h[q].m).map(q=>h[q]);return h}
+function pose(h,J){const k=h.k,up=nrm(sub(J.neck,J.pel)),lat=nrm(J.lat),f=nrm(crs(lat,up)),tl=Math.hypot(...sub(J.neck,J.pel)),tc=vm(J.pel,J.neck);
+ h.torso.M=frame(vs(lat,.34*k),vs(up,tl),vs(f,.2*k),tc);h.pelv.M=frame(vs(lat,.32*k),vs(up,.13*k),vs(f,.2*k),J.pel);h.belt.M=frame(vs(lat,.325*k),vs(up,.03*k),vs(f,.205*k),va(J.pel,vs(up,.06*k)));
+ const hu=J.hup?nrm(J.hup):up,hd=va(J.neck,vs(hu,.15*k));h.head.M=frame(vs(lat,.19*k),vs(hu,.22*k),vs(f,.2*k),hd);setLimb(h.neckp,J.neck,va(J.neck,vs(hu,.07*k)),.042*k);
+ if(h.cap){const hf=nrm(crs(lat,hu));h.cap.M=frame(vs(lat,.205*k),vs(hu,.07*k),vs(hf,.205*k),va(hd,vs(hu,.075*k)));h.brim.M=frame(vs(lat,.17*k),vs(hu,.012*k),vs(hf,.1*k),va(va(hd,vs(hu,.05*k)),vs(hf,.12*k)));
+  const lp=va(tc,vs(up,.08*k));h.lbF.M=frame(vs(crs(up,f),.28*k),vs(up,.07*k),f,va(lp,vs(f,.102*k)));h.lbB.M=frame(vs(crs(up,vs(f,-1)),.28*k),vs(up,.07*k),vs(f,-1),va(lp,vs(f,-.102*k)));
+  h.badge.M=frame(vs(lat,.05*k),vs(up,.05*k),vs(f,.01*k),va(va(J.neck,vs(up,-.08*k)),va(vs(lat,.1*k),vs(f,.1*k))))}
+ [['L',1],['R',-1]].forEach(([q,sg])=>{const sh=va(va(J.neck,vs(up,-.04*k)),vs(lat,.18*k*sg)),pole=J['ep'+q]||va(va(vs(f,-.6),vs(up,-.6)),vs(lat,.35*sg));
+  const[E,H]=ik(sh,J['h'+q],.27*k,.26*k,pole);setBall(h['sh'+q],sh,.055*k);setLimb(h['ua'+q],sh,E,.046*k);setLimb(h['fa'+q],E,H,.04*k);setBall(h['hd'+q],H,.043*k);
+  const hip=va(va(J.pel,vs(up,-.03*k)),vs(lat,.09*k*sg)),ft=J['f'+q];let K=J['k'+q],F=ft;if(!K){const r=ik(hip,ft,.4*k,.39*k,J['kp'+q]||f);K=r[0];F=r[1]}
+  setLimb(h['th'+q],hip,K,.064*k);setBall(h['kn'+q],K,.062*k);setLimb(h['sn'+q],K,F,.056*k);const ff=nrm(J['ff'+q]||[f[0],0,f[2]]),fl=nrm(crs([0,1,0],ff));
+  h['ft'+q].M=frame(vs(fl,.1*k),[0,.075*k,0],vs(ff,.17*k),va(F,va([0,-.01*k,0],vs(ff,.04*k))))})}
 // ---------- scenes ----------
 const C=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
 const P=(m,p,s,c,o={})=>Object.assign({m,p,s,c:C(c)},o);
-function guard(){const U='#22324a',Pn='#1b2638',K='#e3a27c',Sh='#111111';return[
- P('box',[-.45,.71,0],[.2,.42,.36],U),P('box',[-.45,.48,0],[.2,.1,.34],Pn),P('box',[-.45,.535,0],[.205,.03,.345],'#111111'),limb([-.45,.92,0],[-.45,.99,0],.042,K),ball([-.44,1.07,0],.1,K),
- P('cyl',[-.45,1.15,0],[.21,.07,.21],Pn),P('box',[-.33,1.125,0],[.09,.012,.17],Pn),P('box',[-.348,.86,.1],[.004,.05,.05],'#c9a227'),
- ball([-.45,.9,-.19],.055,U),ball([-.45,.9,.19],.055,U),
- limb([-.45,.48,-.1],[-.2,.44,-.1],.062,Pn),limb([-.2,.44,-.1],[-.2,.07,-.1],.055,Pn),ball([-.2,.44,-.1],.06,Pn),P('box',[-.15,.035,-.1],[.16,.07,.09],Sh),
- limb([-.45,.48,.1],[-.43,.07,.12],.062,Pn),limb([-.43,.07,.12],[-.72,.06,.12],.055,Pn),ball([-.43,.07,.12],.06,Pn),P('box',[-.78,.045,.12],[.08,.09,.09],Sh),
- limb([-.45,.9,-.19],[-.33,.71,-.15],.046,U),limb([-.33,.71,-.15],[-.22,.575,-.02],.04,U),ball([-.21,.565,-.01],.042,K),
- limb([-.45,.9,.19],[-.24,.73,.2],.046,U),limb([-.24,.73,.2],[-.1,.535,.05],.04,U),ball([-.09,.525,.04],.042,K),
- P('quad',[-.347,.79,0],[.3,.075,1],'#ffffff',{tex:'sec',r:[0,Math.PI/2,0]}),P('quad',[-.553,.79,0],[.3,.075,1],'#ffffff',{tex:'sec',r:[0,-Math.PI/2,0]})]}
+let gd,rs,wk;
+function fireRig(now,dt){const G=FX.G,sw=FX.spray&&!FX.out?(FX.sweep?-Math.sin(now*5)*.22:0):(FX.out?.12:0);FX.sq+=((FX.spray&&!FX.out?.16:0)-FX.sq)*Math.min(1,dt*8);FX.rc=Math.max(0,FX.rc-dt*1.5);
+ G.na=(G.na||0)+(sw-(G.na||0))*Math.min(1,dt*12);const dn=FX.out?.35:0;G.nd=(G.nd||0)+(dn-(G.nd||0))*Math.min(1,dt*3);
+ const pv=[-.22,.47,0],pv2=[-.29,.53,0];G.noz=mul(T(...pv),mul(RY(G.na),mul(RZ(-G.nd),T(-pv[0],-pv[1],-pv[2]))));G.hdl=mul(T(...pv2),mul(RZ(-FX.sq),T(-pv2[0],-pv2[1],-pv2[2])));
+ const br=.006*Math.sin(now*1.7),rc=FX.rc*Math.sin(FX.rc*20)*.02,tw=G.na*.35;
+ pose(gd,{pel:[-.46-rc,.5+br*.3,0],neck:[-.44-rc*1.5,.92+br,tw*.08],lat:[-Math.sin(tw),0,-Math.cos(tw)],hup:[.12+(FX.out?-.1:0),1,0],
+  hL:tp(G.hdl,[-.2,.56,-.012]),hR:tp(G.noz,[-.11,.51,.03]),kL:[-.2,.44,-.1],fL:[-.2,.07,-.1],ffL:[1,0,0],kR:[-.43,.07,.12],fR:[-.72,.07,.12],ffR:[-1,0,0],epL:[0,-1,-.6],epR:[0,-1,.8]})}
 function sceneFire(){const parts=[
- P('cyl',[-.25,.22,0],[.16,.44,.16],'#d42a22',{n:'body',ext:1}),P('cyl',[-.25,.47,0],[.07,.06,.07],'#222222',{ext:1}),P('box',[-.21,.53,0],[.16,.025,.05],'#1b1b1b',{n:'handle',pick:.06}),
- P('cyl',[-.33,.5,.04],[.045,.014,.045],'#f2c200',{n:'pin',pick:.05,r:[Math.PI/2,0,0]}),P('cyl',[-.15,.47,0],[.022,.18,.022],'#111111',{r:[0,0,-1.1],hose:1,ext:1}),P('cyl',[-.07,.505,0],[.035,.05,.035],'#2a2a2a',{r:[0,0,-1.3],nozzle:1,ext:1}),
+ P('cyl',[-.25,.22,0],[.16,.44,.16],'#d42a22',{n:'body',ext:1}),P('cyl',[-.25,.47,0],[.07,.06,.07],'#222222',{ext:1}),P('box',[-.21,.53,0],[.16,.025,.05],'#1b1b1b',{n:'handle',pick:.06,grp:'hdl'}),
+ P('cyl',[-.33,.5,.04],[.045,.014,.045],'#f2c200',{n:'pin',pick:.05,r:[Math.PI/2,0,0]}),P('cyl',[-.15,.47,0],[.022,.18,.022],'#111111',{r:[0,0,-1.1],hose:1,ext:1,grp:'noz'}),P('cyl',[-.07,.505,0],[.035,.05,.035],'#2a2a2a',{r:[0,0,-1.3],nozzle:1,ext:1,grp:'noz'}),
  P('quad',[-.25,.25,.0815],[.115,.145,1],'#ffffff',{tex:'ext',ext:1}),P('cyl',[-.19,.495,.03],[.03,.008,.03],'#e9eef3',{r:[Math.PI/2,0,0]}),
  P('cyl',[.25,.13,0],[.26,.26,.26],'#8b939c',{n:'base',pick:.15}),P('cyl',[.25,.265,0],[.25,.01,.25],'#2a2e34'),
  P('cone',[.25,.40,0],[.22,.28,.22],'#ff7a1a',{n:'flame',pick:.13,fl:1}),P('cone',[.25,.36,0],[.14,.2,.14],'#ffcf3a',{n:'flame2',fl:1,e:1}),P('cone',[.3,.46,.03],[.08,.18,.08],'#e6261f',{n:'flame3',fl:1}),
- ...guard()];
- return{parts,steps:[{n:'pin',fr:'L\'agent tient un extincteur à poudre ABC (feux de solides, liquides et gaz). Retirez la goupille (touchez l\'anneau jaune).',en:'The officer holds an ABC powder extinguisher (fires of solids, liquids and gases). Pull the pin (tap the yellow ring).'},{n:'base',fr:'Visez la base des flammes (touchez le bas du feu, au niveau de la poubelle).',en:'Aim at the base of the flames (tap the bottom of the fire, at the bin).'},{n:'handle',fr:'Appuyez sur la poignée (touchez la poignée noire).',en:'Squeeze the handle (tap the black handle).'},{n:'base',fr:'Balayez de gauche à droite à la base : touchez encore la base du feu.',en:'Sweep from side to side at the base: tap the base of the fire again.'}],
+ ...(gd=human()).parts];
+ return{parts,rig:fireRig,steps:[{n:'pin',fr:'L\'agent tient un extincteur à poudre ABC (feux de solides, liquides et gaz). Retirez la goupille (touchez l\'anneau jaune).',en:'The officer holds an ABC powder extinguisher (fires of solids, liquids and gases). Pull the pin (tap the yellow ring).'},{n:'base',fr:'Visez la base des flammes (touchez le bas du feu, au niveau de la poubelle).',en:'Aim at the base of the flames (tap the bottom of the fire, at the bin).'},{n:'handle',fr:'Appuyez sur la poignée (touchez la poignée noire).',en:'Squeeze the handle (tap the black handle).'},{n:'base',fr:'Balayez de gauche à droite à la base : touchez encore la base du feu.',en:'Sweep from side to side at the base: tap the base of the fire again.'}],
   hints:{flame:{fr:'Ne visez pas les flammes : visez leur base.',en:'Do not aim at the flames: aim at their base.'},flame2:{fr:'Visez la base, pas les flammes.',en:'Aim at the base, not the flames.'},flame3:{fr:'Visez la base, pas les flammes.',en:'Aim at the base, not the flames.'},body:{fr:'Commencez par la goupille.',en:'Start with the pin.'}},
-  fx:'fire',onStep(k,sc){if(k==1){const pn=sc.parts.find(p=>p.n=='pin');pn.fly=0}if(k==2)FX.aim=1.6;if(k==3){FX.spray=1;FX.kT=.55;sprayOn(true)}if(k==4){FX.sweep=1;FX.kT=0}},center:[-.12,.5,0],radius:1.3}}
+  fx:'fire',onStep(k,sc){if(k==1){const pn=sc.parts.find(p=>p.n=='pin');pn.fly=0}if(k==2)FX.aim=1.6;if(k==3){FX.spray=1;FX.rc=1;FX.kT=.55;sprayOn(true)}if(k==4){FX.sweep=1;FX.kT=0}},center:[-.12,.5,0],radius:1.3}}
 function casualty(){const Sh='#4a6fa5',Pn='#2b2f36',K='#e3a27c',Bt='#111111';return[
  P('box',[-.5,.1,-.33],[.36,.18,.5],Sh,{n:'person',pick:.3,torso:1}),P('box',[-.5,.09,-.02],[.32,.16,.16],Pn),ball([-.5,.11,-.72],.1,K),limb([-.5,.1,-.63],[-.5,.1,-.57],.045,K),
  ball([-.7,.11,-.52],.06,Sh),ball([-.3,.11,-.52],.06,Sh),
@@ -171,15 +192,27 @@ function casualty(){const Sh='#4a6fa5',Pn='#2b2f36',K='#e3a27c',Bt='#111111';ret
  limb([-.42,.08,.05],[-.41,.075,.48],.07,Pn),limb([-.41,.075,.48],[-.4,.065,.88],.055,Pn),P('box',[-.4,.08,.93],[.09,.13,.07],Bt),
  limb([-.7,.11,-.52],[-.74,.08,-.27],.046,Sh),limb([-.74,.08,-.27],[-.75,.065,-.05],.04,K),ball([-.75,.06,-.02],.042,K),
  limb([-.3,.11,-.52],[-.26,.08,-.27],.046,Sh),limb([-.26,.08,-.27],[-.25,.065,-.05],.04,K),ball([-.25,.06,-.02],.042,K)]}
+function aedRig(now,dt){const c=FX.cpr?.5+.5*Math.sin(now*Math.PI*2*1.83):0,tgt=FX.cpr?2:FX.arms;FX.ph+=(tgt-FX.ph)*Math.min(1,dt*4);const u=FX.ph;
+ const per=sc.parts.find(p=>p.torso);if(per)per.s[1]=.18-.035*c*Math.min(1,Math.max(0,u-1));
+ const up0={neck:[-.84,.87,-.4],hL:[-.72,.47,-.5],hR:[-.72,.47,-.3]},up1={neck:[-.85,.88,-.4],hL:[-.8,1.05,-.64],hR:[-.8,1.05,-.16]},cp={neck:[-.58,.74-.035*c,-.4],hL:[-.5,.215-.03*c,-.42],hR:[-.5,.235-.03*c,-.38]};
+ const A=u<=1?up0:up1,B=u<=1?up1:cp,e=u<=1?u:u-1,L=q=>vl(A[q],B[q],e);
+ pose(rs,{pel:[-.88,.45,-.4],neck:L('neck'),lat:[0,0,-1],hL:L('hL'),hR:L('hR'),kL:[-.73,.07,-.5],fL:[-1.08,.05,-.5],ffL:[-1,0,0],kR:[-.73,.07,-.3],fR:[-1.08,.05,-.3],ffR:[-1,0,0],hup:[.15,1,0]})}
 function sceneAED(){const parts=[
  P('box',[.15,.14,0],[.34,.28,.12],'#1d9a4f',{n:'case',pick:.12}),P('box',[.15,.18,.061],[.2,.09,.004],'#e9fff1'),P('box',[.13,.18,.064],[.03,.06,.004],'#e6261f'),P('box',[.13,.18,.064],[.06,.025,.004],'#e6261f'),P('quad',[.15,.255,.0605],[.13,.04,1],'#ffffff',{tex:'aed'}),
  P('cyl',[.05,.07,.065],[.05,.012,.05],'#2ee07a',{n:'power',pick:.045,r:[Math.PI/2,0,0]}),P('cyl',[.25,.07,.065],[.055,.012,.055],'#ff8a00',{n:'shock',pick:.045,r:[Math.PI/2,0,0]}),
  P('box',[.47,.02,.05],[.1,.01,.12],'#f4f1e8',{n:'pads',pick:.1,pad:1}),P('box',[.47,.035,.17],[.1,.01,.12],'#f4f1e8',{n:'pads',pick:.1,pad:2}),
- ...casualty()];
- return{parts,steps:[{n:'power',fr:'Allumez l\'AED (bouton vert).',en:'Switch on the AED (green button).'},{n:'pads',fr:'Dégagez la poitrine et posez les deux électrodes en diagonale : sous la clavicule droite et sur le côté gauche, sous l\'aisselle (touchez les électrodes).',en:'Bare the chest and place both pads diagonally: below the right collarbone and on the left side, below the armpit (tap the pads).'},{n:'person',fr:'« Analyse en cours, ne touchez pas la victime » : vérifiez que personne ne la touche (touchez la victime).',en:'"Analysing, do not touch the casualty": make sure nobody touches them (tap the casualty).'},{n:'shock',fr:'« Choc recommandé » : appuyez sur le bouton orange, puis reprenez la RCP.',en:'"Shock advised": press the orange button, then restart CPR.'}],
+ ...casualty(),...(rs=human()).parts];
+ return{parts,rig:aedRig,steps:[{n:'power',fr:'Allumez l\'AED (bouton vert).',en:'Switch on the AED (green button).'},{n:'pads',fr:'Dégagez la poitrine et posez les deux électrodes en diagonale : sous la clavicule droite et sur le côté gauche, sous l\'aisselle (touchez les électrodes).',en:'Bare the chest and place both pads diagonally: below the right collarbone and on the left side, below the armpit (tap the pads).'},{n:'person',fr:'« Analyse en cours, ne touchez pas la victime » : vérifiez que personne ne la touche (touchez la victime).',en:'"Analysing, do not touch the casualty": make sure nobody touches them (tap the casualty).'},{n:'shock',fr:'« Choc recommandé » : appuyez sur le bouton orange, puis reprenez la RCP.',en:'"Shock advised": press the orange button, then restart CPR.'}],
   hints:{shock:{fr:'Pas encore : suivez l\'ordre des instructions de l\'AED.',en:'Not yet: follow the AED instructions in order.'},case:{fr:'Touchez les boutons ou les électrodes.',en:'Tap the buttons or the pads.'}},
-  fx:'aed',onStep(k,sc){if(k==2){sc.parts.forEach(p=>{if(p.pad==1){p.p=[-.61,.195,-.47];p.s=[.1,.008,.12]}if(p.pad==2){p.p=[-.35,.195,-.25];p.s=[.1,.008,.12]}if(p.torso)p.c=C('#e3a27c')})}
-   const V=VOX[lang];if(k==1){sc.parts.find(p=>p.n=='power').blink=1;say(V[0])}if(k==2)say(V[1]);if(k==3){sc.parts.find(p=>p.n=='shock').blink=1;say(V[2])}if(k==4){sc.parts.find(p=>p.n=='shock').blink=0;FX.flash=.35;FX.jolt=.5;zap();setTimeout(()=>say(V[3]),700)}},center:[-.15,.15,-.15],radius:1.2}}
+  fx:'aed',onStep(k,sc){if(k==2){FX.arms=1;sc.parts.forEach(p=>{if(p.pad==1){p.from=p.p.slice();p.to=[-.61,.195,-.47];p.tt=0;p.s=[.1,.008,.12]}if(p.pad==2){p.from=p.p.slice();p.to=[-.35,.195,-.25];p.tt=-.3;p.s=[.1,.008,.12]}if(p.torso)p.c=C('#e3a27c')})}
+   const V=VOX[lang];if(k==1){sc.parts.find(p=>p.n=='power').blink=1;say(V[0])}if(k==2)say(V[1]);if(k==3){sc.parts.find(p=>p.n=='shock').blink=1;say(V[2])}if(k==4){sc.parts.find(p=>p.n=='shock').blink=0;FX.flash=.35;FX.jolt=.5;zap();setTimeout(()=>{say(V[3]);FX.cpr=1},900)}},center:[-.15,.15,-.15],radius:1.2}}
+function vehRig(now,dt){const k=.27,stop=FX.halo>0;if(!stop){FX.th+=dt*.32;FX.ph+=dt*6.2}const a=.55,b=.78,th=FX.th,pos=[a*Math.cos(th),0,b*Math.sin(th)],f=nrm([-a*Math.sin(th),0,b*Math.cos(th)]),lat=crs([0,1,0],f),sp=stop?0:1,ph=FX.ph;
+ const pel=[pos[0],.8*k+.012*k*Math.abs(Math.sin(ph))*sp,pos[2]],neck=va(pel,[0,.42*k,0]),car=[pos[0]*.3,.14,pos[2]*.35],pk=sc.parts.find(p=>p.n=='pkg'),aim=stop?pk.p:car;
+ const leg=(sg,ph2)=>{const hip=va(pel,vs(lat,.09*k*sg));return va([hip[0],.035*k,hip[2]],va(vs(f,.16*k*Math.sin(ph2)*sp),[0,.06*k*Math.max(0,Math.cos(ph2))*sp,0]))};
+ const shR=va(va(neck,[0,-.04*k,0]),vs(lat,-.18*k)),dR=nrm(sub(aim,shR)),hR=va(shR,vs(dR,.42*k)),hL=stop?va(va(neck,[0,.12*k,0]),va(vs(lat,.09*k),vs(f,.03*k))):va(va(neck,[0,-.5*k,0]),va(vs(lat,.2*k),vs(f,-.12*k*Math.sin(ph)*sp)));
+ pose(wk,{pel,neck,lat,hL,hR,fL:leg(1,ph),fR:leg(-1,ph+Math.PI),kpL:f,kpR:f,epL:stop?[0,-1,0]:undefined});
+ const tc=sc.parts.find(p=>p.torch),bm=sc.parts.find(p=>p.beam),tip=va(hR,vs(dR,.05*k)),dd=sub(aim,tip),L=Math.hypot(...dd)*.95;
+ tc.M=colM(dR,va(hR,vs(dR,.02*k)),.035*k,.14*k,.035*k);bm.M=colM(vs(nrm(dd),-1),va(tip,vs(dd,.475)),.16,L,.16)}
 function sceneVeh(){const W='#15181c',B='#3c6fae',G='#cfe3f7',IN='#2b2f36';
  const spots=[{p:[0,.05,.47],in:null},{p:[.08,.215,-.36],in:'trunk'},{p:[-.07,.245,.33],in:'hood'},{p:[.08,.245,-.15],in:'cabin'},{p:[-.235,.05,-.02],in:null}],sp=spots[Math.floor(Math.random()*spots.length)];
  const hood=HG([0,.19,.19],'x',-1.05),trunk=HG([0,.19,-.25],'x',1.1),dfr=HG([.205,.2,.19],'y',-1.1),dfl=HG([-.205,.2,.19],'y',1.1),drr=HG([.205,.2,-.03],'y',-1.1),drl=HG([-.205,.2,-.03],'y',1.1);
@@ -199,9 +232,9 @@ function sceneVeh(){const W='#15181c',B='#3c6fae',G='#cfe3f7',IN='#2b2f36';
   P('box',[0,.185,-.03],[.38,.01,.42],IN),...[.09,-.09].flatMap(x=>[P('box',[x,.21,.05],[.12,.04,.12],'#3a3f46'),P('box',[x,.26,-.01],[.12,.1,.03],'#3a3f46')]),P('box',[0,.21,-.15],[.32,.04,.12],'#3a3f46'),P('box',[0,.26,-.21],[.32,.1,.03],'#3a3f46'),
   P('cyl',[.09,.27,.13],[.08,.01,.08],'#111111',{r:[-1.0,0,0]}),P('box',[0,.24,.17],[.36,.05,.04],'#22262d'),
   ...door(.205,.19,dfr,'dfr'),...door(-.205,.19,dfl,'dfl'),...door(.205,-.03,drr,'drr'),...door(-.205,-.03,drl,'drl'),
-  P('box',sp.p,[.06,.035,.045],'#3d3426',{n:'pkg',pick:.07,in:sp.in}),P('box',[sp.p[0]+.035,sp.p[1],sp.p[2]],[.012,.012,.03],'#a8322b')];
+  P('box',sp.p,[.06,.035,.045],'#3d3426',{n:'pkg',pick:.07,in:sp.in}),...(wk=human({k:.27})).parts,P('cyl',[0,0,0],[1,1,1],'#2a2a2a',{torch:1}),P('cone',[0,0,0],[1,1,1],'#fff3b0',{beam:1,a:.32,e:1}),P('box',[sp.p[0]+.035,sp.p[1],sp.p[2]],[.012,.012,.03],'#a8322b')];
  return{parts,steps:[{n:'pkg',fr:'Faites le tour du véhicule (avant, côtés, arrière, bas de caisse). Touchez les portières, le coffre et le capot pour les ouvrir, et trouvez l\'objet suspect.',en:'Walk around the vehicle (front, sides, rear, sills). Tap the doors, trunk and hood to open them, and find the suspicious object.'}],
-  fx:'veh',onStep(k,sc){if(k==1)FX.halo=1},hints:{car:{fr:'Touchez une portière, le coffre ou le capot pour l\'ouvrir.',en:'Tap a door, the trunk or the hood to open it.'}},endTxt:{fr:'Objet suspect trouvé. Dans la réalité : n\'y touchez pas, reculez, éloignez les personnes et prévenez le MP desk ou Charlie (SSO).',en:'Suspicious object found. In real life: do not touch it, move back, keep people away and inform the MP desk or Charlie (SSO).'},center:[0,.18,0],radius:1}}
+  fx:'veh',rig:vehRig,onStep(k,sc){if(k==1)FX.halo=1},hints:{car:{fr:'Touchez une portière, le coffre ou le capot pour l\'ouvrir.',en:'Tap a door, the trunk or the hood to open it.'}},endTxt:{fr:'Objet suspect trouvé. Dans la réalité : n\'y touchez pas, reculez, éloignez les personnes et prévenez le MP desk ou Charlie (SSO).',en:'Suspicious object found. In real life: do not touch it, move back, keep people away and inform the MP desk or Charlie (SSO).'},center:[0,.18,0],radius:1}}
 const ROOM=(fl,wc)=>[P('box',[0,-.012,0],[3,.02,3],fl),P('box',[0,.8,-1.5],[3,1.6,.06],wc,{wn:[0,0,-1]}),P('box',[0,.8,1.5],[3,1.6,.06],wc,{wn:[0,0,1]}),P('box',[-1.5,.8,0],[.06,1.6,3],wc,{wn:[-1,0,0]}),P('box',[1.5,.8,0],[.06,1.6,3],wc,{wn:[1,0,0]}),P('box',[0,.05,-1.46],[3,.1,.02],'#8a8f97',{wn:[0,0,-1]}),P('box',[-1.46,.05,0],[.02,.1,3],'#8a8f97',{wn:[-1,0,0]})];
 const LEGS=(x,y,z,w,d,c)=>[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>P('box',[x+a*(w/2-.03),y/2,z+b*(d/2-.03)],[.04,y,.04],c));
 const DECOR={
@@ -233,7 +266,7 @@ veh:()=>[P('box',[0,-.014,0],[3,.02,3.6],'#8c9a76'),P('box',[0,-.006,0],[1.0,.02
  P('cyl',[1.0,.6,-.4],[.05,1.2,.05],'#6c7682'),P('box',[.88,1.2,-.4],[.26,.04,.1],'#6c7682'),P('box',[.8,1.17,-.4],[.12,.02,.08],'#fff6c9',{e:1})]};
 
 const VOX={fr:['Appelez le 112. Posez les électrodes sur la poitrine nue de la victime.','Analyse en cours. Ne touchez pas la victime.','Choc recommandé. Écartez-vous. Appuyez sur le bouton orange clignotant.','Choc délivré. Commencez la réanimation cardio-pulmonaire.'],en:['Call 112. Place the pads on the casualty\'s bare chest.','Analysing heart rhythm. Do not touch the casualty.','Shock advised. Stand clear. Press the flashing orange button.','Shock delivered. Start CPR.']};
-let FX={};function fxReset(){FX={pts:[],k:1,kT:1,spray:0,sweep:0,aim:0,flash:0,jolt:0,halo:0,last:0,acc:{s:0,e:0,p:0,st:0},out:0};sprayOn(false)}
+let FX={};function fxReset(){FX={G:{},rc:0,sq:0,cpr:0,arms:0,th:0,ph:0,pts:[],k:1,kT:1,spray:0,sweep:0,aim:0,flash:0,jolt:0,halo:0,last:0,acc:{s:0,e:0,p:0,st:0},out:0};sprayOn(false)}
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang=='fr'?'fr-FR':'en-US';u.rate=1;speechSynthesis.speak(u)}catch(e){}}
 let sprN=null;function sprayOn(on){try{if(on&&!sprN){const A=window._ac=window._ac||new(window.AudioContext||window.webkitAudioContext)(),b=A.createBuffer(1,A.sampleRate,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=A.createBufferSource();s.buffer=b;s.loop=true;const f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;f.Q.value=.6;const g=A.createGain();g.gain.value=.09;s.connect(f);f.connect(g);g.connect(A.destination);s.start();sprN={s,g}}if(!on&&sprN){sprN.s.stop();sprN=null}}catch(e){}}
 function zap(){try{const A=window._ac=window._ac||new(window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.type='sawtooth';o.frequency.setValueAtTime(90,A.currentTime);o.frequency.exponentialRampToValueAtTime(30,A.currentTime+.35);g.gain.setValueAtTime(.12,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.4);o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+.42)}catch(e){}}
@@ -241,6 +274,8 @@ const W=p=>tp(place,p),rnd=(a,b)=>a+Math.random()*(b-a);
 function spawn(o){FX.pts.push(Object.assign({age:0},o))}
 function fxUpdate(time){const now=time/1000,dt=Math.min(.05,FX.last?now-FX.last:.016);FX.last=now;if(!sc)return;
  new Set(sc.parts.filter(p=>p.hg).map(p=>p.hg)).forEach(h=>{h.a+=(h.t-h.a)*Math.min(1,dt*5)});
+ sc.parts.forEach(p=>{if(p.to){p.tt+=dt*1.1;const u=Math.max(0,Math.min(1,p.tt)),e=u*u*(3-2*u);p.p=vl(p.from,p.to,e);p.p[1]+=.22*Math.sin(Math.PI*e);p.r=[0,0,-e*Math.PI*2*(p.pad==1?1:-1)];if(u>=1){p.r=null;delete p.to}}});
+ if(sc.rig)sc.rig(now,dt);
  if(sc.fx=='fire'){FX.k+=(FX.kT-FX.k)*Math.min(1,dt*(FX.sweep?.9:1.4));if(FX.k<.02&&FX.kT==0){FX.k=0;if(!FX.out){FX.out=1;setTimeout(()=>{FX.spray=0;sprayOn(false)},1300)}}
   sc.parts.forEach(p=>{if(p.fl)p.k=FX.k<.02?0:FX.k;if(p.fly!=null){p.fly+=dt;if(p.fly>.9)p.k=0}});
   const fireTop=W([.25,.5*FX.k+.3,0]);
@@ -263,7 +298,7 @@ const SC={fire:sceneFire,aed:sceneAED,veh:sceneVeh};
 let cur='fire',sc=null,step=0,place=I(),placed=false;
 function newScene(){fxReset();buildTex();sc=SC[cur]();sc.decor=DECOR[cur]();step=0;placed=false;$('done').classList.remove('on');$('doneAR').classList.remove('on');msn()}
 function msn(){const s=sc.steps[step],txt=s?`<small>${t('step')} ${step+1} / ${sc.steps.length}</small>${s[lang]}`:'';$('msn').innerHTML=txt;$('msnAR').innerHTML=placed||!arOn?txt:(hts?t('place'):t('placeNoHit'))}
-function partM(p){if(p.M)return mul(place,p.M);let m=place;if(p.hg){const h=p.hg;m=mul(m,mul(T(...h.pv),mul(h.ax=='x'?RX(h.a):RY(h.a),T(-h.pv[0],-h.pv[1],-h.pv[2]))))}m=mul(m,T(...p.p));if(p.r)m=mul(m,mul(RY(p.r[1]),mul(RX(p.r[0]),RZ(p.r[2]))));const k=p.k==null?1:p.k;return mul(m,S(p.s[0]*k,p.s[1]*k,p.s[2]*k))}
+function partM(p){const base=p.grp&&FX.G&&FX.G[p.grp]?mul(place,FX.G[p.grp]):place;if(p.M)return mul(base,p.M);let m=base;if(p.hg){const h=p.hg;m=mul(m,mul(T(...h.pv),mul(h.ax=='x'?RX(h.a):RY(h.a),T(-h.pv[0],-h.pv[1],-h.pv[2]))))}m=mul(m,T(...p.p));if(p.r)m=mul(m,mul(RY(p.r[1]),mul(RX(p.r[0]),RZ(p.r[2]))));const k=p.k==null?1:p.k;return mul(m,S(p.s[0]*k,p.s[1]*k,p.s[2]*k))}
 function drawScene(time,cam){fxUpdate(time);const bl=Math.floor(time/400)%2==0;
  if(sc.decor&&(!arOn||decorAR))sc.decor.forEach(p=>{if(p.wn&&arOn)return;if(p.wn&&cam){const c=tp(place,p.p),w=nrm(tp(place,[p.wn[0]+p.p[0],p.wn[1]+p.p[1],p.wn[2]+p.p[2]]).map((v,k)=>v-c[k]));if(dot(sub(cam,c),w)>0)return}
   if(p.beacon){draw(p.m,partM(p),bl?[1,.6,.1]:[.5,.25,.05],1,bl?1:0);return}draw(p.m,partM(p),p.c,p.a,p.e)});
