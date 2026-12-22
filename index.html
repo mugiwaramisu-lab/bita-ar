@@ -30,7 +30,9 @@ main{max-width:1000px;margin:0 auto;padding:16px}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%}
 #hud,#ov{pointer-events:none}
 .hud{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.msn{pointer-events:auto;background:rgba(17,20,24,.82);color:#fff;border-radius:14px;padding:10px 14px;max-width:560px;font-weight:700;line-height:1.35}
+.msn{pointer-events:none;background:rgba(17,20,24,.86);color:#fff;border-radius:16px;padding:12px 16px;max-width:640px;font-weight:700;line-height:1.4;font-size:17px;box-shadow:0 6px 20px rgba(0,0,0,.25)}.msn:empty{display:none}
+.stp{display:flex;align-items:center;gap:5px;margin-bottom:8px;flex-wrap:wrap}.stp i{font-style:normal;min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;font-weight:800;background:rgba(255,255,255,.14);color:#cfd6df}.stp i.ok{background:#19a050;color:#fff}.stp i.cur{background:#ffd84a;color:#111;animation:pul 1.3s infinite}.stp b{color:#ffd84a;font-size:14px;opacity:.75}
+.tx{display:flex;gap:8px;align-items:flex-start}.tx span:first-child{color:#ffd84a;animation:nud 1s infinite}@keyframes pul{50%{transform:scale(1.15);box-shadow:0 0 0 5px rgba(255,216,74,.25)}}@keyframes nud{50%{transform:translateX(4px)}}
 .msn small{display:block;color:#ffd84a;font-weight:800;margin-bottom:2px}
 .fb{pointer-events:none;background:#19a050;color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;opacity:0;transition:opacity .25s}
 .fb.show{opacity:1}.fb.bad{background:#d98a00}
@@ -62,7 +64,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 1.7 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 1.8 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>
 {
 // ---------- texts ----------
@@ -131,6 +133,7 @@ function buildTex(){if(!gl)return;if(!prog2)tex2Init();const F='bold %spx Arial,
   ['A','B','C'].forEach((L,i)=>{const X=38+i*64;x.fillStyle=['#2f7d32','#c0201a','#1d4fa3'][i];x.fillRect(X,190,52,52);x.fillStyle='#fff';x.font=F.replace('%s',38);x.fillText(L,X+26,230)});x.fillStyle='#333';x.font=F.replace('%s',18);x.fillText(fr?'Solides · Liquides · Gaz':'Solids · Liquids · Gases',w/2,280)});
  const EXT={eau:['#c0201a',fr?'EAU':'WATER','A',fr?'Pas sur l\'électricité':'Not on electrical'],mousse:['#e9d9a6',fr?'MOUSSE':'FOAM','A B',fr?'Solides · liquides':'Solids · liquids'],co2:['#111111','CO2','B ⚡',fr?'Électrique · liquides':'Electrical · liquids'],poudre:['#1d4fa3',fr?'POUDRE':'POWDER','A B C',fr?'Solides · liquides · gaz':'Solids · liquids · gas']};
  Object.keys(EXT).forEach(q=>{const[hc,nm,cl,tx]=EXT[q];TEX['lab_'+q]=mkTex(256,320,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle=hc;x.fillRect(0,0,w,100);x.strokeStyle='#999';x.lineWidth=6;x.strokeRect(3,3,w-6,h-6);x.textAlign='center';x.fillStyle=q=='mousse'?'#222':'#fff';x.font=F.replace('%s',nm.length>5?46:60);x.fillText(nm,w/2,72);x.fillStyle='#111';x.font=F.replace('%s',64);x.fillText(cl,w/2,180);x.font=F.replace('%s',22);x.fillStyle='#333';x.fillText(tx,w/2,240);x.font=F.replace('%s',28);x.fillText(q=='co2'?'5 kg':'6 L/kg',w/2,290)})});
+ TEX.zap=mkTex(512,120,(x,w,h)=>{x.fillStyle='rgba(200,20,15,.92)';x.beginPath();x.roundRect?x.roundRect(4,4,w-8,h-8,24):x.rect(4,4,w-8,h-8);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=F.replace('%s',54);x.fillText(fr?'⚡ NE TOUCHEZ PAS':'⚡ DO NOT TOUCH',w/2,80)});
  TEX.sec=mkTex(256,64,(x,w,h)=>{x.fillStyle='#f2c200';x.textAlign='center';x.font=F.replace('%s',44);x.fillText('SECURITY',w/2,48)});
  TEX.aed=mkTex(256,80,(x,w,h)=>{x.fillStyle='#fff';x.textAlign='center';x.font=F.replace('%s',62);x.fillText('AED',w/2,62)});
  TEX.plate=mkTex(256,64,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.strokeStyle='#c0201a';x.lineWidth=6;x.strokeRect(3,3,w-6,h-6);x.fillStyle='#1d4fa3';x.fillRect(6,6,26,h-12);x.fillStyle='#c0201a';x.textAlign='center';x.font=F.replace('%s',40);x.fillText('1-BIT-007',w/2+12,47)})}
@@ -202,15 +205,33 @@ function aedRig(now,dt){const c=FX.cpr?.5+.5*Math.sin(now*Math.PI*2*1.83):0,tgt=
  const up0={neck:[-.84,.87,-.4],hL:[-.72,.47,-.5],hR:[-.72,.47,-.3]},up1={neck:[-.85,.88,-.4],hL:[-.8,1.05,-.64],hR:[-.8,1.05,-.16]},cp={neck:[-.58,.74-.035*c,-.4],hL:[-.5,.215-.03*c,-.42],hR:[-.5,.235-.03*c,-.38]};
  const A=u<=1?up0:up1,B=u<=1?up1:cp,e=u<=1?u:u-1,L=q=>vl(A[q],B[q],e);
  pose(rs,{pel:[-.88,.45,-.4],neck:L('neck'),lat:[0,0,-1],hL:L('hL'),hR:L('hR'),kL:[-.73,.07,-.5],fL:[-1.08,.05,-.5],ffL:[-1,0,0],kR:[-.73,.07,-.3],fR:[-1.08,.05,-.3],ffR:[-1,0,0],hup:[.15,1,0]})}
-function sceneAED(){const parts=[
+let hp;
+function helperPose(now,dt){FX.hb=FX.hb==null?0:FX.hb;if(step>=3)FX.hb=Math.min(1,FX.hb+dt*.9);const e=FX.hb*FX.hb*(3-2*FX.hb);
+ const K={pel:[-.08,.45,-.74],neck:[-.2,.84,-.72],hL:[-.33,.13,-.5],hR:[-.31,.13,-.62],kL:[-.23,.07,-.64],kR:[-.23,.07,-.84],fL:[.12,.05,-.64],fR:[.12,.05,-.84]},
+  S2={pel:[.3,.8,-1.1],neck:[.3,1.22,-1.1],hL:[.24,1.5,-.92],hR:[.24,1.5,-1.28],kL:[.27,.42,-1.01],kR:[.27,.42,-1.19],fL:[.3,.035,-1.01],fR:[.3,.035,-1.19]},J={};
+ Object.keys(K).forEach(q=>J[q]=vl(K[q],S2[q],e));J.pel[1]+=.12*Math.sin(Math.PI*e);pose(hp,Object.assign(J,{lat:[0,0,1],ffL:[-1,0,0],ffR:[-1,0,0],epL:[0,-1,.5],epR:[0,-1,-.5]}))}
+function sc0fix(ps){ps.forEach(p=>{if(p.n=='person')p.pick=.16})}
+function sceneAED(){FX.cpr=1;FX.ph=2;const parts=[
  P('box',[.15,.14,0],[.34,.28,.12],'#1d9a4f',{n:'case',pick:.12}),P('box',[.15,.18,.061],[.2,.09,.004],'#e9fff1'),P('box',[.13,.18,.064],[.03,.06,.004],'#e6261f'),P('box',[.13,.18,.064],[.06,.025,.004],'#e6261f'),P('quad',[.15,.255,.0605],[.13,.04,1],'#ffffff',{tex:'aed'}),
  P('cyl',[.05,.07,.065],[.05,.012,.05],'#2ee07a',{n:'power',pick:.045,r:[Math.PI/2,0,0]}),P('cyl',[.25,.07,.065],[.055,.012,.055],'#ff8a00',{n:'shock',pick:.045,r:[Math.PI/2,0,0]}),
  P('box',[.47,.02,.05],[.1,.01,.12],'#f4f1e8',{n:'pads',pick:.1,pad:1}),P('box',[.47,.035,.17],[.1,.01,.12],'#f4f1e8',{n:'pads',pick:.1,pad:2}),
- ...casualty(),...(rs=human()).parts];
- return{parts,rig:aedRig,steps:[{n:'power',fr:'Allumez l\'AED (bouton vert).',en:'Switch on the AED (green button).'},{n:'pads',fr:'Dégagez la poitrine et posez les deux électrodes en diagonale : sous la clavicule droite et sur le côté gauche, sous l\'aisselle (touchez les électrodes).',en:'Bare the chest and place both pads diagonally: below the right collarbone and on the left side, below the armpit (tap the pads).'},{n:'person',fr:'« Analyse en cours, ne touchez pas la victime » : vérifiez que personne ne la touche (touchez la victime).',en:'"Analysing, do not touch the casualty": make sure nobody touches them (tap the casualty).'},{n:'shock',fr:'« Choc recommandé » : appuyez sur le bouton orange, puis reprenez la RCP.',en:'"Shock advised": press the orange button, then restart CPR.'}],
+ P('cyl',[-.5,.004,-.02],[1.15,.004,2.1],'#ff2a1a',{a:.3,e:1,ring:1,k:0}),P('quad',[-.45,.85,0],[.5,.12,1],'#ffffff',{tex:'zap',r:[0,.75,0],zq:1,k:0}),
+ ...casualty(),...(rs=human()).parts,...(hp=human({civil:1,u:'#6a4c8c',pn:'#3a3f46'})).parts];
+ hp.torso.n='helper';hp.torso.pick=.24;sc0fix(parts);const fr=()=>lang=='fr';
+ return{parts,rig:(n,d)=>{aedRig(n,d);helperPose(n,d)},steps:[
+  {n:'power',fr:'Votre collègue fait le massage cardiaque. Allumez l\'AED (bouton vert).',en:'Your colleague is doing chest compressions. Switch on the AED (green button).'},
+  {n:'pads',fr:'Pendant le massage, posez les deux électrodes en diagonale sur la poitrine nue : sous la clavicule droite et sur le côté gauche, sous l\'aisselle (touchez les électrodes).',en:'While compressions go on, place both pads diagonally on the bare chest: below the right collarbone and on the left side, below the armpit (tap the pads).'},
+  {n:'helper',fr:'« Analyse en cours, ne touchez pas la victime » : le massage s\'arrête. Quelqu\'un touche encore la victime : faites-le reculer (touchez la personne à genoux).',en:'"Analysing, do not touch the casualty": compressions stop. Someone is still touching the casualty: make them move back (tap the kneeling person).'},
+  {n:'shock',fr:'« Choc recommandé » : tout le monde est écarté. Appuyez sur le bouton orange qui clignote.',en:'"Shock advised": everyone is clear. Press the flashing orange button.'}],
   hints:{shock:{fr:'Pas encore : suivez l\'ordre des instructions de l\'AED.',en:'Not yet: follow the AED instructions in order.'},case:{fr:'Touchez les boutons ou les électrodes.',en:'Tap the buttons or the pads.'}},
-  fx:'aed',onStep(k,sc){if(k==2){FX.arms=1;sc.parts.forEach(p=>{if(p.pad==1){p.from=p.p.slice();p.to=[-.61,.195,-.47];p.tt=0;p.s=[.1,.008,.12]}if(p.pad==2){p.from=p.p.slice();p.to=[-.35,.195,-.25];p.tt=-.3;p.s=[.1,.008,.12]}if(p.torso)p.c=C('#e3a27c')})}
-   const V=VOX[lang];if(k==1){sc.parts.find(p=>p.n=='power').blink=1;say(V[0])}if(k==2)say(V[1]);if(k==3){sc.parts.find(p=>p.n=='shock').blink=1;say(V[2])}if(k==4){sc.parts.find(p=>p.n=='shock').blink=0;FX.flash=.35;FX.jolt=.5;zap();setTimeout(()=>{say(V[3]);FX.cpr=1},900)}},center:[-.15,.15,-.15],radius:1.2}}
+  hintFn(p){if(p.n=='person')return step>=2?(fr()?'Ne touchez pas la victime pendant l\'analyse et le choc !':'Do not touch the casualty during analysis and shock!'):(fr()?'Votre collègue fait le massage : occupez-vous de l\'AED.':'Your colleague is doing compressions: you handle the AED.');if(p.n=='helper'&&step<2)return fr()?'Pas encore : attendez l\'analyse de l\'AED.':'Not yet: wait for the AED analysis.'},
+  fx:'aed',onStep(k,sc){const V=VOX[lang],g=n=>sc.parts.find(p=>p[n]);
+   if(k==1){sc.parts.find(p=>p.n=='power').blink=1;say(V[0])}
+   if(k==2){sc.parts.forEach(p=>{if(p.pad==1){p.from=p.p.slice();p.to=[-.61,.195,-.47];p.tt=0;p.s=[.1,.008,.12];p.n=null}if(p.pad==2){p.from=p.p.slice();p.to=[-.35,.195,-.25];p.tt=-.3;p.s=[.1,.008,.12];p.n=null}if(p.torso)p.c=C('#e3a27c')});
+    setTimeout(()=>{FX.cpr=0;FX.arms=1;g('ring').k=1;g('zq').k=1;say(V[1])},1300)}
+   if(k==3){FX.cpr=0;FX.arms=1;g('ring').k=1;g('zq').k=1;g('ring').c=C('#2ee07a');sc.parts.find(p=>p.n=='shock').blink=1;setTimeout(()=>say(V[2]),600)}
+   if(k==4){sc.parts.find(p=>p.n=='shock').blink=0;FX.flash=.45;FX.jolt=.8;zap();setTimeout(zap,120);setTimeout(()=>{g('ring').k=0;g('zq').k=0;say(V[3]);FX.cpr=1},1500)}},
+  endTxt:{fr:'Choc délivré : reprenez immédiatement le massage cardiaque (30 compressions / 2 insufflations) et suivez les instructions de l\'AED jusqu\'à l\'arrivée des secours.',en:'Shock delivered: restart chest compressions straight away (30 compressions / 2 breaths) and follow the AED instructions until help arrives.'},center:[-.25,.2,-.05],radius:1.3}}
 let dv;const SAFE=[1.25,0,-.5],D0=[.8,0,.1];
 function vehRig(now,dt){const k=.27,F=FX,found=step>=1,pk=sc.parts.find(p=>p.n=='pkg');if(!found){F.th+=dt*.32;F.ph+=dt*6.2}
  const a=.55,b=.78;let pos=[a*Math.cos(F.th),0,b*Math.sin(F.th)],f=nrm([-a*Math.sin(F.th),0,b*Math.cos(F.th)]),walk=!found;
@@ -403,17 +424,20 @@ function fxUpdate(time){const now=time/1000,dt=Math.min(.05,FX.last?now-FX.last:
  if(sc.fx=='bleed')bleedFX(now,dt);
  FX.pts.forEach(q=>{q.age+=dt;q.p[0]+=q.v[0]*dt;q.p[1]+=q.v[1]*dt;q.p[2]+=q.v[2]*dt;q.v[1]-=(q.g||0)*dt;if(q.cloud&&q.age>=q.life&&!q.spl){q.spl=1;for(let i=0;i<2;i++)spawn({p:q.p.slice(),v:[rnd(-.12,.12),rnd(.02,.1),rnd(-.12,.12)],life:rnd(1.2,2),s0:.05,s1:.17,c:q.col||[1,1,.98],a:.6,g:0})}});
  FX.pts=FX.pts.filter(q=>q.age<q.life);if(FX.pts.length>700)FX.pts.splice(0,FX.pts.length-700);
+ if(sc.fx=='aed'){const rg=sc.parts.find(p=>p.ring);if(rg)rg.a=.18+.14*Math.abs(Math.sin(now*4));if(FX.jolt>.35){const a=W([-.61,.2,-.47]),b=W([-.35,.2,-.25]);for(let i=0;i<14;i++){const u=Math.random();spawn({p:vl(a,b,u).map(v=>v+rnd(-.03,.03)),v:[rnd(-.2,.2),rnd(0,.4),rnd(-.2,.2)],life:rnd(.08,.18),s0:.024,s1:.006,c:[.75,.88,1],a:1,e:1,g:0})}}}
+ FX.idle=(FX.idle||0)+dt;if(FX.idle>12&&sc.steps[step]){FX.hintT=3;FX.idle=0}if(FX.hintT>0)FX.hintT-=dt;
  if(FX.flash>0)FX.flash-=dt;if(FX.jolt>0)FX.jolt-=dt;if(FX.aim>0)FX.aim-=dt;if(FX.halo>0)FX.halo+=dt}
 function fxDraw(time){gl.depthMask(false);
  FX.pts.forEach(q=>{const u=q.age/q.life,s=q.s0+(q.s1-q.s0)*u;draw('sph',mul(T(...q.p),S(s,s,s)),q.c,q.a*(1-u)*(u<.1?u*10:1),q.e||1)});
  if(sc.fx=='fire'&&FX.aim>0){const FP=sc.fp||[.25,.3,0],b=W([FP[0],FP[1]-.015,FP[2]]),r=.18+.03*Math.sin(time/90);draw('cyl',mul(T(...b),S(r,.004,r)),[.1,.9,.4],.6,1)}
  if(sc.fx=='aed'&&FX.flash>0){const c=W([-.42,.1,0]);draw('sph',mul(T(...c),S(.9,.5,.9)),[.8,.9,1],FX.flash*1.6,1)}
  if(sc.fx=='veh'&&FX.halo>0&&FX.halo<6){const pk=sc.parts.find(p=>p.n=='pkg'),c=W(pk.p),r=(.12+.05*Math.sin(time/120))*wsc();draw('sph',mul(T(...c),S(r,r,r)),[1,.15,.1],.35,1)}
+ const sN=sc.steps[step];if(FX.hintT>0&&sN&&!sN.ok){const tp0=sc.parts.find(q=>q.n==sN.n&&q.k!==0&&avail(q));if(tp0){const c=tp(partM(tp0),[0,0,0]),z=wsc(),b=(.13+.03*Math.abs(Math.sin(time/160)))*z;draw('cone',mul(T(c[0],c[1]+b,c[2]),S(.05*z,-.09*z,.05*z)),[1,.85,.1],.95,1)}}
  gl.depthMask(true)}
 const SC={fire:sceneFire,choix:sceneChoose,aed:sceneAED,bleed:sceneBleed,veh:sceneVeh};DECOR.choix=DECOR.fire;DECOR.bleed=DECOR.aed;
 let cur='fire',sc=null,step=0,place=I(),placed=false;
 function newScene(){fxReset();buildTex();sc=SC[cur]();sc.decor=DECOR[cur]();step=0;placed=false;$('done').classList.remove('on');$('doneAR').classList.remove('on');msn()}
-function msn(){const s=sc.steps[step],txt=s?`<small>${t('step')} ${step+1} / ${sc.steps.length}</small>${s[lang]}`:'';$('msn').innerHTML=txt;$('msnAR').innerHTML=placed||!arOn?txt:(hts?t('place'):t('placeNoHit'))}
+function msn(){const s=sc.steps[step],n=sc.steps.length,trk='<div class="stp">'+sc.steps.map((_,i)=>`<i class="${i<step?'ok':i==step?'cur':''}">${i<step?'✓':i+1}</i>`).join('<b>➜</b>')+'</div>',txt=s?trk+`<div class="tx"><span>▶</span><span>${s[lang]}</span></div>`:(n?trk:'');$('msn').innerHTML=txt;$('msnAR').innerHTML=placed||!arOn?txt:(hts?t('place'):t('placeNoHit'))}
 function partM(p){let base=p.grp&&FX.G&&FX.G[p.grp]?mul(place,FX.G[p.grp]):place;if(p.grp2&&FX.G[p.grp2])base=mul(base,FX.G[p.grp2]);if(p.M)return mul(base,p.M);let m=base;if(p.hg){const h=p.hg;m=mul(m,mul(T(...h.pv),mul(h.ax=='x'?RX(h.a):RY(h.a),T(-h.pv[0],-h.pv[1],-h.pv[2]))))}m=mul(m,T(...p.p));if(p.r)m=mul(m,mul(RY(p.r[1]),mul(RX(p.r[0]),RZ(p.r[2]))));const k=p.k==null?1:p.k;return mul(m,S(p.s[0]*k,p.s[1]*k,p.s[2]*k))}
 function drawScene(time,cam){fxUpdate(time);const bl=Math.floor(time/400)%2==0;
  if(sc.decor&&(!arOn||decorAR))sc.decor.forEach(p=>{if(p.wn&&arOn)return;if(p.wn&&cam){const c=tp(place,p.p),w=nrm(tp(place,[p.wn[0]+p.p[0],p.wn[1]+p.p[1],p.wn[2]+p.p[2]]).map((v,k)=>v-c[k]));if(dot(sub(cam,c),w)>0)return}
@@ -422,7 +446,7 @@ function drawScene(time,cam){fxUpdate(time);const bl=Math.floor(time/400)%2==0;
   if(p.fl){const w=1+.12*Math.sin(time/70+p.p[0]*9)+.06*Math.sin(time/37+p.p[2]*13);M=mul(M,S(w,1/w*(1+.08*Math.sin(time/53)),w))}
   if(p.ext&&FX.spray&&!FX.out)M=mul(T(rnd(-.002,.002),rnd(-.002,.002),rnd(-.002,.002)),M);
   if(p.fly!=null){const f=p.fly;M=mul(T(-.18*f,.35*f-.3*f*f,.12*f),M)}
-  if(sc.fx=='aed'&&FX.jolt>0&&(p.n=='person'||(!p.n&&p.p[0]<-.3)))M=mul(T(0,.03*Math.sin(FX.jolt*60)*FX.jolt*2,0),M);
+  if(sc.fx=='aed'&&FX.jolt>0&&(p.n=='person'||p.pad||(!p.n&&!p.ring&&p.p[0]<-.3))){const j=FX.jolt,tor=p.n=='person'||p.pad||p.m=='sph'&&Math.abs(p.p[2]+.6)<.2;M=mul(T(0,(tor?.07:.045)*Math.abs(Math.sin(j*38+p.p[2]*21))*Math.min(1,j*2),0),M)}
   let c=p.c,e=p.e;if(p.blink){c=bl?[1,1,.6]:p.c;e=bl?1:0}if(p.haz){c=bl?[1,.7,.1]:[.45,.25,.05];e=bl?1:0}
   draw(p.m,M,c,p.a,e)});
  drawQuads(QS);fxDraw(time)}
@@ -430,9 +454,9 @@ function fb(txt,bad){[$('fb'),$('fbAR')].forEach(e=>{e.textContent=txt;e.classLi
 function beep(f,d){try{const A=window._ac=window._ac||new(window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+(d||.1))}catch(e){}}
 function avail(p){if(!p.in)return true;if(p.in=='cabin')return sc.parts.some(q=>q.door&&q.hg.a*Math.sign(q.hg.max)>.6);const l=sc.parts.find(q=>q.n==p.in);return l&&l.hg.a*Math.sign(l.hg.max)>.6}
 function pick(o,d){let best=null,bs=1e9;sc.parts.forEach(p=>{if(!p.n||p.k===0||!avail(p))return;const c=tp(partM(p),[0,0,0]),r=p.pick||Math.max(...p.s)/2,oc=sub(c,o),along=dot(oc,d);if(along<=0)return;const perp=Math.sqrt(Math.max(0,dot(oc,oc)-along*along));if(perp>r)return;const sc2=perp/r;if(sc2<bs){bs=sc2;best=p}});return best}
-function act(p){if(p&&p.hg&&p.tog){p.hg.t=p.hg.t?0:p.hg.max;beep(p.hg.t?520:380,.06);return}if(!p||!sc.steps[step])return;const s=sc.steps[step];
+function act(p){FX.idle=0;if(p&&p.hg&&p.tog){p.hg.t=p.hg.t?0:p.hg.max;beep(p.hg.t?520:380,.06);return}if(!p||!sc.steps[step])return;const s=sc.steps[step];
  if(s.ok?s.ok.includes(p.n):p.n==s.n){step++;beep(880,.12);if(sc.onStep)sc.onStep(step,sc,p);fb(t('good'));if(step>=sc.steps.length)finish();else msn()}
- else{beep(220,.15);if(sc.onWrong)sc.onWrong(p);const h=(sc.hintFn&&sc.hintFn(p))||sc.hints[p.n];fb(h?(typeof h=='string'?h:h[lang]):(lang=='fr'?'Pas encore : ':'Not yet: ')+s[lang],true)}}
+ else{beep(220,.15);FX.hintT=3.5;if(sc.onWrong)sc.onWrong(p);const h=(sc.hintFn&&sc.hintFn(p))||sc.hints[p.n];fb(h?(typeof h=='string'?h:h[lang]):(lang=='fr'?'Pas encore : ':'Not yet: ')+s[lang],true)}}
 function finish(){msn();const tx=sc.endTxt?sc.endTxt[lang]:'';[['dT','dP','done'],['dTA','dPA','doneAR']].forEach(([a,b,c])=>{$(a).textContent=t('done');$(b).textContent=tx;$(c).classList.add('on')})}
 // ---------- 3D viewer (fallback) ----------
 let vw={yaw:.7,pitch:.55,dist:1.9,raf:0,on:false,cam:false},ptrs=new Map();
