@@ -68,7 +68,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arH"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 2.4 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 2.5 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>
 {
 // ---------- texts ----------
@@ -402,7 +402,7 @@ fire:()=>[...ROOM('#c9c2b4','#e7e3da'),
  P('box',[-.9,.4,-1.0],[.9,.04,.5],'#8d6c4a'),...LEGS(-.9,.38,-1.0,.9,.5,'#5a4430'),P('box',[-.9,.6,-1.12],[.36,.22,.03],'#1b1f24'),P('box',[-.9,.6,-1.105],[.32,.18,.005],'#2f6fd6',{e:1}),P('box',[-.9,.45,-1.1],[.06,.08,.04],'#333'),P('box',[-.75,.425,-.92],[.22,.012,.08],'#333'),
  P('box',[-.9,.24,-.5],[.34,.04,.34],'#26364f'),P('box',[-.9,.45,-.35],[.34,.36,.04],'#26364f'),P('cyl',[-.9,.12,-.5],[.04,.22,.04],'#555'),
  P('box',[-1.46,.95,.3],[.03,.5,.8],'#bcd6ee',{a:.75,wn:[-1,0,0]}),P('box',[-1.45,.95,.3],[.035,.04,.84],'#f4f4f4',{wn:[-1,0,0]}),
- P('box',[1.0,.5,-1.2],[.6,1.0,.4],'#6b7280'),P('box',[1.0,.5,-.995],[.56,.002,.02],'#3a3f46'),
+ P('box',[1.27,.5,-.2],[.4,1.0,.6],'#6b7280'),P('box',[1.065,.5,-.2],[.006,.004,.56],'#3a3f46'),P('box',[1.065,.75,-.2],[.006,.004,.56],'#3a3f46'),
  P('cyl',[-.3,1.3,-1.46],[.24,.02,.24],'#ffffff',{r:[Math.PI/2,0,0],wn:[0,0,-1]}),P('box',[-.3,1.33,-1.445],[.012,.08,.01],'#111',{wn:[0,0,-1]}),P('box',[1.46,.9,.6],[.02,.1,.1],'#d9302a',{wn:[1,0,0]}),
  P('cyl',[-1.25,.6,1.2],[.04,1.2,.04],'#5a4430'),P('cone',[-1.25,1.15,1.2],[.22,.12,.22],'#5a4430'),P('box',[-1.17,.95,1.2],[.12,.4,.2],'#26364f'),
  P('cyl',[-.55,.12,-.75],[.18,.24,.18],'#4a5058'),P('box',[-.55,.25,-.75],[.12,.02,.1],'#f4f1e8')],
@@ -472,49 +472,70 @@ DECOR.out=()=>[P('box',[0,-.012,0],[3.6,.02,3.6],'#8e978b'),P('box',[0,-.004,1.2
  P('box',[-1.3,.45,-1.45],[1.0,.9,.5],'#b9b2a4'),P('box',[-1.3,.92,-1.45],[1.05,.06,.55],'#7d7466'),P('box',[-1.1,.25,-1.195],[.22,.5,.01],'#5a4430'),
  ...[-1.7,-1.2,-.7,-.2,.3,.8,1.3,1.7].map(x=>P('cyl',[x,.3,-1.75],[.03,.6,.03],'#6f757c')),P('box',[0,.52,-1.75],[3.5,.02,.01],'#9aa0a6'),P('box',[0,.3,-1.75],[3.5,.02,.01],'#9aa0a6'),
  P('box',[1.35,.2,-1.2],[.5,.4,.35],'#4f6d4a'),P('box',[1.35,.41,-1.2],[.52,.02,.37],'#3c5238')];
-// ---------- WIND / toxic cloud ----------
-let wa;
-function sceneWind(){const ang=Math.floor(Math.random()*8)*Math.PI/4,w=[Math.sin(ang),0,Math.cos(ang)],pp=[w[2],0,-w[0]],S=vs(w,-.62),MS0=va(S,vs(pp,-.5));
+// ---------- WIND / toxic cloud (v2.5: building, emergency door and stairs, radio facing the viewer) ----------
+let wa,lastCam=null;
+const WOK=p=>!(p[0]>.02&&p[0]<.48&&p[2]>-.6&&p[2]<.62)&&!(p[2]<-.42&&Math.abs(p[0])<.85)&&Math.abs(p[0])<1.65&&Math.abs(p[2])<1.65;
+function sceneWind(){const G=[.25,0,.55];let ang,w,pp,S,MS0;for(const a of [1,3,5,7].sort(()=>Math.random()-.5)){ang=a*Math.PI/4;w=[Math.sin(ang),0,Math.cos(ang)];pp=[w[2],0,-w[0]];S=va(G,vs(w,-.62));
+  if([vs(w,.85),vs(w,-1.05),vs(pp,.85),vs(pp,-.85),vs(w,-.62)].every(v=>WOK(va(G,v)))){const m1=va(S,vs(pp,-.5)),m2=va(S,vs(pp,.5));MS0=WOK(m1)?m1:m2;if(WOK(MS0))break}}
  const face=(pos,to)=>{const d=nrm(sub(to,pos));return[0,Math.atan2(d[0],d[2]),0]};
- const sign=(pos,n,tex,c)=>{const r=face(pos,[0,0,0]),d=nrm(sub([0,0,0],pos)),q=va([pos[0],.66,pos[2]],vs(d,.013));return[P('cyl',[pos[0],.33,pos[2]],[.025,.66,.025],'#8a8f97',{pole:n}),P('box',[pos[0],.66,pos[2]],[.22,.12,.02],c||'#1d8a4a',{n,pick:.13,r}),P('quad',q,[.2,.1,1],'#ffffff',{tex,r,lbl:n})]};
- const eD=vs(w,.85),eU=vs(w,-1.12),eL=vs(pp,.85),eR=vs(pp,-.85);
- const parts=[P('cyl',[S[0],.17,S[2]],[.2,.34,.2],'#e0b400',{n:'leak',pick:.13}),P('cyl',[S[0],.22,S[2]],[.205,.05,.205],'#111111'),P('cyl',[S[0],.345,S[2]],[.12,.012,.12],'#a88a00'),
+ const sign=(pos,n,tex,c)=>{const r=face(pos,G),d=nrm(sub(G,pos)),q=va([pos[0],.66,pos[2]],vs(d,.013));return[P('cyl',[pos[0],.33,pos[2]],[.025,.66,.025],'#8a8f97',{pole:n}),P('box',[pos[0],.66,pos[2]],[.22,.12,.02],c||'#1d8a4a',{n,pick:.13,r}),P('quad',q,[.2,.1,1],'#ffffff',{tex,r,lbl:n})]};
+ const at=v=>va(G,v),eD=at(vs(w,.85)),eU=at(vs(w,-1.05)),eL=at(vs(pp,.85)),eR=at(vs(pp,-.85));
+ const WL='#c9c2b4',dh=HG([-.62,1.07,-.79],'y',-1.6);
+ const bld=[P('box',[0,.8,-1.59],[1.4,1.6,.02],WL),P('box',[-.69,.8,-1.2],[.02,1.6,.8],WL),P('box',[.69,.8,-1.2],[.02,1.6,.8],WL),P('box',[0,1.62,-1.2],[1.46,.05,.86],'#7d7466'),
+  P('box',[0,.4,-.8],[1.4,.8,.02],WL),P('box',[0,.79,-1.2],[1.38,.03,.78],'#9d968a'),P('box',[0,.8,-.79],[1.42,.035,.012],'#8d867a'),
+  P('box',[-.66,1.2,-.8],[.08,.8,.02],WL),P('box',[-.34,1.2,-.8],[.08,.8,.02],WL),P('box',[.42,1.2,-.8],[.56,.8,.02],WL),P('box',[-.5,1.47,-.8],[.24,.26,.02],WL),P('box',[-.08,1.44,-.8],[.44,.32,.02],WL),P('box',[-.08,.86,-.8],[.44,.12,.02],WL),
+  P('box',[-.5,.27,-.789],[.26,.54,.015],'#5a4430'),P('box',[.4,.35,-.789],[.4,.3,.012],'#9cc7e6',{a:.7}),
+  P('box',[-.08,1.1,-.8],[.44,.36,.008],'#bfe0f5',{a:.35}),P('box',[-.08,1.1,-.79],[.02,.36,.015],'#5b636e'),
+  P('box',[-.1,.92,-1.05],[.25,.24,.18],'#7a5a3a'),
+  P('box',[-.5,1.07,-.789],[.24,.54,.02],'#1d8a4a',{n:'door',pick:.15,hg:dh}),P('box',[-.6,1.07,-.775],[.015,.04,.02],'#d8dde3',{hg:dh}),
+  P('box',[-.5,1.42,-.785],[.18,.07,.012],'#1d8a4a',{e:.8}),P('quad',[-.5,1.42,-.778],[.17,.065,1],'#ffffff',{tex:'exit'}),
+  P('box',[-.16,.785,-.64],[1.08,.03,.3],'#6f757c'),P('box',[-.3,.92,-.495],[.8,.02,.015],'#9aa0a6'),P('box',[-.3,.85,-.495],[.8,.015,.01],'#9aa0a6'),P('box',[-.69,.92,-.64],[.015,.02,.3],'#9aa0a6'),
+  ...[-.68,-.3,.08].map(x=>P('cyl',[x,.4,-.5],[.025,.8,.025],'#6f757c')),...[-.68,.08].map(x=>P('cyl',[x,.86,-.495],[.015,.13,.015],'#9aa0a6'))];
+ for(let i=0;i<8;i++){const y=.8-(i+1)*.1,z=-.5+(i+.5)*.125;bld.push(P('box',[.25,y+.04,z],[.26,.025,.125],'#7c838b'))}
+ bld.push(limb([.38,.08,.5],[.38,.93,-.5],.012,'#9aa0a6'),limb([.12,.08,.5],[.12,.93,-.5],.012,'#9aa0a6'),limb([.38,0,.5],[.38,.8,-.5],.015,'#5b636e'),limb([.12,0,.5],[.12,.8,-.5],.015,'#5b636e'));
+ const parts=[...bld,P('cyl',[S[0],.17,S[2]],[.2,.34,.2],'#e0b400',{n:'leak',pick:.13}),P('cyl',[S[0],.22,S[2]],[.205,.05,.205],'#111111'),P('cyl',[S[0],.345,S[2]],[.12,.012,.12],'#a88a00'),
   P('cyl',[S[0]+w[0]*.16,.003,S[2]+w[2]*.16],[.42,.004,.3],'#9acd32',{a:.65,r:[0,ang,0]}),
   P('cyl',[MS0[0],.55,MS0[2]],[.03,1.1,.03],'#c8ccd2'),P('sph',[MS0[0],1.1,MS0[2]],[.05,.05,.05],'#c8ccd2'),
   ...[0,1,2,3].map(i=>P('cyl',[0,0,0],[1,1,1],i%2?'#f4f4f4':'#e8501a',{sock:i})),
-  P('box',va(vs(pp,.3),[0,.12,0]),[.22,.24,.18],'#7a5a3a'),P('sph',va(vs(pp,.3),[0,.28,0]),[.13,.1,.12],'#2a2e34',{n:'mask',pick:.1}),
+  P('sph',[-.1,1.08,-1.05],[.1,.08,.09],'#2a2e34',{n:'mask',pick:.1}),
   ...sign(eD,'exD','exit'),...sign(eU,'exU','exit'),...sign(eL,'exL','exit'),...sign(eR,'exR','exit'),
-  ...sign([0,0,0],'rlU','rally','#e9eef3'),...sign([0,0,0],'rlD','rally','#e9eef3'),
-  P('sph',[0,0,0],[.15,.17,.09],'#2a2e34',{wmask:1,k:0}),P('box',[0,0,0],[.03,.07,.02],'#1b1b1b',{n:'radio',pick:.07,wradio:1,k:0}),
-  ...(wa=human({k:.62})).parts];
+  ...sign(G,'rlU','rally','#e9eef3'),...sign(G,'rlD','rally','#e9eef3'),
+  P('sph',[0,0,0],[.15,.17,.09],'#2a2e34',{wmask:1,k:0}),
+  P('box',[0,0,0],[1,1,1],'#1b1b1b',{n:'radio',pick:.09,wradio:1,k:0}),P('cyl',[0,0,0],[1,1,1],'#111111',{wrant:1,k:0}),P('sph',[0,0,0],[1,1,1],'#2ee07a',{wrled:1,k:0,e:1}),
+  ...(wa=human({k:.6})).parts];
  parts.forEach(p=>{const t=p.n||p.lbl||p.pole;if(t=='rlU'||t=='rlD'){p.k=0;p.rl=t}});
- FX.wp=[0,0,0];FX.wf=vs(w,-1);FX.wt=null;FX.ph=0;
- const st=[{n:'mask',fr:'Alerte chimique : un fût fuit et un nuage toxique se forme. Mettez d\'abord votre masque (touchez le masque posé sur la caisse).',en:'Chemical alert: a drum is leaking and a toxic cloud is forming. First put on your respirator (tap the mask on the crate).'},
-  {n:'exit',ok:['exL','exR'],noG:1,fr:'Regardez la manche à air : elle montre où va le vent, et donc le nuage. Quittez le nuage par le bon panneau de sortie (touchez un panneau vert).',en:'Look at the windsock: it shows where the wind, and so the cloud, is going. Leave the cloud through the right exit sign (tap a green sign).'},
+ FX.wp=[-.12,.8,-.98];FX.wf=[0,0,1];FX.path=[];FX.ph=0;
+ const st=[{n:'mask',fr:'Alerte chimique : un fût fuit devant le bâtiment et un nuage toxique se forme. Vous êtes à l\'étage. Mettez d\'abord votre masque (touchez le masque derrière la vitre).',en:'Chemical alert: a drum is leaking in front of the building and a toxic cloud is forming. You are upstairs. First put on your respirator (tap the mask behind the window).'},
+  {n:'door',fr:'Ouvrez la porte de secours et descendez par l\'escalier de secours (touchez la porte verte).',en:'Open the emergency door and go down the emergency stairs (tap the green door).'},
+  {n:'exit',ok:['exL','exR'],noG:1,fr:'Vous êtes en bas. Regardez la manche à air : elle montre où va le vent, et donc le nuage. Quittez le nuage par le bon panneau de sortie (touchez un panneau vert).',en:'You are downstairs. Look at the windsock: it shows where the wind, and so the cloud, is going. Leave the cloud through the right exit sign (tap a green sign).'},
   {n:'rally',ok:['rlU'],noG:1,fr:'Vous êtes sorti du nuage. Rejoignez maintenant le point de rassemblement situé face au vent (touchez le bon point de rassemblement).',en:'You are out of the cloud. Now go to the assembly point that is upwind (tap the right assembly point).'},
   {n:'radio',fr:'Vous êtes en sécurité : prévenez le MP desk par radio (touchez la radio).',en:'You are safe: inform the MP desk by radio (tap the radio).'}];
- return{parts,steps:st,w,pp,S,center:[0,.45,0],radius:1.55,decorF:DECOR.out,rig:windRig,
+ return{parts,steps:st,w,pp,S,G,center:[.15,.82,-.2],radius:1.6,decorF:DECOR.out,rig:windRig,
   hints:{leak:{fr:'Ne vous approchez jamais de la fuite.',en:'Never go near the leak.'},exD:{fr:'Non : sous le vent, le nuage vous suit. Sortez vent de travers.',en:'No: downwind, the cloud follows you. Leave crosswind.'},exU:{fr:'Non : vous traverseriez le nuage et passeriez près de la fuite. Sortez d\'abord vent de travers.',en:'No: you would cross the cloud and pass near the leak. Leave crosswind first.'},rlD:{fr:'Non : ce point est sous le vent, le nuage y arrive.',en:'No: this point is downwind, the cloud is heading there.'}},
-  hintFn(p){if(step==0&&p.n&&p.n.startsWith('ex'))return fr2()?'D\'abord le masque, avant de traverser la zone contaminée !':'Respirator first, before crossing the contaminated area!'},
+  hintFn(p){if(step==0&&(p.n=='door'||(p.n&&p.n.startsWith('ex'))))return fr2()?'D\'abord le masque, avant de sortir dans la zone contaminée !':'Respirator first, before going out into the contaminated area!';if(step==1&&p.n&&p.n.startsWith('ex'))return fr2()?'Sortez d\'abord du bâtiment par la porte de secours.':'First leave the building through the emergency door.'},
   onStep(k,sc,p){if(k==1){FX.mk=0}
-   if(k==2){const sd=p.n=='exL'?1:-1,E=vs(pp,.85*sd),U=va(E,vs(w,-.95)),D=va(E,vs(w,.95));FX.wt=va(E,vs(nrm(E),-.18));FX.side=sd;
-    sc.parts.forEach(q=>{if(!q.rl)return;const pos=q.rl=='rlU'?U:D,r=[0,Math.atan2(-pos[0],-pos[2]),0],d=nrm(sub([0,0,0],pos));if(q.m=='cyl'){q.p=[pos[0],.33,pos[2]]}else if(q.m=='box'){q.p=[pos[0],.66,pos[2]];q.r=r}else{q.p=va([pos[0],.66,pos[2]],vs(d,.013));q.r=r}q.grow=-1.2});FX.rU=U}
-   if(k==3){FX.wt=va(FX.rU,vs(nrm(sub(FX.wp,FX.rU)),.2));const rd=sc.parts.find(q=>q.wradio);rd.grow=-2.2}
-   if(k==4){beep(1200,.05);setTimeout(()=>say(fr2()?'MP desk, ici l\'agent de la Gate. Fuite chimique, nuage toxique. Je suis au point de rassemblement. Terminé.':'MP desk, this is the gate officer. Chemical leak, toxic cloud. I am at the assembly point. Over.'),400)}},
-  endTxt:{fr:'Bien joué : masque d\'abord, sortie vent de travers pour quitter le nuage, puis point de rassemblement face au vent, et alerte au MP desk. Ne revenez jamais vers le nuage.',en:'Well done: respirator first, leave the cloud crosswind, then go to the upwind assembly point and alert the MP desk. Never go back toward the cloud.'}}}
-function windRig(now,dt){const F=FX,w=sc.w,k=1;
- // windsock flutter
+   if(k==2){dh.t=dh.max;beep(520,.06);FX.path=[[-.5,.8,-.95],[-.5,.8,-.62],[.25,.8,-.62],[.25,.8,-.5],[.25,0,.5],[G[0],0,G[2]]];FX.pw=0}
+   if(k==3){const sd=p.n=='exL'?1:-1,E=at(vs(pp,.85*sd));let U,D;for(const dd of [.95,.8,.65,.5]){U=va(E,vs(w,-dd));D=va(E,vs(w,dd));if(WOK(U)&&WOK(D))break}FX.path.push(va(E,vs(nrm(sub(E,G)),-.18)));
+    sc.parts.forEach(q=>{if(!q.rl)return;const pos=q.rl=='rlU'?U:D,r=face(pos,E),d=nrm(sub(E,pos));if(q.m=='cyl'){q.p=[pos[0],.33,pos[2]]}else if(q.m=='box'){q.p=[pos[0],.66,pos[2]];q.r=r}else{q.p=va([pos[0],.66,pos[2]],vs(d,.013));q.r=r}q.grow=-1.2});FX.rU=U;FX.rE=E}
+   if(k==4){FX.path.push(va(FX.rU,vs(nrm(sub(FX.rE,FX.rU)),.2)));sc.parts.forEach(q=>{if(q.wradio||q.wrant||q.wrled)q.grow=-2.4})}
+   if(k==5){FX.talk=0;beep(1200,.05);setTimeout(()=>say(fr2()?'MP desk, ici l\'agent du bâtiment. Fuite chimique, nuage toxique. Je suis au point de rassemblement. Terminé.':'MP desk, this is the building officer. Chemical leak, toxic cloud. I am at the assembly point. Over.'),400)}},
+  endTxt:{fr:'Bien joué : masque d\'abord, sortie par l\'escalier de secours, quitter le nuage vent de travers, point de rassemblement face au vent, puis alerte au MP desk. Ne revenez jamais vers le nuage.',en:'Well done: respirator first, out through the emergency stairs, leave the cloud crosswind, go to the upwind assembly point, then alert the MP desk. Never go back toward the cloud.'}}}
+function windRig(now,dt){const F=FX,w=sc.w,kk=wa.k;
  const MS0=va(sc.S,vs(sc.pp,-.5)),top=[MS0[0],1.06,MS0[2]],dr=nrm(va(va(w,vs(sc.pp,.1*Math.sin(now*3.1))),[0,-.12-.05*Math.sin(now*2.3),0]));
  sc.parts.forEach(p=>{if(p.sock!=null){const i=p.sock,L=.1,r=.075-.012*i,c=va(top,vs(dr,L*(i+.5)));p.M=colM(dr,c,2*r,L,2*r)}});
- // toxic cloud
  F.acc.c=(F.acc.c||0)+dt*14;const v0=sub(W(w),W([0,0,0]));while(F.acc.c>1){F.acc.c--;const sp=.22+Math.random()*.08;spawn({p:W([sc.S[0]+rnd(-.06,.06),.33,sc.S[2]+rnd(-.06,.06)]),v:[v0[0]*sp+rnd(-.03,.03),rnd(.005,.03),v0[2]*sp+rnd(-.03,.03)],life:rnd(5,7),s0:.06,s1:.42,c:[.72,.83,.2],a:.2,g:0})}
- // walking agent
- let sp=0;if(F.wt){const d=sub(F.wt,F.wp),L=Math.hypot(d[0],d[2]);if(L>.02){const u=vs(d,1/L);F.wp=va(F.wp,vs(u,Math.min(L,dt*.45)));F.wf=nrm(vl(F.wf,u,Math.min(1,dt*6)));sp=1;F.ph+=dt*7}}
- const tm=F.mk!=null?(F.mk+=dt):null,lat=crs([0,1,0],F.wf),kk=wa.k,H=va(F.wp,[0,1.37*kk,0]),pel=va(F.wp,[0,.8*kk,0]);let hL,hR,eL,eR;
- if(tm!=null&&tm<1.4){hL=va(H,va(vs(lat,.09*kk),vs(F.wf,.1*kk)));hR=va(H,va(vs(lat,-.09*kk),vs(F.wf,.1*kk)));eL=va(lat,[0,-.3,0]);eR=va(vs(lat,-1),[0,-.3,0])}
- const rd=sc.parts.find(p=>p.wradio);if(rd.k>0){const hp=va(va(pel,vs(lat,-.2*kk)),va([0,.25*kk,0],vs(F.wf,.12*kk)));hR=va(hp,[0,-.03*kk,0]);rd.p=hp;rd.r=[0,Math.atan2(F.wf[0],F.wf[2]),0]}
- standPose(wa,F.wp,F.wf,{sp,ph:F.ph,hL,hR,epL:eL,epR:eR});
- const mk=sc.parts.find(p=>p.wmask);if(tm!=null){mk.k=1;const bag=sc.parts.find(p=>p.n=='mask');if(bag)bag.k=0;mk.M=frame(vs(lat,.15*kk),[0,.17*kk,0],vs(F.wf,.09*kk),va(va(H,vs(F.wf,.1*kk)),[0,-.03*kk,0]))}}
+ // walk along the path
+ let sp=0;if(F.path&&F.path.length){const t=F.path[0],d=sub(t,F.wp),L=Math.hypot(...d);if(L<.02){F.path.shift()}else{const u=vs(d,1/L);F.wp=va(F.wp,vs(u,Math.min(L,dt*.42)));const hz=nrm([u[0],0,u[2]]);if(Math.hypot(u[0],u[2])>.1)F.wf=nrm(vl(F.wf,hz,Math.min(1,dt*7)));sp=1;F.ph+=dt*7}}
+ // face the viewer for the radio call
+ if(step>=4&&!sp&&lastCam){const lc=tp(inv(place),lastCam),d=nrm([lc[0]-F.wp[0],0,lc[2]-F.wp[2]]);F.wf=nrm(vl(F.wf,d,Math.min(1,dt*2.5)))}
+ const tm=F.mk!=null?(F.mk+=dt):null,f=F.wf,lat=crs([0,1,0],f),H=va(F.wp,[0,1.37*kk,0]),pel=va(F.wp,[0,.8*kk,0]);let hL,hR,eL,eR;
+ if(tm!=null&&tm<1.4){hL=va(H,va(vs(lat,.09*kk),vs(f,.1*kk)));hR=va(H,va(vs(lat,-.09*kk),vs(f,.1*kk)));eL=va(lat,[0,-.3,0]);eR=va(vs(lat,-1),[0,-.3,0])}
+ const rd=sc.parts.find(p=>p.wradio),an=sc.parts.find(p=>p.wrant),led=sc.parts.find(p=>p.wrled);
+ if(rd.k>0){const talk=step>=5&&(F.talk=(F.talk||0)+dt)<9,hp=talk?va(H,va(vs(lat,-.075*kk),va(vs(f,.075*kk),[0,-.05*kk,0]))):va(va(pel,vs(lat,-.17*kk)),va([0,.3*kk,0],vs(f,.16*kk)));hR=hp;eR=talk?va(vs(lat,-1),[0,-.4,0]):undefined;
+  const up=[0,1,0],rf=nrm(vl(f,lat,-.25));rd.M=frame(vs(crs(up,rf),.055*kk*1.8),vs(up,.13*kk*1.8),vs(rf,.035*kk*1.8),va(hp,[0,.04*kk,0]));
+  an.k=rd.k;an.M=colM(up,va(va(hp,[0,.22*kk,0]),vs(crs(up,rf),.02*kk)),.014*kk,.13*kk,.014*kk);led.k=rd.k;const on=talk||Math.floor(now*2)%2==0;led.M=mul(T(...va(hp,va([0,.14*kk,0],vs(rf,.034*kk)))),S(.022*kk,.022*kk,.022*kk));led.c=on?[.2,1,.5]:[.1,.35,.2]}
+ standPose(wa,F.wp,f,{sp,ph:F.ph,hL,hR,epL:eL,epR:eR});
+ const mk=sc.parts.find(p=>p.wmask);if(tm!=null){mk.k=1;const bag=sc.parts.find(p=>p.n=='mask');if(bag)bag.k=0;mk.M=frame(vs(lat,.15*kk),[0,.17*kk,0],vs(f,.09*kk),va(va(H,vs(f,.1*kk)),[0,-.03*kk,0]))}}
 // ---------- MASK (full-face respirator) ----------
 let mm;
 function sceneMask(){const f=nrm([.6,0,.8]),lat=crs([0,1,0],f),a=Math.atan2(f[0],f[2]),A=[-.1,0,-.1],H=va(A,[0,1.37,0]);
@@ -592,7 +613,7 @@ function newScene(){clearTimeout(doneT);fxReset();hush();spoken='';buildTex();sc
 function narr(){const s=sc.steps[step],key=cur+step+lang;if(!s||key==spoken||(arOn&&!placed))return;spoken=key;say(s[lang].replace(/\s*\([^)]*\)/g,'').replace(/[«»]/g,''))}
 function msn(){setTimeout(narr,30);const s=sc.steps[step],n=sc.steps.length,trk='<div class="stp">'+sc.steps.map((_,i)=>`<i class="${i<step?'ok':i==step?'cur':''}">${i<step?'✓':i+1}</i>`).join('<b>➜</b>')+'</div>',txt=s?trk+`<div class="tx"><span>▶</span><span>${s[lang]}</span></div>`+(helpOn?`<div class="gd">💡 ${s.noG?(lang=='fr'?'À vous de choisir : réfléchissez !':'Your choice: think it through!'):(lang=='fr'?'Suivez la flèche jaune':'Follow the yellow arrow')}</div>`:''):(n?trk:'');$('msn').innerHTML=txt;$('msnAR').innerHTML=placed||!arOn?txt:(hts?t('place'):t('placeNoHit'))}
 function partM(p){let base=p.grp&&FX.G&&FX.G[p.grp]?mul(place,FX.G[p.grp]):place;if(p.grp2&&FX.G[p.grp2])base=mul(base,FX.G[p.grp2]);if(p.M)return mul(base,p.M);let m=base;if(p.hg){const h=p.hg;m=mul(m,mul(T(...h.pv),mul(h.ax=='x'?RX(h.a):RY(h.a),T(-h.pv[0],-h.pv[1],-h.pv[2]))))}m=mul(m,T(...p.p));if(p.r)m=mul(m,mul(RY(p.r[1]),mul(RX(p.r[0]),RZ(p.r[2]))));const k=p.k==null?1:p.k;return mul(m,S(p.s[0]*k,p.s[1]*k,p.s[2]*k))}
-function drawScene(time,cam){fxUpdate(time);const bl=Math.floor(time/400)%2==0;
+function drawScene(time,cam){if(cam)lastCam=cam;fxUpdate(time);const bl=Math.floor(time/400)%2==0;
  if(sc.decor&&(!arOn||decorAR))sc.decor.forEach(p=>{if(p.wn&&arOn)return;if(p.wn&&cam){const c=tp(place,p.p),w=nrm(tp(place,[p.wn[0]+p.p[0],p.wn[1]+p.p[1],p.wn[2]+p.p[2]]).map((v,k)=>v-c[k]));if(dot(sub(cam,c),w)>0)return}
   if(p.beacon){draw(p.m,partM(p),bl?[1,.6,.1]:[.5,.25,.05],1,bl?1:0);return}draw(p.m,partM(p),p.c,p.a,p.e)});
  const QS=[];sc.parts.forEach(p=>{if(p.k===0)return;let M=partM(p);if(p.m=='quad'){QS.push([p.tex,M]);return}
