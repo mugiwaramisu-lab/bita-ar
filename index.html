@@ -44,9 +44,12 @@ main{max-width:1000px;margin:0 auto;padding:16px}
 #ov.on{display:block}
 .help{font-size:14px;color:var(--mut)}
 .diag{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#101418;color:#c9f5d6;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
-.done{position:absolute;inset:0;display:none;place-items:center;background:rgba(10,12,16,.55);pointer-events:auto}
+.done{position:absolute;inset:0;display:none;place-items:center;background:transparent;pointer-events:none}
 .done.on{display:grid}
-.done div{background:#fff;color:var(--ink);border-radius:18px;padding:20px;text-align:center;max-width:340px}
+.gd{margin-top:6px;font-weight:800;color:#ffd23a;text-shadow:0 1px 3px rgba(0,0,0,.9);font-size:15px}
+.done>div{background:rgba(14,18,24,.42);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);border:1.5px solid rgba(255,255,255,.45);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85);border-radius:20px;padding:22px;text-align:center;max-width:360px;box-shadow:0 10px 34px rgba(0,0,0,.35);pointer-events:auto;animation:dIn .6s ease-out}
+@keyframes dIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.done p{font-size:16px;line-height:1.45}
 .done h2{margin:6px 0}
 footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </style>
@@ -65,7 +68,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 2.1 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 2.2 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>
 {
 // ---------- texts ----------
@@ -193,7 +196,7 @@ function sceneFire(){const parts=[
  ...(gd=human()).parts];
  return{parts,rig:fireRig,steps:[{n:'pin',fr:'L\'agent tient un extincteur à poudre ABC (feux de solides, liquides et gaz). Retirez la goupille (touchez l\'anneau jaune).',en:'The officer holds an ABC powder extinguisher (fires of solids, liquids and gases). Pull the pin (tap the yellow ring).'},{n:'base',fr:'Visez la base des flammes (touchez le bas du feu, au niveau de la poubelle).',en:'Aim at the base of the flames (tap the bottom of the fire, at the bin).'},{n:'handle',fr:'Appuyez sur la poignée (touchez la poignée noire).',en:'Squeeze the handle (tap the black handle).'},{n:'base',fr:'Balayez de gauche à droite à la base : touchez encore la base du feu.',en:'Sweep from side to side at the base: tap the base of the fire again.'}],
   hints:{flame:{fr:'Ne visez pas les flammes : visez leur base.',en:'Do not aim at the flames: aim at their base.'},flame2:{fr:'Visez la base, pas les flammes.',en:'Aim at the base, not the flames.'},flame3:{fr:'Visez la base, pas les flammes.',en:'Aim at the base, not the flames.'},body:{fr:'Commencez par la goupille.',en:'Start with the pin.'}},
-  fx:'fire',onStep(k,sc){if(k==1){const pn=sc.parts.find(p=>p.n=='pin');pn.fly=0}if(k==2)FX.aim=1.6;if(k==3){FX.spray=1;FX.rc=1;FX.kT=.55;sprayOn(true)}if(k==4){FX.sweep=1;FX.kT=0}},center:[-.12,.5,0],radius:1.3}}
+  endTxt:{fr:'Bien joué : PASS = goupille, viser la base des flammes, presser la poignée, balayer. Gardez toujours la sortie derrière vous.',en:'Well done: PASS = Pull the pin, Aim at the base of the flames, Squeeze the handle, Sweep. Always keep the exit behind you.'},guide:[{n:'pin',o:[0,.03,0]},{n:'base',d:'z',o:[0,.02,.3],gap:.04},{n:'handle',o:[0,.04,0]},{n:'base',d:'z',o:[0,.02,.3],gap:.04,sw:1}],fx:'fire',onStep(k,sc){if(k==1){const pn=sc.parts.find(p=>p.n=='pin');pn.fly=0}if(k==2)FX.aim=1.6;if(k==3){FX.spray=1;FX.rc=1;FX.kT=.55;sprayOn(true)}if(k==4){FX.sweep=1;FX.kT=0}},center:[-.12,.5,0],radius:1.3}}
 function casualty(){const Sh='#4a6fa5',Pn='#2b2f36',K='#e3a27c',Bt='#111111';return[
  P('box',[-.5,.1,-.33],[.36,.18,.5],Sh,{n:'person',pick:.3,torso:1}),P('box',[-.5,.09,-.02],[.32,.16,.16],Pn),ball([-.5,.11,-.72],.1,K),limb([-.5,.1,-.63],[-.5,.1,-.57],.045,K),
  ball([-.7,.11,-.52],.06,Sh),ball([-.3,.11,-.52],.06,Sh),
@@ -441,9 +444,9 @@ function fxDraw(time){gl.depthMask(false);
  gl.depthMask(true)}
 const SC={fire:sceneFire,choix:sceneChoose,aed:sceneAED,bleed:sceneBleed,veh:sceneVeh};DECOR.choix=DECOR.fire;DECOR.bleed=DECOR.aed;
 let cur='fire',sc=null,step=0,place=I(),placed=false;
-function newScene(){fxReset();hush();spoken='';buildTex();sc=SC[cur]();sc.decor=DECOR[cur]();step=0;placed=false;$('done').classList.remove('on');$('doneAR').classList.remove('on');msn()}
+function newScene(){clearTimeout(doneT);fxReset();hush();spoken='';buildTex();sc=SC[cur]();sc.decor=DECOR[cur]();step=0;placed=false;$('done').classList.remove('on');$('doneAR').classList.remove('on');msn()}
 function narr(){const s=sc.steps[step],key=cur+step+lang;if(!s||key==spoken||(arOn&&!placed))return;spoken=key;say(s[lang].replace(/\s*\([^)]*\)/g,'').replace(/[«»]/g,''))}
-function msn(){setTimeout(narr,30);const s=sc.steps[step],n=sc.steps.length,trk='<div class="stp">'+sc.steps.map((_,i)=>`<i class="${i<step?'ok':i==step?'cur':''}">${i<step?'✓':i+1}</i>`).join('<b>➜</b>')+'</div>',txt=s?trk+`<div class="tx"><span>▶</span><span>${s[lang]}</span></div>`:(n?trk:'');$('msn').innerHTML=txt;$('msnAR').innerHTML=placed||!arOn?txt:(hts?t('place'):t('placeNoHit'))}
+function msn(){setTimeout(narr,30);const s=sc.steps[step],n=sc.steps.length,trk='<div class="stp">'+sc.steps.map((_,i)=>`<i class="${i<step?'ok':i==step?'cur':''}">${i<step?'✓':i+1}</i>`).join('<b>➜</b>')+'</div>',txt=s?trk+`<div class="tx"><span>▶</span><span>${s[lang]}</span></div>`+(sc.guide&&sc.guide[step]?`<div class="gd">💡 ${lang=='fr'?'Suivez la flèche jaune':'Follow the yellow arrow'}</div>`:''):(n?trk:'');$('msn').innerHTML=txt;$('msnAR').innerHTML=placed||!arOn?txt:(hts?t('place'):t('placeNoHit'))}
 function partM(p){let base=p.grp&&FX.G&&FX.G[p.grp]?mul(place,FX.G[p.grp]):place;if(p.grp2&&FX.G[p.grp2])base=mul(base,FX.G[p.grp2]);if(p.M)return mul(base,p.M);let m=base;if(p.hg){const h=p.hg;m=mul(m,mul(T(...h.pv),mul(h.ax=='x'?RX(h.a):RY(h.a),T(-h.pv[0],-h.pv[1],-h.pv[2]))))}m=mul(m,T(...p.p));if(p.r)m=mul(m,mul(RY(p.r[1]),mul(RX(p.r[0]),RZ(p.r[2]))));const k=p.k==null?1:p.k;return mul(m,S(p.s[0]*k,p.s[1]*k,p.s[2]*k))}
 function drawScene(time,cam){fxUpdate(time);const bl=Math.floor(time/400)%2==0;
  if(sc.decor&&(!arOn||decorAR))sc.decor.forEach(p=>{if(p.wn&&arOn)return;if(p.wn&&cam){const c=tp(place,p.p),w=nrm(tp(place,[p.wn[0]+p.p[0],p.wn[1]+p.p[1],p.wn[2]+p.p[2]]).map((v,k)=>v-c[k]));if(dot(sub(cam,c),w)>0)return}
@@ -455,7 +458,10 @@ function drawScene(time,cam){fxUpdate(time);const bl=Math.floor(time/400)%2==0;
   if(sc.fx=='aed'&&FX.jolt>0&&(p.n=='person'||p.pad||(!p.n&&!p.ring&&p.p[0]<-.3))){const j=FX.jolt,tor=p.n=='person'||p.pad||p.m=='sph'&&Math.abs(p.p[2]+.6)<.2;M=mul(T(0,(tor?.07:.045)*Math.abs(Math.sin(j*38+p.p[2]*21))*Math.min(1,j*2),0),M)}
   let c=p.c,e=p.e;if(p.blink){c=bl?[1,1,.6]:p.c;e=bl?1:0}if(p.haz){c=bl?[1,.7,.1]:[.45,.25,.05];e=bl?1:0}
   draw(p.m,M,c,p.a,e)});
- drawQuads(QS);fxDraw(time)}
+ drawQuads(QS);fxDraw(time);guideDraw(time)}
+function guideDraw(time){const g=sc.guide&&sc.guide[step];if(!g||!sc.steps[step])return;const tpN=sc.parts.find(q=>q.n==g.n&&q.k!==0);if(!tpN)return;
+ const Mt=partM(tpN),R=place.slice();R[12]=R[13]=R[14]=0;const dl=g.d=='z'?[0,0,-1]:[0,-1,0],gap=(g.gap||.05)+.03*(.5+.5*Math.sin(time/170)),sw=g.sw?.1*Math.sin(time/260):0,lp=[g.o[0]+sw-dl[0]*gap,g.o[1]-dl[1]*gap,g.o[2]-dl[2]*gap],ov=tp(R,lp),W=[Mt[12]+ov[0],Mt[13]+ov[1],Mt[14]+ov[2]],A=mul(T(...W),mul(R,RX(g.d=='z'?-Math.PI/2:Math.PI))),pu=.75+.25*Math.sin(time/120),c=[1,.82*pu+.1,.08];
+ draw('cone',mul(A,mul(T(0,-.07,0),S(.12,.14,.12))),c,1,1);draw('cyl',mul(A,mul(T(0,-.22,0),S(.045,.17,.045))),c,1,1)}
 function fb(txt,bad){[$('fb'),$('fbAR')].forEach(e=>{e.textContent=txt;e.classList.toggle('bad',!!bad);e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)})}
 function beep(f,d){try{const A=window._ac=window._ac||new(window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+(d||.1))}catch(e){}}
 function avail(p){if(!p.in)return true;if(p.in=='cabin')return sc.parts.some(q=>q.door&&q.hg.a*Math.sign(q.hg.max)>.6);const l=sc.parts.find(q=>q.n==p.in);return l&&l.hg.a*Math.sign(l.hg.max)>.6}
@@ -463,7 +469,8 @@ function pick(o,d){let best=null,bs=1e9;sc.parts.forEach(p=>{if(!p.n||p.k===0||!
 function act(p){FX.idle=0;if(p&&p.hg&&p.tog){p.hg.t=p.hg.t?0:p.hg.max;beep(p.hg.t?520:380,.06);return}if(!p||!sc.steps[step])return;const s=sc.steps[step];
  if(s.ok?s.ok.includes(p.n):p.n==s.n){step++;beep(880,.12);if(sc.onStep)sc.onStep(step,sc,p);fb(t('good'));if(step>=sc.steps.length)finish();else msn()}
  else{beep(220,.15);FX.hintT=3.5;if(sc.onWrong)sc.onWrong(p);const h=(sc.hintFn&&sc.hintFn(p))||sc.hints[p.n];fb(h?(typeof h=='string'?h:h[lang]):(lang=='fr'?'Pas encore : ':'Not yet: ')+s[lang],true)}}
-function finish(){try{const ag=JSON.parse(localStorage.getItem('bita-agent')||'null');if(ag&&ag.fn){const k=(ag.fn+' '+ag.ln).trim().toLowerCase().replace(/\s+/g,' '),D=JSON.parse(localStorage.getItem('bita-ar-done')||'{}');(D[k]=D[k]||{})[cur]=new Date().toISOString().slice(0,10);localStorage.setItem('bita-ar-done',JSON.stringify(D))}}catch(e){}msn();const tx=sc.endTxt?sc.endTxt[lang]:'';setTimeout(()=>say(t('done')+'. '+tx),sc.fx=='aed'?2600:400);[['dT','dP','done'],['dTA','dPA','doneAR']].forEach(([a,b,c])=>{$(a).textContent=t('done');$(b).textContent=tx;$(c).classList.add('on')})}
+function finish(){try{const ag=JSON.parse(localStorage.getItem('bita-agent')||'null');if(ag&&ag.fn){const k=(ag.fn+' '+ag.ln).trim().toLowerCase().replace(/\s+/g,' '),D=JSON.parse(localStorage.getItem('bita-ar-done')||'{}');(D[k]=D[k]||{})[cur]=new Date().toISOString().slice(0,10);localStorage.setItem('bita-ar-done',JSON.stringify(D))}}catch(e){}msn();const tx=sc.endTxt?sc.endTxt[lang]:'',me=sc;clearTimeout(doneT);doneT=setTimeout(()=>{if(sc!==me)return;say(t('done')+'. '+tx);[['dT','dP','done'],['dTA','dPA','doneAR']].forEach(([a,b,c])=>{$(a).textContent=t('done');$(b).textContent=tx;$(c).classList.add('on')})},DONE_MS)}
+let doneT=0;const DONE_MS=25000;
 // ---------- 3D viewer (fallback) ----------
 let vw={yaw:.7,pitch:.55,dist:1.9,raf:0,on:false,cam:false},ptrs=new Map();
 function viewMat(){const c=sc.center,d=vw.dist*sc.radius,e=[c[0]+d*Math.cos(vw.pitch)*Math.sin(vw.yaw),c[1]+d*Math.sin(vw.pitch),c[2]+d*Math.cos(vw.pitch)*Math.cos(vw.yaw)];return{V:lookAt(e,c,[0,1,0]),e}}
