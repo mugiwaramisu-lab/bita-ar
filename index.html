@@ -68,7 +68,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arH"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 2.3 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 2.4 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>
 {
 // ---------- texts ----------
@@ -164,14 +164,24 @@ function frame(x,y,z,p){const m=I();m[0]=x[0];m[1]=x[1];m[2]=x[2];m[4]=y[0];m[5]
 function setLimb(p,A,B,r){const d=sub(B,A),L=Math.hypot(...d)||1e-4;p.M=colM(vs(d,1/L),vm(A,B),2*r,L,2*r)}
 function setBall(p,c,r){p.M=mul(T(...c),S(2*r,2*r,2*r))}
 function ik(S0,H,a,b,pole){const d=sub(H,S0);let L=Math.hypot(...d)||1e-4;const dir=vs(d,1/L);L=Math.min(L,a+b-1e-3);const x=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(0,a*a-x*x));const pp=nrm(sub(pole,vs(dir,dot(pole,dir))));return[va(va(S0,vs(dir,x)),vs(pp,h)),va(S0,vs(dir,L))]}
-function human(o){o=o||{};const U=o.u||'#22324a',Pn=o.pn||'#1b2638',K=o.skin||'#e3a27c',B='#111111',k=o.k||1,mk=(c,m)=>P(m||'cyl',[0,0,0],[1,1,1],c);
+const SKINS=['#e3a27c','#c98b62','#8d5a3b','#f1c6a4','#6e452c'],HAIRS=['#2a1d14','#4a3220','#141414','#8a6a3a','#6b6b6b'];
+function human(o){o=o||{};const U=o.u||'#22324a',Pn=o.pn||'#1b2638',K=o.skin||SKINS[Math.floor(Math.random()*SKINS.length)],B='#111111',k=o.k||1,mk=(c,m)=>P(m||'cyl',[0,0,0],[1,1,1],c);
  const h={k,head:mk(K,'sph'),neckp:mk(K),torso:mk(U,'box'),pelv:mk(Pn,'box'),belt:mk(B,'box'),uaL:mk(U),faL:mk(U),hdL:mk(K,'sph'),uaR:mk(U),faR:mk(U),hdR:mk(K,'sph'),shL:mk(U,'sph'),shR:mk(U,'sph'),
   thL:mk(Pn),snL:mk(Pn),knL:mk(Pn,'sph'),thR:mk(Pn),snR:mk(Pn),knR:mk(Pn,'sph'),ftL:mk(B,'box'),ftR:mk(B,'box')};
+ const dk=C(K).map(v=>Math.max(0,v*.86)),hx='#'+dk.map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');
+ Object.assign(h,{eyeL:mk('#ffffff','sph'),eyeR:mk('#ffffff','sph'),pupL:mk('#2b1d14','sph'),pupR:mk('#2b1d14','sph'),brL:mk('#2e2219','box'),brR:mk('#2e2219','box'),nose:mk(hx,'sph'),mouth:mk('#9c4a46','box'),earL:mk(K,'sph'),earR:mk(K,'sph')});if(o.civil)h.hair=mk(HAIRS[Math.floor(Math.random()*HAIRS.length)],'sph');
  if(!o.civil){h.cap=mk(Pn);h.brim=mk(Pn,'box');h.badge=mk('#c9a227','box');h.lbF=P('quad',[0,0,0],[1,1,1],'#ffffff',{tex:'sec'});h.lbB=P('quad',[0,0,0],[1,1,1],'#ffffff',{tex:'sec'})}
  h.parts=Object.keys(h).filter(q=>h[q]&&h[q].m).map(q=>h[q]);return h}
 function pose(h,J){const k=h.k,up=nrm(sub(J.neck,J.pel)),lat=nrm(J.lat),f=nrm(crs(lat,up)),tl=Math.hypot(...sub(J.neck,J.pel)),tc=vm(J.pel,J.neck);
  h.torso.M=frame(vs(lat,.34*k),vs(up,tl),vs(f,.2*k),tc);h.pelv.M=frame(vs(lat,.32*k),vs(up,.13*k),vs(f,.2*k),J.pel);h.belt.M=frame(vs(lat,.325*k),vs(up,.03*k),vs(f,.205*k),va(J.pel,vs(up,.06*k)));
  const hu=J.hup?nrm(J.hup):up,hd=va(J.neck,vs(hu,.15*k));h.head.M=frame(vs(lat,.19*k),vs(hu,.22*k),vs(f,.2*k),hd);setLimb(h.neckp,J.neck,va(J.neck,vs(hu,.07*k)),.042*k);
+ if(h.eyeL){const hf=nrm(crs(lat,hu)),F=(a,b,c)=>va(hd,va(vs(lat,a*k),va(vs(hu,b*k),vs(hf,c*k)))),bl=(Date.now()+(h.bo=h.bo||Math.random()*4000))%4300<140?.15:1;
+  [[h.eyeL,1],[h.eyeR,-1]].forEach(([e,sg])=>{e.M=frame(vs(lat,.03*k),vs(hu,.026*k*bl),vs(hf,.02*k),F(.036*sg,.02,.083))});
+  [[h.pupL,1],[h.pupR,-1]].forEach(([e,sg])=>{e.M=frame(vs(lat,.015*k),vs(hu,.017*k*bl),vs(hf,.012*k),F(.036*sg,.019,.093))});
+  [[h.brL,1],[h.brR,-1]].forEach(([e,sg])=>{e.M=frame(vs(lat,.038*k),vs(hu,.008*k),vs(hf,.012*k),F(.037*sg,.052,.082))});
+  h.nose.M=frame(vs(lat,.024*k),vs(hu,.036*k),vs(hf,.03*k),F(0,-.008,.098));h.mouth.M=frame(vs(lat,.04*k),vs(hu,.009*k),vs(hf,.012*k),F(0,-.05,.087));
+  [[h.earL,1],[h.earR,-1]].forEach(([e,sg])=>{e.M=frame(vs(lat,.022*k),vs(hu,.045*k),vs(hf,.03*k),F(.094*sg,0,-.005))});
+  if(h.hair)h.hair.M=frame(vs(lat,.2*k),vs(hu,.14*k),vs(hf,.21*k),F(0,.05,-.014))}
  if(h.cap){const hf=nrm(crs(lat,hu));h.cap.M=frame(vs(lat,.205*k),vs(hu,.07*k),vs(hf,.205*k),va(hd,vs(hu,.075*k)));h.brim.M=frame(vs(lat,.17*k),vs(hu,.012*k),vs(hf,.1*k),va(va(hd,vs(hu,.05*k)),vs(hf,.12*k)));
   const lp=va(tc,vs(up,.08*k));h.lbF.M=frame(vs(crs(up,f),.28*k),vs(up,.07*k),f,va(lp,vs(f,.102*k)));h.lbB.M=frame(vs(crs(up,vs(f,-1)),.28*k),vs(up,.07*k),vs(f,-1),va(lp,vs(f,-.102*k)));
   h.badge.M=frame(vs(lat,.05*k),vs(up,.05*k),vs(f,.01*k),va(va(J.neck,vs(up,-.08*k)),va(vs(lat,.1*k),vs(f,.1*k))))}
@@ -201,7 +211,8 @@ function sceneFire(){const parts=[
  return{parts,rig:fireRig,steps:[{n:'pin',fr:'L\'agent tient un extincteur à poudre ABC (feux de solides, liquides et gaz). Retirez la goupille (touchez l\'anneau jaune).',en:'The officer holds an ABC powder extinguisher (fires of solids, liquids and gases). Pull the pin (tap the yellow ring).'},{n:'base',fr:'Visez la base des flammes (touchez le bas du feu, au niveau de la poubelle).',en:'Aim at the base of the flames (tap the bottom of the fire, at the bin).'},{n:'handle',fr:'Appuyez sur la poignée (touchez la poignée noire).',en:'Squeeze the handle (tap the black handle).'},{n:'base',fr:'Balayez de gauche à droite à la base : touchez encore la base du feu.',en:'Sweep from side to side at the base: tap the base of the fire again.'}],
   hints:{flame:{fr:'Ne visez pas les flammes : visez leur base.',en:'Do not aim at the flames: aim at their base.'},flame2:{fr:'Visez la base, pas les flammes.',en:'Aim at the base, not the flames.'},flame3:{fr:'Visez la base, pas les flammes.',en:'Aim at the base, not the flames.'},body:{fr:'Commencez par la goupille.',en:'Start with the pin.'}},
   endTxt:{fr:'Bien joué : PASS = goupille, viser la base des flammes, presser la poignée, balayer. Gardez toujours la sortie derrière vous.',en:'Well done: PASS = Pull the pin, Aim at the base of the flames, Squeeze the handle, Sweep. Always keep the exit behind you.'},guide:[{n:'pin',o:[0,.03,0]},{n:'base',d:'z',o:[0,.02,.3],gap:.04},{n:'handle',o:[0,.04,0]},{n:'base',d:'z',o:[0,.02,.3],gap:.04,sw:1}],fx:'fire',onStep(k,sc){if(k==1){const pn=sc.parts.find(p=>p.n=='pin');pn.fly=0}if(k==2)FX.aim=1.6;if(k==3){FX.spray=1;FX.rc=1;FX.kT=.55;sprayOn(true)}if(k==4){FX.sweep=1;FX.kT=0}},center:[-.12,.5,0],radius:1.3}}
-function casualty(){const Sh='#4a6fa5',Pn='#2b2f36',K='#e3a27c',Bt='#111111';return[
+function casualty(o){o=o||{};const Sh='#4a6fa5',Pn='#2b2f36',K='#e3a27c',Bt='#111111',x0=-.5,z0=-.72,y0=.11,eyes=o.open?[P('sph',[x0+.036,y0+.084,z0-.022],[.03,.02,.026],'#ffffff'),P('sph',[x0-.036,y0+.084,z0-.022],[.03,.02,.026],'#ffffff'),P('sph',[x0+.036,y0+.094,z0-.02],[.015,.012,.017],'#2b1d14'),P('sph',[x0-.036,y0+.094,z0-.02],[.015,.012,.017],'#2b1d14')]:[P('box',[x0+.036,y0+.093,z0-.022],[.03,.005,.006],'#3a2a1e'),P('box',[x0-.036,y0+.093,z0-.022],[.03,.005,.006],'#3a2a1e')];return[
+ ...eyes,P('box',[x0+.037,y0+.083,z0-.052],[.038,.008,.008],'#2e2219'),P('box',[x0-.037,y0+.083,z0-.052],[.038,.008,.008],'#2e2219'),P('sph',[x0,y0+.098,z0+.006],[.024,.03,.034],'#c98b62'),P('box',[x0,y0+.088,z0+.05],[.04,.008,.009],'#9c4a46'),P('sph',[x0+.094,y0,z0],[.022,.03,.045],K),P('sph',[x0-.094,y0,z0],[.022,.03,.045],K),P('sph',[x0,y0-.01,z0-.03],[.2,.16,.17],'#3a2a1e'),
  P('box',[-.5,.1,-.33],[.36,.18,.5],Sh,{n:'person',pick:.3,torso:1}),P('box',[-.5,.09,-.02],[.32,.16,.16],Pn),ball([-.5,.11,-.72],.1,K),limb([-.5,.1,-.63],[-.5,.1,-.57],.045,K),
  ball([-.7,.11,-.52],.06,Sh),ball([-.3,.11,-.52],.06,Sh),
  limb([-.58,.08,.05],[-.59,.075,.48],.07,Pn),limb([-.59,.075,.48],[-.6,.065,.88],.055,Pn),P('box',[-.6,.08,.93],[.09,.13,.07],Bt),
@@ -363,7 +374,7 @@ function bleedRig(now,dt){const F=FX;F.pt=(F.pt||0)+dt;F.J=F.J||{neck:[-1.03,.87
  const dz=F.dz;pose(rb,{pel:[-1.08,.45,-.2+dz],neck:F.J.neck,lat:[0,0,-1],hL:F.J.hL,hR:F.J.hR,kL:[-.93,.07,-.3+dz],fL:[-1.28,.05,-.3+dz],ffL:[-1,0,0],kR:[-.93,.07,-.1+dz],fR:[-1.28,.05,-.1+dz],ffR:[-1,0,0],hup:[.1,1,0]});
  const ph=step>=2;pose(wt,{pel:[-.25,.8,-1.08],neck:[-.25,1.22,-1.08],lat:[1,0,0],hL:[-.03,.67,-1.08],hR:ph?[-.35,1.36,-1.06]:[-.47,.67,-1.08],epR:[-1,-.6,0],fL:[-.16,.035,-1.08],fR:[-.34,.035,-1.08],kpL:[0,0,1],kpR:[0,0,1]});
  const phn=sc.parts.find(p=>p.phone);phn.k=ph?1:0;phn.M=frame([.02,0,0],[0,.1,0],[0,0,.05],[-.36,1.36,-1.05])}
-function sceneBleed(){BV=BVS[Math.floor(Math.random()*BVS.length)];WND=BV.w.slice();const cas=casualty();cas.forEach(p=>{if(p.torso){p.n='victim';p.pick=.25;delete p.torso}});
+function sceneBleed(){BV=BVS[Math.floor(Math.random()*BVS.length)];WND=BV.w.slice();const cas=casualty({open:1});cas.forEach(p=>{if(p.torso){p.n='victim';p.pick=.25;delete p.torso}});
  const parts=[...cas,P('box',[WND[0],WND[1]-.005,WND[2]],[.03,.012,.05],'#b3121a',{n:'wound',pick:.08,e:.6}),P('cyl',[WND[0]-.085,.002,WND[2]+.01],[.14,.004,.11],'#6d0a0e',{pool:1}),
   P('box',[-1.17,.04,.12],[.1,.08,.07],'#2f6fd6',{n:'gloves',pick:.08}),P('box',[-1.17,.081,.12],[.06,.004,.03],'#eaf2ff'),
   P('box',[-1.0,.025,.27],[.1,.05,.08],'#f4f1e8',{n:'bandage',pick:.08,bnd:1}),
