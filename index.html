@@ -65,7 +65,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 2.0 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 2.1 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>
 {
 // ---------- texts ----------
@@ -463,7 +463,7 @@ function pick(o,d){let best=null,bs=1e9;sc.parts.forEach(p=>{if(!p.n||p.k===0||!
 function act(p){FX.idle=0;if(p&&p.hg&&p.tog){p.hg.t=p.hg.t?0:p.hg.max;beep(p.hg.t?520:380,.06);return}if(!p||!sc.steps[step])return;const s=sc.steps[step];
  if(s.ok?s.ok.includes(p.n):p.n==s.n){step++;beep(880,.12);if(sc.onStep)sc.onStep(step,sc,p);fb(t('good'));if(step>=sc.steps.length)finish();else msn()}
  else{beep(220,.15);FX.hintT=3.5;if(sc.onWrong)sc.onWrong(p);const h=(sc.hintFn&&sc.hintFn(p))||sc.hints[p.n];fb(h?(typeof h=='string'?h:h[lang]):(lang=='fr'?'Pas encore : ':'Not yet: ')+s[lang],true)}}
-function finish(){msn();const tx=sc.endTxt?sc.endTxt[lang]:'';setTimeout(()=>say(t('done')+'. '+tx),sc.fx=='aed'?2600:400);[['dT','dP','done'],['dTA','dPA','doneAR']].forEach(([a,b,c])=>{$(a).textContent=t('done');$(b).textContent=tx;$(c).classList.add('on')})}
+function finish(){try{const ag=JSON.parse(localStorage.getItem('bita-agent')||'null');if(ag&&ag.fn){const k=(ag.fn+' '+ag.ln).trim().toLowerCase().replace(/\s+/g,' '),D=JSON.parse(localStorage.getItem('bita-ar-done')||'{}');(D[k]=D[k]||{})[cur]=new Date().toISOString().slice(0,10);localStorage.setItem('bita-ar-done',JSON.stringify(D))}}catch(e){}msn();const tx=sc.endTxt?sc.endTxt[lang]:'';setTimeout(()=>say(t('done')+'. '+tx),sc.fx=='aed'?2600:400);[['dT','dP','done'],['dTA','dPA','doneAR']].forEach(([a,b,c])=>{$(a).textContent=t('done');$(b).textContent=tx;$(c).classList.add('on')})}
 // ---------- 3D viewer (fallback) ----------
 let vw={yaw:.7,pitch:.55,dist:1.9,raf:0,on:false,cam:false},ptrs=new Map();
 function viewMat(){const c=sc.center,d=vw.dist*sc.radius,e=[c[0]+d*Math.cos(vw.pitch)*Math.sin(vw.yaw),c[1]+d*Math.sin(vw.pitch),c[2]+d*Math.cos(vw.pitch)*Math.cos(vw.yaw)];return{V:lookAt(e,c,[0,1,0]),e}}
