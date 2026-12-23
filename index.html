@@ -60,15 +60,15 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 <div class="intro"><p id="tIntro"></p><p class="status" id="st"></p><pre class="diag" id="diag"></pre></div>
 <div class="cards" id="cards"></div>
 <div class="row"><button class="go" id="bAR" disabled></button><a class="go" id="bOn" href="https://mugiwaramisu-lab.github.io/bita-ar/" target="_blank" rel="noopener" hidden style="text-decoration:none;display:inline-flex;align-items:center"></a><button class="ghost" id="b3D"></button><button class="ghost" id="bInst" hidden></button><button class="ghost" id="bCam" hidden></button></div>
-<div id="stage"><canvas id="cv"></canvas><div class="btns" id="vbtn"><button id="vL">⟲</button><button id="vR">⟳</button><button id="vN"></button><button id="vV"></button></div>
+<div id="stage"><canvas id="cv"></canvas><div class="btns" id="vbtn"><button id="vL">⟲</button><button id="vR">⟳</button><button id="vN"></button><button id="vV"></button><button id="vH"></button></div>
  <div class="hud" id="hud"><div class="msn" id="msn"></div><div class="fb" id="fb"></div></div>
  <div class="done" id="done"><div><div style="font-size:44px">✅</div><h2 id="dT"></h2><p id="dP"></p><button class="go" id="dR"></button></div></div>
 </div>
 <p class="help" id="tHelp"></p>
 </main>
-<div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
+<div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arH"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 2.2 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 2.3 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>
 {
 // ---------- texts ----------
@@ -78,13 +78,13 @@ fr:{intro:'Choisissez une mission. Avec la réalité augmentée, l\'objet se pos
  inst:'Installer l\'appli',instOk:'✓ Appli installée : BITA AR fonctionne maintenant sans Internet.',instHow:'Pour installer : menu ⋮ de Chrome → « Installer l\'application » (ou « Ajouter à l\'écran d\'accueil »).',bOn:'Ouvrir la réalité augmentée en ligne',arOff:'Ici, les missions se jouent en vue 3D, sans Internet. Pour poser la scène dans la pièce (réalité augmentée), ouvrez la version en ligne (Internet nécessaire).',real:'Taille réelle',mini:'Maquette',nightB:'Nuit',day:'Jour',bAR:'Démarrer en réalité augmentée',decor:'Décor',b3D:'Ouvrir en vue 3D',bCam:'Vue 3D sur la caméra',place:'Visez le sol ou une table, puis touchez l\'écran quand le cercle apparaît pour poser la scène.',placeNoHit:'Reculez d\'un pas, tenez la tablette devant vous, puis touchez l\'écran : la scène se pose environ 1 m devant vous, au sol.',move:'Déplacer',exit:'Quitter',
  help:'Conseil : en réalité augmentée, éclairez bien la pièce et visez une surface texturée (sol, table). Bougez doucement la tablette pour que le cercle apparaisse.',
  again:'Recommencer',copy:'Tous droits réservés.',done:'Mission accomplie !',step:'Étape',good:'Correct !',
- M:{fire:['Extincteur – technique PASS','Éteignez un feu de poubelle dans le bon ordre.'],choix:['Le bon extincteur','Identifiez le feu et choisissez l\'extincteur adapté.'],aed:['AED – mise en route','Utilisez le défibrillateur dans le bon ordre.'],bleed:['Hémorragie','Gants, 112, pansement compressif puis garrot.'],veh:['Fouille de véhicule','Faites le tour du véhicule et trouvez l\'objet suspect.']}},
+ M:{fire:['Extincteur – technique PASS','Éteignez un feu de poubelle dans le bon ordre.'],choix:['Le bon extincteur','Identifiez le feu et choisissez l\'extincteur adapté.'],aed:['AED – mise en route','Utilisez le défibrillateur dans le bon ordre.'],bleed:['Hémorragie','Gants, 112, pansement compressif puis garrot.'],veh:['Fouille de véhicule','Faites le tour du véhicule et trouvez l\'objet suspect.'],vent:['Nuage toxique et vent','Masque, sortie vent de travers, point de rassemblement.'],masque:['Masque d\'évacuation','Sangles, mise en place et contrôle d\'étanchéité.'],plaques:['Plaques niveau IV','STRIKE FACE vers l\'extérieur et bonne hauteur.']}},
 en:{intro:'Choose a mission. With augmented reality, the object is placed on the floor or a table in front of you and you can walk around it. Without augmented reality, the mission opens in 3D: drag to turn, pinch to zoom, tap to act.',
  arOk:'✓ Augmented reality is available on this device.',arNo:'Augmented reality is not available here: use the 3D view.',arNoSecure:'Augmented reality is blocked: the page must be opened from a secure address (https). Use the 3D view meanwhile.',
  inst:'Install the app',instOk:'✓ App installed: BITA AR now works without internet.',instHow:'To install: Chrome menu ⋮ → "Install app" (or "Add to Home screen").',bOn:'Open augmented reality online',arOff:'Here the missions run in 3D view, without internet. To place the scene in the room (augmented reality), open the online version (internet required).',real:'Real size',mini:'Model',nightB:'Night',day:'Day',bAR:'Start in augmented reality',decor:'Scenery',b3D:'Open in 3D view',bCam:'3D view over the camera',place:'Point at the floor or a table, then tap the screen when the circle appears to place the scene.',placeNoHit:'Step back, hold the tablet in front of you, then tap the screen: the scene is placed about 1 m in front of you, on the floor.',move:'Move',exit:'Exit',
  help:'Tip: in augmented reality, light the room well and point at a textured surface (floor, table). Move the tablet slowly until the circle appears.',
  again:'Start again',copy:'All rights reserved.',done:'Mission complete!',step:'Step',good:'Correct!',
- M:{fire:['Extinguisher – PASS technique','Put out a bin fire in the right order.'],choix:['The right extinguisher','Identify the fire and choose the right extinguisher.'],aed:['AED – getting started','Use the defibrillator in the right order.'],bleed:['Severe bleeding','Gloves, 112, pressure bandage then tourniquet.'],veh:['Vehicle search','Walk around the vehicle and find the suspicious object.']}}};
+ M:{fire:['Extinguisher – PASS technique','Put out a bin fire in the right order.'],choix:['The right extinguisher','Identify the fire and choose the right extinguisher.'],aed:['AED – getting started','Use the defibrillator in the right order.'],bleed:['Severe bleeding','Gloves, 112, pressure bandage then tourniquet.'],veh:['Vehicle search','Walk around the vehicle and find the suspicious object.'],vent:['Toxic cloud and wind','Respirator, leave crosswind, assembly point.'],masque:['Escape respirator','Straps, donning and seal check.'],plaques:['Level IV plates','STRIKE FACE outward and the right height.']}}};
 let lang=window.BITA_LANG||'fr';try{if(!window.BITA_LANG)lang=localStorage.getItem('bita-lang')||'fr'}catch(e){}
 const t=k=>TX[lang][k],$=id=>document.getElementById(id);
 // ---------- math (column-major) ----------
@@ -140,6 +140,10 @@ function buildTex(){if(!gl)return;if(!prog2)tex2Init();const F='bold %spx Arial,
  TEX.zap=mkTex(512,120,(x,w,h)=>{x.fillStyle='rgba(200,20,15,.92)';x.beginPath();x.roundRect?x.roundRect(4,4,w-8,h-8,24):x.rect(4,4,w-8,h-8);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=F.replace('%s',54);x.fillText(fr?'⚡ NE TOUCHEZ PAS':'⚡ DO NOT TOUCH',w/2,80)});
  TEX.sec=mkTex(256,64,(x,w,h)=>{x.fillStyle='#f2c200';x.textAlign='center';x.font=F.replace('%s',44);x.fillText('SECURITY',w/2,48)});
  TEX.aed=mkTex(256,80,(x,w,h)=>{x.fillStyle='#fff';x.textAlign='center';x.font=F.replace('%s',62);x.fillText('AED',w/2,62)});
+ TEX.exit=mkTex(256,128,(x,w,h)=>{x.fillStyle='#1d8a4a';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.textAlign='center';x.font=F.replace('%s',fr?54:62);x.fillText(fr?'SORTIE':'EXIT',w/2,64);x.font=F.replace('%s',40);x.fillText('🏃 ➜',w/2,112)});
+ TEX.rally=mkTex(256,128,(x,w,h)=>{x.fillStyle='#1d8a4a';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.fillRect(8,8,w-16,h-16);x.fillStyle='#1d8a4a';x.textAlign='center';x.font=F.replace('%s',fr?26:30);x.fillText(fr?'POINT DE':'ASSEMBLY',w/2,52);x.fillText(fr?'RASSEMBLEMENT':'POINT',w/2,86);x.font=F.replace('%s',26);x.fillText('👥',w/2,116)});
+ TEX.sf=mkTex(256,128,(x,w,h)=>{x.fillStyle='#e8e8e8';x.fillRect(0,0,w,h);x.strokeStyle='#c0201a';x.lineWidth=8;x.strokeRect(4,4,w-8,h-8);x.fillStyle='#c0201a';x.textAlign='center';x.font=F.replace('%s',44);x.fillText('STRIKE',w/2,56);x.fillText('FACE',w/2,104)});
+ TEX.bs=mkTex(256,128,(x,w,h)=>{x.fillStyle='#4a4f56';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.textAlign='center';x.font=F.replace('%s',42);x.fillText('BODY',w/2,56);x.fillText('SIDE',w/2,104)});
  TEX.plate=mkTex(256,64,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.strokeStyle='#c0201a';x.lineWidth=6;x.strokeRect(3,3,w-6,h-6);x.fillStyle='#1d4fa3';x.fillRect(6,6,26,h-12);x.fillStyle='#c0201a';x.textAlign='center';x.font=F.replace('%s',40);x.fillText('1-BIT-007',w/2+12,47)})}
 function setPV(P,V){curP=P;curV=V;gl.uniformMatrix4fv(U.uP,false,P);gl.uniformMatrix4fv(U.uV,false,V)}
 let night=false,big=false;const isNight=()=>night&&cur=='veh',wsc=()=>arOn&&big&&sc&&sc.real?sc.real:1;
@@ -221,7 +225,7 @@ function sceneAED(){FX.cpr=1;FX.ph=2;const parts=[
  P('box',[.47,.02,.05],[.1,.01,.12],'#f4f1e8',{n:'pads',pick:.1,pad:1}),P('box',[.47,.035,.17],[.1,.01,.12],'#f4f1e8',{n:'pads',pick:.1,pad:2}),
  P('cyl',[-.5,.004,-.02],[1.15,.004,2.1],'#ff2a1a',{a:.3,e:1,ring:1,k:0}),P('quad',[-.45,.85,0],[.5,.12,1],'#ffffff',{tex:'zap',r:[0,.75,0],zq:1,k:0}),
  ...casualty(),...(rs=human()).parts,...(hp=human({civil:1,u:'#6a4c8c',pn:'#3a3f46'})).parts];
- hp.torso.n='helper';hp.torso.pick=.24;sc0fix(parts);const fr=()=>lang=='fr';
+ hp.torso.n='helper';hp.torso.pick=.24;sc0fix(parts);const fr=()=>lang=='fr',AV=['std','rain','pm'][Math.floor(Math.random()*3)];if(AV=='pm')parts.push(P('sph',[-.54,.198,-.53],[.05,.025,.05],'#d9956f'));if(AV=='rain')parts.push(P('cyl',[-.45,.002,-.15],[1.5,.003,1.9],'#5d8fb8',{a:.45}));
  return{parts,rig:(n,d)=>{aedRig(n,d);helperPose(n,d)},steps:[
   {n:'power',fr:'Votre collègue fait le massage cardiaque. Allumez l\'AED (bouton vert).',en:'Your colleague is doing chest compressions. Switch on the AED (green button).'},
   {n:'pads',fr:'Pendant le massage, posez les deux électrodes en diagonale sur la poitrine nue : sous la clavicule droite et sur le côté gauche, sous l\'aisselle (touchez les électrodes).',en:'While compressions go on, place both pads diagonally on the bare chest: below the right collarbone and on the left side, below the armpit (tap the pads).'},
@@ -235,7 +239,7 @@ function sceneAED(){FX.cpr=1;FX.ph=2;const parts=[
     setTimeout(()=>{FX.cpr=0;FX.arms=1;g('ring').k=1;g('zq').k=1},1300)}
    if(k==3){FX.cpr=0;FX.arms=1;g('ring').k=1;g('zq').k=1;g('ring').c=C('#2ee07a');sc.parts.find(p=>p.n=='shock').blink=1;}
    if(k==4){sc.parts.find(p=>p.n=='shock').blink=0;FX.flash=.45;FX.jolt=.8;zap();setTimeout(zap,120);setTimeout(()=>{g('ring').k=0;g('zq').k=0;say(V[3]);FX.cpr=1},1500)}},
-  endTxt:{fr:'Choc délivré : reprenez immédiatement le massage cardiaque (30 compressions / 2 insufflations) et suivez les instructions de l\'AED jusqu\'à l\'arrivée des secours.',en:'Shock delivered: restart chest compressions straight away (30 compressions / 2 breaths) and follow the AED instructions until help arrives.'},center:[-.25,.2,-.05],radius:1.3}}
+  endTxt:{fr:'Choc délivré : reprenez immédiatement le massage cardiaque (30 compressions / 2 insufflations) et suivez les instructions de l\'AED jusqu\'à l\'arrivée des secours.',en:'Shock delivered: restart chest compressions straight away (30 compressions / 2 breaths) and follow the AED instructions until help arrives.'},center:[-.25,.2,-.05],radius:1.3,av:AV,decorF:AV=='rain'?DECOR.out:null}}
 let dv;const SAFE=[1.25,0,-.5],D0=[.8,0,.1],COVER=[-1.12,0,1.2];
 function vehRig(now,dt){const k=.27,F=FX,found=step>=1,pk=sc.parts.find(p=>p.n=='pkg');if(!found){F.th+=dt*.32;F.ph+=dt*6.2}
  const a=.55,b=.78;let pos=[a*Math.cos(F.th),0,b*Math.sin(F.th)],f=nrm([-a*Math.sin(F.th),0,b*Math.cos(F.th)]),walk=!found;
@@ -342,23 +346,25 @@ function sceneChoose(){const ty='AEBG'[Math.floor(Math.random()*4)],F0=FIRES[ty]
    if(s0.n=='base'){FX.spray=1;FX.rc=1;FX.kT=.5;sprayOn(true);setTimeout(()=>{FX.sweep=1;FX.kT=0},1000)}},
   endTxt:{fr:{A:'Classe A (solides) : eau, mousse ou poudre ABC.',E:'Feu électrique : coupez le courant si possible, puis CO2 (la poudre marche aussi mais laisse des résidus). Jamais d\'eau.',B:'Classe B (liquides) : mousse, CO2 ou poudre. Jamais d\'eau.',G:'Classe C (gaz) : fermez la vanne d\'abord, puis poudre ABC.'}[ty],en:{A:'Class A (solids): water, foam or ABC powder.',E:'Electrical fire: cut the power if possible, then CO2 (powder also works but leaves residue). Never water.',B:'Class B (liquids): foam, CO2 or powder. Never water.',G:'Class C (gas): shut the valve first, then ABC powder.'}[ty]}}}
 // ---------- mission: severe bleeding ----------
-const WND=[-.745,.09,-.16];
+let WND=[-.745,.09,-.16],BV=null;const BVS=[{w:[-.745,.09,-.16],tq:[-.716,.098,-.42],ts:[.115,.035,.115],fr:['de l\'avant-bras','haut sur le bras, au-dessus de la plaie'],en:['from the forearm','high on the arm, above the wound']},{w:[-.585,.15,.3],tq:[-.582,.079,.12],ts:[.17,.045,.17],fr:['de la cuisse','haut sur la cuisse, au-dessus de la plaie'],en:['from the thigh','high on the thigh, above the wound']},{w:[-.597,.125,.7],tq:[-.587,.077,.36],ts:[.17,.045,.17],fr:['du bas de la jambe','sur la cuisse, au-dessus du genou (jamais sur l\'articulation)'],en:['from the lower leg','on the thigh, above the knee (never on the joint)']}];
 function bleedFX(now,dt){const pu=Math.pow(Math.max(0,Math.sin(now*Math.PI*2*1.25)),2)*.7+.3;if(FX.tqT!=null){FX.tqT+=dt;FX.bl=Math.max(0,6-FX.tqT*4)}
  FX.acc.b=(FX.acc.b||0)+dt*FX.bl*pu;while(FX.acc.b>1){FX.acc.b--;const hi=FX.bl>10;spawn({p:W([WND[0]+rnd(-.012,.012),WND[1]+.01,WND[2]+rnd(-.02,.02)]),v:[rnd(-.35,-.05)*(hi?1:.3),rnd(.05,.35)*(hi?1:.15),rnd(-.1,.1)],life:rnd(.35,.6),s0:.013,s1:.008,c:[.62,.02,.04],a:.95,e:.3,g:1.6})}
  FX.blood+=dt*FX.bl*.0016;const pl=sc.parts.find(p=>p.pool),r=Math.min(.36,.07+FX.blood);pl.s=[r,.004,r*.8];
  const bd=sc.parts.find(p=>p.bnd);if(FX.bnd){FX.bs=Math.min(1,(FX.bs||0)+dt*FX.bl*.012);bd.c=vl(C('#f4f1e8'),C('#8a0f14'),FX.bs)}}
 function bleedRig(now,dt){const F=FX;F.pt=(F.pt||0)+dt;F.J=F.J||{neck:[-1.03,.87,-.2],hL:[-.93,.47,-.3],hR:[-.93,.47,-.1]};let T0;const push=.01*Math.sin(now*9);
- if(step>=4)T0={neck:[-.9,.76,-.32],hL:[-.73,.15,-.45],hR:[-.71,.15,-.39]};
- else if(step==3)T0={neck:[-.9,.76,-.18],hL:[-.75,.115+push,-.18],hR:[-.75,.135+push,-.14]};
+ const TQ=BV?BV.tq:[-.716,.098,-.42],ty=TQ[1]+(BV?BV.ts[0]/2:.0575)-.005,arm=!BV||BV===BVS[0];
+ if(step>=4)T0={neck:[-.9,.76,TQ[2]+.1],hL:[TQ[0]-.012,ty,TQ[2]-.03],hR:[TQ[0]+.008,ty,TQ[2]+.03]};
+ else if(step==3)T0={neck:[-.9,.76,WND[2]-.02],hL:[WND[0]-.005,WND[1]+.025+push,WND[2]-.02],hR:[WND[0]-.005,WND[1]+.045+push,WND[2]+.02]};
  else if(step==2&&F.pt<2.8)T0={neck:[-1.03,.87,-.2],hL:[-.93,.47,-.3],hR:[-.55,.9,.12]};
  else T0={neck:[-1.03,.87,-.2],hL:[-.93,.47,-.3],hR:[-.93,.47,-.1]};
  if(step>=4&&F.tqT<2.5){const tw=Math.sin(now*14)*.03;T0.hL=va(T0.hL,[0,tw,0]);T0.hR=va(T0.hR,[0,-tw,0]);const rod=sc.parts.find(p=>p.rod);if(rod)rod.r=[0,now*8,0]}
+ F.dz=(F.dz||0)+((arm||step<3?0:(step>=4?TQ[2]:WND[2])+.2)-(F.dz||0))*Math.min(1,dt*3);
  ['neck','hL','hR'].forEach(q=>F.J[q]=vl(F.J[q],T0[q],Math.min(1,dt*6)));
- pose(rb,{pel:[-1.08,.45,-.2],neck:F.J.neck,lat:[0,0,-1],hL:F.J.hL,hR:F.J.hR,kL:[-.93,.07,-.3],fL:[-1.28,.05,-.3],ffL:[-1,0,0],kR:[-.93,.07,-.1],fR:[-1.28,.05,-.1],ffR:[-1,0,0],hup:[.1,1,0]});
+ const dz=F.dz;pose(rb,{pel:[-1.08,.45,-.2+dz],neck:F.J.neck,lat:[0,0,-1],hL:F.J.hL,hR:F.J.hR,kL:[-.93,.07,-.3+dz],fL:[-1.28,.05,-.3+dz],ffL:[-1,0,0],kR:[-.93,.07,-.1+dz],fR:[-1.28,.05,-.1+dz],ffR:[-1,0,0],hup:[.1,1,0]});
  const ph=step>=2;pose(wt,{pel:[-.25,.8,-1.08],neck:[-.25,1.22,-1.08],lat:[1,0,0],hL:[-.03,.67,-1.08],hR:ph?[-.35,1.36,-1.06]:[-.47,.67,-1.08],epR:[-1,-.6,0],fL:[-.16,.035,-1.08],fR:[-.34,.035,-1.08],kpL:[0,0,1],kpR:[0,0,1]});
  const phn=sc.parts.find(p=>p.phone);phn.k=ph?1:0;phn.M=frame([.02,0,0],[0,.1,0],[0,0,.05],[-.36,1.36,-1.05])}
-function sceneBleed(){const cas=casualty();cas.forEach(p=>{if(p.torso){p.n='victim';p.pick=.25;delete p.torso}});
- const parts=[...cas,P('box',[WND[0],.085,WND[2]],[.03,.012,.05],'#b3121a',{n:'wound',pick:.08,e:.6}),P('cyl',[-.83,.002,-.15],[.14,.004,.11],'#6d0a0e',{pool:1}),
+function sceneBleed(){BV=BVS[Math.floor(Math.random()*BVS.length)];WND=BV.w.slice();const cas=casualty();cas.forEach(p=>{if(p.torso){p.n='victim';p.pick=.25;delete p.torso}});
+ const parts=[...cas,P('box',[WND[0],WND[1]-.005,WND[2]],[.03,.012,.05],'#b3121a',{n:'wound',pick:.08,e:.6}),P('cyl',[WND[0]-.085,.002,WND[2]+.01],[.14,.004,.11],'#6d0a0e',{pool:1}),
   P('box',[-1.17,.04,.12],[.1,.08,.07],'#2f6fd6',{n:'gloves',pick:.08}),P('box',[-1.17,.081,.12],[.06,.004,.03],'#eaf2ff'),
   P('box',[-1.0,.025,.27],[.1,.05,.08],'#f4f1e8',{n:'bandage',pick:.08,bnd:1}),
   P('box',[-1.24,.015,.3],[.15,.02,.035],'#151515',{n:'tq',pick:.09,tqs:1}),P('box',[-1.24,.03,.3],[.02,.012,.07],'#c0201a',{tqr:1,rod:1}),
@@ -366,16 +372,16 @@ function sceneBleed(){const cas=casualty();cas.forEach(p=>{if(p.torso){p.n='vict
   ...(rb=human()).parts,...(wt=human({civil:1,u:'#5b6f4a',pn:'#3a3f46'})).parts,P('box',[0,0,0],[1,1,1],'#111111',{phone:1,k:0})];
  wt.torso.n='witness';wt.torso.pick=.15;const fr=()=>lang=='fr';
  return{parts,fx:'bleed',rig:bleedRig,center:[-.55,.3,0],radius:1.25,
-  steps:[{n:'gloves',fr:'Une personne saigne abondamment de l\'avant-bras. Mettez des gants s\'ils sont disponibles (touchez la boîte bleue).',en:'A person is bleeding heavily from the forearm. Put on gloves if available (tap the blue box).'},
+  steps:[{n:'gloves',fr:`Une personne saigne abondamment ${BV.fr[0]}. Mettez des gants s'ils sont disponibles (touchez la boîte bleue).`,en:`A person is bleeding heavily ${BV.en[0]}. Put on gloves if available (tap the blue box).`},
    {n:'witness',fr:'Faites appeler le 112 par un témoin (touchez la personne debout).',en:'Have a bystander call 112 (tap the standing person).'},
    {n:'bandage',fr:'Posez le pansement compressif sur la plaie et appuyez fort (touchez le pansement blanc).',en:'Put the pressure bandage on the wound and press hard (tap the white bandage).'},
-   {n:'tq',fr:'Le sang traverse le pansement : posez le garrot au-dessus de la plaie, haut sur le bras, et serrez (touchez le garrot noir).',en:'Blood soaks through the bandage: put the tourniquet above the wound, high on the arm, and tighten it (tap the black tourniquet).'}],
+   {n:'tq',fr:`Le sang traverse le pansement : posez le garrot ${BV.fr[1]}, et serrez (touchez le garrot noir).`,en:`Blood soaks through the bandage: put the tourniquet ${BV.en[1]}, and tighten it (tap the black tourniquet).`}],
   hints:{wound:{fr:'Utilisez le matériel : gants, pansement compressif, puis garrot si besoin.',en:'Use the kit: gloves, pressure bandage, then a tourniquet if needed.'},victim:{fr:'Utilisez le matériel : gants, pansement compressif, puis garrot si besoin.',en:'Use the kit: gloves, pressure bandage, then a tourniquet if needed.'}},
   hintFn(p){if(p.n=='tq'&&step<3)return fr()?'D\'abord le pansement compressif. Le garrot vient si ça ne suffit pas ou si c\'est impossible.':'Pressure bandage first. The tourniquet comes if it is not enough or not possible.';if(p.n=='bandage'&&step==0)return fr()?'Mettez d\'abord des gants s\'ils sont disponibles.':'Put on gloves first if available.'},
   onStep(k,sc){if(k==1){rb.hdL.c=rb.hdR.c=C('#3b6fd8');sc.parts.find(p=>p.n=='gloves').k=0}
    if(k==2){FX.pt=0;say(fr()?'Vous ! Appelez le 112 : une personne saigne beaucoup !':'You! Call 112: someone is bleeding heavily!')}
-   if(k==3){const b=sc.parts.find(p=>p.bnd);b.from=b.p.slice();b.to=[WND[0],.1,WND[2]];b.tt=0;b.s=[.07,.03,.08];FX.bnd=1;FX.bl=7}
-   if(k==4){sc.parts.forEach(p=>{if(p.tqs){p.from=p.p.slice();p.to=[-.718,.1,-.42];p.tt=0;setTimeout(()=>{p.m='cyl';p.s=[.115,.035,.115];p.r=[Math.PI/2,0,0]},950)}if(p.tqr){p.from=p.p.slice();p.to=[-.718,.165,-.42];p.tt=0}});FX.tqT=-1;setTimeout(()=>say(fr()?'Garrot posé. Notez l\'heure.':'Tourniquet on. Note the time.'),1800)}},
+   if(k==3){const b=sc.parts.find(p=>p.bnd);b.from=b.p.slice();b.to=[WND[0],WND[1]+.012,WND[2]];b.tt=0;b.s=[.07,.03,.08];FX.bnd=1;FX.bl=7}
+   if(k==4){sc.parts.forEach(p=>{if(p.tqs){p.from=p.p.slice();p.to=BV.tq.slice();p.tt=0;setTimeout(()=>{p.m='cyl';p.s=BV.ts.slice();p.r=[Math.PI/2,0,0]},950)}if(p.tqr){p.from=p.p.slice();p.to=[BV.tq[0],BV.tq[1]+BV.ts[0]/2+.008,BV.tq[2]];p.tt=0}});FX.tqT=-1;setTimeout(()=>say(fr()?'Garrot posé. Notez l\'heure.':'Tourniquet on. Note the time.'),1800)}},
   endTxt:{fr:'Saignement arrêté. Notez l\'heure de pose du garrot, ne le desserrez pas, rassurez et surveillez la victime jusqu\'à l\'arrivée des secours (112).',en:'Bleeding stopped. Note the time the tourniquet went on, never loosen it, reassure and watch the casualty until help arrives (112).'}}}
 const ROOM=(fl,wc)=>[P('box',[0,-.012,0],[3,.02,3],fl),P('box',[0,.8,-1.5],[3,1.6,.06],wc,{wn:[0,0,-1]}),P('box',[0,.8,1.5],[3,1.6,.06],wc,{wn:[0,0,1]}),P('box',[-1.5,.8,0],[.06,1.6,3],wc,{wn:[-1,0,0]}),P('box',[1.5,.8,0],[.06,1.6,3],wc,{wn:[1,0,0]}),P('box',[0,.05,-1.46],[3,.1,.02],'#8a8f97',{wn:[0,0,-1]}),P('box',[-1.46,.05,0],[.02,.1,3],'#8a8f97',{wn:[-1,0,0]})];
 const LEGS=(x,y,z,w,d,c)=>[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>P('box',[x+a*(w/2-.03),y/2,z+b*(d/2-.03)],[.04,y,.04],c));
@@ -442,11 +448,138 @@ function fxDraw(time){gl.depthMask(false);
  if(sc.fx=='veh'&&FX.halo>0&&FX.halo<6){const pk=sc.parts.find(p=>p.n=='pkg'),c=W(pk.p),r=(.12+.05*Math.sin(time/120))*wsc();draw('sph',mul(T(...c),S(r,r,r)),[1,.15,.1],.35,1)}
  const sN=sc.steps[step];if(FX.hintT>0&&sN&&!sN.ok){const tp0=sc.parts.find(q=>q.n==sN.n&&q.k!==0&&avail(q));if(tp0){const c=tp(partM(tp0),[0,0,0]),z=wsc(),b=(.13+.03*Math.abs(Math.sin(time/160)))*z;draw('cone',mul(T(c[0],c[1]+b,c[2]),S(.05*z,-.09*z,.05*z)),[1,.85,.1],.95,1)}}
  gl.depthMask(true)}
-const SC={fire:sceneFire,choix:sceneChoose,aed:sceneAED,bleed:sceneBleed,veh:sceneVeh};DECOR.choix=DECOR.fire;DECOR.bleed=DECOR.aed;
+// ===== v2.3: help arrows everywhere, random variants, new missions (wind, mask, plates) =====
+let helpOn=true;try{helpOn=localStorage.getItem('bita-ar-help')!=='0'}catch(e){}
+const fr2=()=>lang=='fr';
+function standPose(h,pos,f,o){o=o||{};const k=h.k,lat=crs([0,1,0],f),pel=va(pos,[0,.8*k,0]),neck=va(pel,[0,.42*k,0]),sp=o.sp||0,ph=o.ph||0;
+ const leg=sg=>{const hip=va(pel,vs(lat,.09*k*sg)),p2=ph+(sg<0?Math.PI:0);return va([hip[0],.035*k,hip[2]],va(vs(f,.16*k*Math.sin(p2)*sp),[0,.06*k*Math.max(0,Math.cos(p2))*sp,0]))};
+ const hL=o.hL||va(va(pel,vs(lat,.22*k)),va([0,-.13*k,0],vs(f,-.1*k*Math.sin(ph)*sp))),hR=o.hR||va(va(pel,vs(lat,-.22*k)),va([0,-.13*k,0],vs(f,.1*k*Math.sin(ph)*sp)));
+ pose(h,{pel,neck,lat,hL,hR,fL:leg(1),fR:leg(-1),kpL:f,kpR:f,epL:o.epL,epR:o.epR});return{pel,neck,lat,head:va(neck,[0,.15*k,0])}}
+const ease=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+// ---------- outdoor decor ----------
+DECOR.out=()=>[P('box',[0,-.012,0],[3.6,.02,3.6],'#8e978b'),P('box',[0,-.004,1.2],[3.6,.008,.7],'#5d6166'),P('box',[0,-.0005,1.2],[3.6,.003,.03],'#e8e2c8'),
+ P('box',[-1.3,.45,-1.45],[1.0,.9,.5],'#b9b2a4'),P('box',[-1.3,.92,-1.45],[1.05,.06,.55],'#7d7466'),P('box',[-1.1,.25,-1.195],[.22,.5,.01],'#5a4430'),
+ ...[-1.7,-1.2,-.7,-.2,.3,.8,1.3,1.7].map(x=>P('cyl',[x,.3,-1.75],[.03,.6,.03],'#6f757c')),P('box',[0,.52,-1.75],[3.5,.02,.01],'#9aa0a6'),P('box',[0,.3,-1.75],[3.5,.02,.01],'#9aa0a6'),
+ P('box',[1.35,.2,-1.2],[.5,.4,.35],'#4f6d4a'),P('box',[1.35,.41,-1.2],[.52,.02,.37],'#3c5238')];
+// ---------- WIND / toxic cloud ----------
+let wa;
+function sceneWind(){const ang=Math.floor(Math.random()*8)*Math.PI/4,w=[Math.sin(ang),0,Math.cos(ang)],pp=[w[2],0,-w[0]],S=vs(w,-.62),MS0=va(S,vs(pp,-.5));
+ const face=(pos,to)=>{const d=nrm(sub(to,pos));return[0,Math.atan2(d[0],d[2]),0]};
+ const sign=(pos,n,tex,c)=>{const r=face(pos,[0,0,0]),d=nrm(sub([0,0,0],pos)),q=va([pos[0],.66,pos[2]],vs(d,.013));return[P('cyl',[pos[0],.33,pos[2]],[.025,.66,.025],'#8a8f97',{pole:n}),P('box',[pos[0],.66,pos[2]],[.22,.12,.02],c||'#1d8a4a',{n,pick:.13,r}),P('quad',q,[.2,.1,1],'#ffffff',{tex,r,lbl:n})]};
+ const eD=vs(w,.85),eU=vs(w,-1.12),eL=vs(pp,.85),eR=vs(pp,-.85);
+ const parts=[P('cyl',[S[0],.17,S[2]],[.2,.34,.2],'#e0b400',{n:'leak',pick:.13}),P('cyl',[S[0],.22,S[2]],[.205,.05,.205],'#111111'),P('cyl',[S[0],.345,S[2]],[.12,.012,.12],'#a88a00'),
+  P('cyl',[S[0]+w[0]*.16,.003,S[2]+w[2]*.16],[.42,.004,.3],'#9acd32',{a:.65,r:[0,ang,0]}),
+  P('cyl',[MS0[0],.55,MS0[2]],[.03,1.1,.03],'#c8ccd2'),P('sph',[MS0[0],1.1,MS0[2]],[.05,.05,.05],'#c8ccd2'),
+  ...[0,1,2,3].map(i=>P('cyl',[0,0,0],[1,1,1],i%2?'#f4f4f4':'#e8501a',{sock:i})),
+  P('box',va(vs(pp,.3),[0,.12,0]),[.22,.24,.18],'#7a5a3a'),P('sph',va(vs(pp,.3),[0,.28,0]),[.13,.1,.12],'#2a2e34',{n:'mask',pick:.1}),
+  ...sign(eD,'exD','exit'),...sign(eU,'exU','exit'),...sign(eL,'exL','exit'),...sign(eR,'exR','exit'),
+  ...sign([0,0,0],'rlU','rally','#e9eef3'),...sign([0,0,0],'rlD','rally','#e9eef3'),
+  P('sph',[0,0,0],[.15,.17,.09],'#2a2e34',{wmask:1,k:0}),P('box',[0,0,0],[.03,.07,.02],'#1b1b1b',{n:'radio',pick:.07,wradio:1,k:0}),
+  ...(wa=human({k:.62})).parts];
+ parts.forEach(p=>{const t=p.n||p.lbl||p.pole;if(t=='rlU'||t=='rlD'){p.k=0;p.rl=t}});
+ FX.wp=[0,0,0];FX.wf=vs(w,-1);FX.wt=null;FX.ph=0;
+ const st=[{n:'mask',fr:'Alerte chimique : un fût fuit et un nuage toxique se forme. Mettez d\'abord votre masque (touchez le masque posé sur la caisse).',en:'Chemical alert: a drum is leaking and a toxic cloud is forming. First put on your respirator (tap the mask on the crate).'},
+  {n:'exit',ok:['exL','exR'],noG:1,fr:'Regardez la manche à air : elle montre où va le vent, et donc le nuage. Quittez le nuage par le bon panneau de sortie (touchez un panneau vert).',en:'Look at the windsock: it shows where the wind, and so the cloud, is going. Leave the cloud through the right exit sign (tap a green sign).'},
+  {n:'rally',ok:['rlU'],noG:1,fr:'Vous êtes sorti du nuage. Rejoignez maintenant le point de rassemblement situé face au vent (touchez le bon point de rassemblement).',en:'You are out of the cloud. Now go to the assembly point that is upwind (tap the right assembly point).'},
+  {n:'radio',fr:'Vous êtes en sécurité : prévenez le MP desk par radio (touchez la radio).',en:'You are safe: inform the MP desk by radio (tap the radio).'}];
+ return{parts,steps:st,w,pp,S,center:[0,.45,0],radius:1.55,decorF:DECOR.out,rig:windRig,
+  hints:{leak:{fr:'Ne vous approchez jamais de la fuite.',en:'Never go near the leak.'},exD:{fr:'Non : sous le vent, le nuage vous suit. Sortez vent de travers.',en:'No: downwind, the cloud follows you. Leave crosswind.'},exU:{fr:'Non : vous traverseriez le nuage et passeriez près de la fuite. Sortez d\'abord vent de travers.',en:'No: you would cross the cloud and pass near the leak. Leave crosswind first.'},rlD:{fr:'Non : ce point est sous le vent, le nuage y arrive.',en:'No: this point is downwind, the cloud is heading there.'}},
+  hintFn(p){if(step==0&&p.n&&p.n.startsWith('ex'))return fr2()?'D\'abord le masque, avant de traverser la zone contaminée !':'Respirator first, before crossing the contaminated area!'},
+  onStep(k,sc,p){if(k==1){FX.mk=0}
+   if(k==2){const sd=p.n=='exL'?1:-1,E=vs(pp,.85*sd),U=va(E,vs(w,-.95)),D=va(E,vs(w,.95));FX.wt=va(E,vs(nrm(E),-.18));FX.side=sd;
+    sc.parts.forEach(q=>{if(!q.rl)return;const pos=q.rl=='rlU'?U:D,r=[0,Math.atan2(-pos[0],-pos[2]),0],d=nrm(sub([0,0,0],pos));if(q.m=='cyl'){q.p=[pos[0],.33,pos[2]]}else if(q.m=='box'){q.p=[pos[0],.66,pos[2]];q.r=r}else{q.p=va([pos[0],.66,pos[2]],vs(d,.013));q.r=r}q.grow=-1.2});FX.rU=U}
+   if(k==3){FX.wt=va(FX.rU,vs(nrm(sub(FX.wp,FX.rU)),.2));const rd=sc.parts.find(q=>q.wradio);rd.grow=-2.2}
+   if(k==4){beep(1200,.05);setTimeout(()=>say(fr2()?'MP desk, ici l\'agent de la Gate. Fuite chimique, nuage toxique. Je suis au point de rassemblement. Terminé.':'MP desk, this is the gate officer. Chemical leak, toxic cloud. I am at the assembly point. Over.'),400)}},
+  endTxt:{fr:'Bien joué : masque d\'abord, sortie vent de travers pour quitter le nuage, puis point de rassemblement face au vent, et alerte au MP desk. Ne revenez jamais vers le nuage.',en:'Well done: respirator first, leave the cloud crosswind, then go to the upwind assembly point and alert the MP desk. Never go back toward the cloud.'}}}
+function windRig(now,dt){const F=FX,w=sc.w,k=1;
+ // windsock flutter
+ const MS0=va(sc.S,vs(sc.pp,-.5)),top=[MS0[0],1.06,MS0[2]],dr=nrm(va(va(w,vs(sc.pp,.1*Math.sin(now*3.1))),[0,-.12-.05*Math.sin(now*2.3),0]));
+ sc.parts.forEach(p=>{if(p.sock!=null){const i=p.sock,L=.1,r=.075-.012*i,c=va(top,vs(dr,L*(i+.5)));p.M=colM(dr,c,2*r,L,2*r)}});
+ // toxic cloud
+ F.acc.c=(F.acc.c||0)+dt*14;const v0=sub(W(w),W([0,0,0]));while(F.acc.c>1){F.acc.c--;const sp=.22+Math.random()*.08;spawn({p:W([sc.S[0]+rnd(-.06,.06),.33,sc.S[2]+rnd(-.06,.06)]),v:[v0[0]*sp+rnd(-.03,.03),rnd(.005,.03),v0[2]*sp+rnd(-.03,.03)],life:rnd(5,7),s0:.06,s1:.42,c:[.72,.83,.2],a:.2,g:0})}
+ // walking agent
+ let sp=0;if(F.wt){const d=sub(F.wt,F.wp),L=Math.hypot(d[0],d[2]);if(L>.02){const u=vs(d,1/L);F.wp=va(F.wp,vs(u,Math.min(L,dt*.45)));F.wf=nrm(vl(F.wf,u,Math.min(1,dt*6)));sp=1;F.ph+=dt*7}}
+ const tm=F.mk!=null?(F.mk+=dt):null,lat=crs([0,1,0],F.wf),kk=wa.k,H=va(F.wp,[0,1.37*kk,0]),pel=va(F.wp,[0,.8*kk,0]);let hL,hR,eL,eR;
+ if(tm!=null&&tm<1.4){hL=va(H,va(vs(lat,.09*kk),vs(F.wf,.1*kk)));hR=va(H,va(vs(lat,-.09*kk),vs(F.wf,.1*kk)));eL=va(lat,[0,-.3,0]);eR=va(vs(lat,-1),[0,-.3,0])}
+ const rd=sc.parts.find(p=>p.wradio);if(rd.k>0){const hp=va(va(pel,vs(lat,-.2*kk)),va([0,.25*kk,0],vs(F.wf,.12*kk)));hR=va(hp,[0,-.03*kk,0]);rd.p=hp;rd.r=[0,Math.atan2(F.wf[0],F.wf[2]),0]}
+ standPose(wa,F.wp,F.wf,{sp,ph:F.ph,hL,hR,epL:eL,epR:eR});
+ const mk=sc.parts.find(p=>p.wmask);if(tm!=null){mk.k=1;const bag=sc.parts.find(p=>p.n=='mask');if(bag)bag.k=0;mk.M=frame(vs(lat,.15*kk),[0,.17*kk,0],vs(F.wf,.09*kk),va(va(H,vs(F.wf,.1*kk)),[0,-.03*kk,0]))}}
+// ---------- MASK (full-face respirator) ----------
+let mm;
+function sceneMask(){const f=nrm([.6,0,.8]),lat=crs([0,1,0],f),a=Math.atan2(f[0],f[2]),A=[-.1,0,-.1],H=va(A,[0,1.37,0]);
+ const LW=(B,o)=>va(B,va(vs(lat,o[0]),va([0,o[1],0],vs(f,o[2])))),TB=va(va(A,vs(f,.34)),vs(lat,-.4)),TH=[TB[0],1.2,TB[2]];
+ const MP=[['sph',[0,-.03,.115],[.17,.2,.09],'#2a2e34',{n:'mface',pick:.1}],['box',[0,.015,.158],[.12,.07,.01],'#bfe3ff',{a:.75}],['cyl',[.088,-.07,.13],[.07,.035,.07],'#b0306a',{n:'filt',pick:.06,r:[0,a,Math.PI/2]}],['cyl',[-.088,-.07,.13],[.07,.035,.07],'#b0306a',{n:'filt',pick:.06,r:[0,a,Math.PI/2]}],['cyl',[0,-.115,.15],[.04,.02,.04],'#1b1b1b',{r:[Math.PI/2,a,0]}]];
+ const parts=[P('box',[TB[0],.535,TB[2]],[.34,1.07,.3],'#6b7280',{r:[0,a,0]}),P('box',[TB[0],1.075,TB[2]],[.36,.02,.32],'#4b5058',{r:[0,a,0]}),...MP.map(([m,o,sz,c,x])=>P(m,LW(TH,o),sz,c,Object.assign({mk:1,mo:o,r:[0,a,0]},x))),
+  P('box',LW(TH,[.0,-.06,-.12]),[.2,.03,.08],'#1b1b1b',{n:'straps',pick:.07,r:[0,a,0],sb:1})];
+ const segs=(nm,pts)=>{const o=[];[1,-1].forEach(sg=>{for(let i=0;i<pts.length-1;i++){const p=limb(LW(H,[pts[i][0]*sg,pts[i][1],pts[i][2]]),LW(H,[pts[i+1][0]*sg,pts[i+1][1],pts[i+1][2]]),.009,'#5d6166');p.n=nm;p.pick=.06;p.k=0;p.hs=1;o.push(p)}});return o};
+ parts.push(...segs('temple',[[.085,.03,.07],[.112,.04,-.01],[.075,.05,-.09],[0,.055,-.118]]),...segs('neck',[[.08,-.1,.08],[.095,-.13,-.01],[.06,-.15,-.075],[0,-.155,-.09]]));
+ parts.push(...(mm=human()).parts);
+ FX.mt=0;FX.mph=-1;
+ return{parts,f,lat,a,A,H,LW,center:[-.05,1.28,0],radius:.72,rig:maskRig,
+  steps:[{n:'straps',fr:'Alerte chimique : préparez votre masque. Desserrez complètement les six sangles du harnais (touchez les sangles noires).',en:'Chemical alert: get your respirator ready. Fully loosen the six head straps (tap the black straps).'},
+   {n:'mface',fr:'Placez le harnais à l\'arrière de la tête, puis le masque sur le visage (touchez le masque).',en:'Put the harness at the back of the head, then the facepiece on the face (tap the respirator).'},
+   {n:'neck',fr:'Serrez d\'abord les sangles du cou (touchez les sangles du bas, vers la nuque).',en:'Tighten the neck straps first (tap the lower straps, toward the back of the neck).'},
+   {n:'temple',fr:'Puis serrez les sangles des tempes (touchez les sangles du haut).',en:'Then tighten the temple straps (tap the upper straps).'},
+   {n:'filt',fr:'Contrôle d\'étanchéité par pression négative : couvrez les deux filtres avec les paumes et inspirez doucement (touchez un filtre).',en:'Negative pressure check: cover both filters with your palms and inhale gently (tap a filter).'}],
+  hints:{},hintFn(p){if(p.n=='temple'&&step==2)return fr2()?'D\'abord les sangles du cou, ensuite les tempes.':'Neck straps first, then the temples.';if(p.n=='mface'&&step==0)return fr2()?'Desserrez d\'abord toutes les sangles.':'Loosen all the straps first.';if(p.n=='filt'&&step<4)return fr2()?'Le contrôle d\'étanchéité se fait une fois le masque en place et les sangles serrées.':'The fit check comes once the respirator is on and the straps are tight.'},
+  onStep(k,sc){FX.mt=0;FX.mph=k;
+   if(k==1){const sb=sc.parts.find(p=>p.sb);sb.s=[.28,.03,.1];sb.c=C('#5d6166')}
+   if(k==2){sc.parts.forEach(p=>{if(p.mk){p.from=p.p.slice();p.to=sc.LW(sc.H,p.mo);p.tt=-.2}if(p.sb)p.grow=null,p.k=0;if(p.hs)p.grow=-1.2})}
+   if(k==3||k==4){const nm=k==3?'neck':'temple';sc.parts.forEach(p=>{if(p.n==nm){p.c=C('#111111');p.e=1;setTimeout(()=>p.e=0,700)}})}
+   if(k==5){setTimeout(()=>say(fr2()?'Le masque se creuse légèrement et reste en place : il est étanche.':'The facepiece collapses slightly and stays in place: it seals.'),1600)}},
+  endTxt:{fr:'Masque prêt : sangles desserrées, harnais derrière la tête, sangles du cou puis des tempes, contrôle par pression négative à chaque mise en place. S\'il fuit, réajustez et recommencez ; sinon n\'entrez pas en zone contaminée et prévenez le SSO.',en:'Respirator ready: straps loosened, harness behind the head, neck straps then temple straps, negative pressure check every time you put it on. If it leaks, readjust and check again; otherwise stay out of the contaminated area and inform the SSO.'}}}
+function maskRig(now,dt){const F=FX,s=sc,f=s.f,lat=s.lat,H=s.H;F.mt+=dt;const J0={hL:null,hR:null};let tgt=null;
+ const up=[0,1,0],side=(sg,o)=>va(H,va(vs(lat,o[0]*sg),va([0,o[1],0],vs(f,o[2]))));
+ if(F.mph==2&&F.mt<1.6)tgt=[side(1,[.1,-.03,.1]),side(-1,[.1,-.03,.1])];
+ if(F.mph==3&&F.mt<1.6)tgt=[side(1,[.08,-.15,-.08]),side(-1,[.08,-.15,-.08])];
+ if(F.mph==4&&F.mt<1.6)tgt=[side(1,[.11,.04,-.04]),side(-1,[.11,.04,-.04])];
+ if(F.mph==5)tgt=[side(1,[.1,-.07,.17]),side(-1,[.1,-.07,.17])];
+ if(tgt&&tgt.length==2){F.hL=vl(F.hL||tgt[0],tgt[0],Math.min(1,dt*6));F.hR=vl(F.hR||tgt[1],tgt[1],Math.min(1,dt*6))}else{const pel=va(s.A,[0,.8,0]),iL=va(va(pel,vs(lat,.22)),[0,-.13,0]),iR=va(va(pel,vs(lat,-.22)),[0,-.13,0]);F.hL=vl(F.hL||iL,iL,Math.min(1,dt*5));F.hR=vl(F.hR||iR,iR,Math.min(1,dt*5))}
+ standPose(mm,s.A,f,{hL:F.hL,hR:F.hR,epL:va(lat,[0,-.4,0]),epR:va(vs(lat,-1),[0,-.4,0])});
+ if(F.mph==5){const sq=1-.08*ease(F.mt/1.2)*(F.mt<3.5?1:ease((4.5-F.mt)));const fp=s.parts.find(p=>p.n=='mface');if(fp)fp.s=[.17,.2,.09*sq]}}
+// ---------- PLATES (Level IV) ----------
+let pm;
+function scenePlates(){const f=nrm([.6,0,.8]),lat=crs([0,1,0],f),a=Math.atan2(f[0],f[2]),A=[0,0,0],tcY=1.01;
+ const LW=(o)=>va(A,va(vs(lat,o[0]),va([0,o[1],0],vs(f,o[2]))));
+ const parts=[],cv=(m,o,sz,c,x)=>{const p=P(m,LW(o),sz,c,Object.assign({cv:1,oy:o[1]-1.05,r:[0,a,0]},x||{}));parts.push(p);return p};
+ // carrier (center height 1.05 when correct; starts low)
+ cv('box',[0,1.05,.125],[.3,.32,.045],'#4b5320',{fp:1});cv('box',[0,1.05,-.125],[.3,.32,.045],'#4b5320',{bp:1});
+ cv('box',[.11,1.26,0],[.06,.02,.29],'#3e4519');cv('box',[-.11,1.26,0],[.06,.02,.29],'#3e4519');
+ cv('box',[.175,.97,0],[.03,.12,.24],'#3e4519',{n:'cumm',pick:.08,cm:1});cv('box',[-.175,.97,0],[.03,.12,.24],'#3e4519',{n:'cumm',pick:.08,cm:1});
+ cv('box',[0,1.14,.15],[.18,.05,.006],'#3e4519');
+ // candidate plates
+ const okL=Math.random()<.5,okB=Math.random()<.5;
+ const plate=(o,nm,outward,sfOut)=>{const d=outward,yaw=a+(d>0?0:Math.PI);parts.push(P('box',LW(o),[.24,.3,.026],'#2f3338',{n:nm,pick:.15,r:[0,a,0],pl:nm}));
+  parts.push(P('quad',LW([o[0],o[1],o[2]+d*.015]),[.21,.11,1],'#ffffff',{tex:sfOut?'sf':'bs',r:[0,yaw,0],pl:nm}));parts.push(P('quad',LW([o[0],o[1],o[2]-d*.015]),[.21,.11,1],'#ffffff',{tex:sfOut?'bs':'sf',r:[0,yaw+Math.PI,0],pl:nm}))};
+ plate([okL?.17:-.17,1.0,.36],'pfOk',1,true);plate([okL?-.17:.17,1.0,.36],'pfNo',1,false);
+ plate([okB?.17:-.17,1.0,-.36],'pbOk',-1,true);plate([okB?-.17:.17,1.0,-.36],'pbNo',-1,false);
+ // height markers (yellow) in front, beside the torso
+ [['hgC',1.32],['hgK',1.19],['hgN',.9]].forEach(([n,y])=>{parts.push(P('sph',LW([-.25,y,.12]),[.055,.055,.055],'#ffd23a',{n,pick:.06,e:.6,hgm:1}));parts.push(P('box',LW([-.17,y,.12]),[.11,.006,.006],'#ffd23a',{e:.6,hgm:1}))});
+ parts.push(...(pm=human()).parts);[pm.lbF,pm.lbB,pm.badge].forEach(p=>{if(p)p.k=0});
+ FX.cy=.86;FX.cyT=.86;
+ return{parts,f,lat,a,A,LW,center:[0,1.18,0],radius:.95,rig:platesRig,
+  steps:[{n:'pf',ok:['pfOk'],noG:1,fr:'Le MP desk ordonne de mettre les plaques niveau IV. Plaque AVANT : regardez les deux plaques devant l\'agent et insérez celle qui est dans le bon sens (touchez-la).',en:'The MP desk orders Level IV plates. FRONT plate: look at the two plates in front of the officer and insert the one facing the right way (tap it).'},
+   {n:'pb',ok:['pbOk'],noG:1,fr:'Plaque ARRIÈRE : tournez autour de l\'agent (⟲ ⟳) et insérez la plaque qui est dans le bon sens.',en:'BACK plate: turn around the officer (⟲ ⟳) and insert the plate facing the right way.'},
+   {n:'hg',ok:['hgK'],noG:1,fr:'Réglez la hauteur du gilet : à quel niveau doit se trouver le haut de la plaque avant ? (touchez le bon repère jaune)',en:'Set the carrier height: where must the top of the front plate be? (tap the right yellow marker)'},
+   {n:'cumm',fr:'Fermez et serrez le cummerbund sur les côtés (touchez la sangle latérale).',en:'Close and tighten the cummerbund on the sides (tap the side strap).'}],
+  hints:{pfNo:{fr:'Non : sur cette plaque, c\'est la face BODY SIDE qui est vers l\'extérieur. La STRIKE FACE doit toujours être vers l\'extérieur, loin du corps.',en:'No: this plate has its BODY SIDE facing outward. The STRIKE FACE must always face outward, away from the body.'},
+   pbNo:{fr:'Non : à l\'arrière aussi, la STRIKE FACE est vers l\'extérieur (vers l\'arrière, loin du dos).',en:'No: at the back too, the STRIKE FACE faces outward (toward the back, away from the body).'},
+   hgC:{fr:'Trop haut : la plaque gênerait le cou et le menton.',en:'Too high: the plate would hit the neck and chin.'},hgN:{fr:'Trop bas : le cœur et les gros vaisseaux ne seraient plus protégés.',en:'Too low: the heart and the large vessels would no longer be protected.'}},
+  hintFn(p){if((p.n=='pbOk'||p.n=='pbNo')&&step==0)return fr2()?'Commencez par la plaque avant.':'Start with the front plate.';if(p.n&&p.n.startsWith('hg')&&step<2)return fr2()?'D\'abord les deux plaques.':'Both plates first.'},
+  onStep(k,sc){const ins=(ok,no,panel)=>{const tgt=sc.parts.find(p=>p[panel]);sc.parts.forEach(p=>{if(p.pl==no)p.k=0;if(p.pl==ok){p.from=p.p.slice();p.to=tgt.p.slice();p.tt=0;p.n=null;setTimeout(()=>{p.k=0},950)}});setTimeout(()=>{tgt.c=C('#5a6427');tgt.e=.6;setTimeout(()=>tgt.e=0,600)},950)};
+   if(k==1)ins('pfOk','pfNo','fp');if(k==2)ins('pbOk','pbNo','bp');
+   if(k==3){FX.cyT=1.05;setTimeout(()=>sc.parts.forEach(p=>{if(p.hgm)p.k=0}),1400)}
+   if(k==4)sc.parts.forEach(p=>{if(p.cm){p.c=C('#2b3012');p.s=[.026,.12,.24];p.e=1;setTimeout(()=>p.e=0,700)}})},
+  endTxt:{fr:'Gilet prêt : STRIKE FACE vers l\'extérieur sur les deux plaques, haut de la plaque avant au niveau des clavicules, cummerbund serré. Les plaques se mettent sur instruction du MP desk (DES) ou du Site Manager / Site Supervisor.',en:'Carrier ready: STRIKE FACE outward on both plates, top of the front plate at collarbone level, cummerbund tight. Plates go in on instruction of the MP desk (DES) or the Site Manager / Site Supervisor.'}}}
+function platesRig(now,dt){const F=FX,s=sc;F.cy+=(F.cyT-F.cy)*Math.min(1,dt*1.6);s.parts.forEach(p=>{if(p.cv)p.p[1]=F.cy+p.oy});
+ const pel=va(s.A,[0,.8,0]),lat=s.lat,f=s.f,lift=step>=2&&F.cy<1.04?1:0;
+ standPose(pm,s.A,f,{hL:lift?va(va(pel,vs(lat,.17)),[0,.42,.0]):undefined,hR:lift?va(va(pel,vs(lat,-.17)),[0,.42,0]):undefined,epL:lift?va(lat,[0,-.5,0]):undefined,epR:lift?va(vs(lat,-1),[0,-.5,0]):undefined})}
+
+const SC={fire:sceneFire,choix:sceneChoose,aed:sceneAED,bleed:sceneBleed,veh:sceneVeh,vent:sceneWind,masque:sceneMask,plaques:scenePlates};DECOR.choix=DECOR.fire;DECOR.bleed=DECOR.aed;DECOR.vent=DECOR.out;DECOR.masque=DECOR.fire;DECOR.plaques=DECOR.fire;
 let cur='fire',sc=null,step=0,place=I(),placed=false;
-function newScene(){clearTimeout(doneT);fxReset();hush();spoken='';buildTex();sc=SC[cur]();sc.decor=DECOR[cur]();step=0;placed=false;$('done').classList.remove('on');$('doneAR').classList.remove('on');msn()}
+function newScene(){clearTimeout(doneT);fxReset();hush();spoken='';buildTex();sc=SC[cur]();sc.decor=(sc.decorF||DECOR[cur])();if(cur=='veh'&&sc.steps[0])sc.steps[0].noG=1;sc.steps.forEach(x=>{if(x.n=='x')x.noG=1});if(cur=='aed')aedVariant(sc);step=0;placed=false;$('done').classList.remove('on');$('doneAR').classList.remove('on');msn()}
 function narr(){const s=sc.steps[step],key=cur+step+lang;if(!s||key==spoken||(arOn&&!placed))return;spoken=key;say(s[lang].replace(/\s*\([^)]*\)/g,'').replace(/[«»]/g,''))}
-function msn(){setTimeout(narr,30);const s=sc.steps[step],n=sc.steps.length,trk='<div class="stp">'+sc.steps.map((_,i)=>`<i class="${i<step?'ok':i==step?'cur':''}">${i<step?'✓':i+1}</i>`).join('<b>➜</b>')+'</div>',txt=s?trk+`<div class="tx"><span>▶</span><span>${s[lang]}</span></div>`+(sc.guide&&sc.guide[step]?`<div class="gd">💡 ${lang=='fr'?'Suivez la flèche jaune':'Follow the yellow arrow'}</div>`:''):(n?trk:'');$('msn').innerHTML=txt;$('msnAR').innerHTML=placed||!arOn?txt:(hts?t('place'):t('placeNoHit'))}
+function msn(){setTimeout(narr,30);const s=sc.steps[step],n=sc.steps.length,trk='<div class="stp">'+sc.steps.map((_,i)=>`<i class="${i<step?'ok':i==step?'cur':''}">${i<step?'✓':i+1}</i>`).join('<b>➜</b>')+'</div>',txt=s?trk+`<div class="tx"><span>▶</span><span>${s[lang]}</span></div>`+(helpOn?`<div class="gd">💡 ${s.noG?(lang=='fr'?'À vous de choisir : réfléchissez !':'Your choice: think it through!'):(lang=='fr'?'Suivez la flèche jaune':'Follow the yellow arrow')}</div>`:''):(n?trk:'');$('msn').innerHTML=txt;$('msnAR').innerHTML=placed||!arOn?txt:(hts?t('place'):t('placeNoHit'))}
 function partM(p){let base=p.grp&&FX.G&&FX.G[p.grp]?mul(place,FX.G[p.grp]):place;if(p.grp2&&FX.G[p.grp2])base=mul(base,FX.G[p.grp2]);if(p.M)return mul(base,p.M);let m=base;if(p.hg){const h=p.hg;m=mul(m,mul(T(...h.pv),mul(h.ax=='x'?RX(h.a):RY(h.a),T(-h.pv[0],-h.pv[1],-h.pv[2]))))}m=mul(m,T(...p.p));if(p.r)m=mul(m,mul(RY(p.r[1]),mul(RX(p.r[0]),RZ(p.r[2]))));const k=p.k==null?1:p.k;return mul(m,S(p.s[0]*k,p.s[1]*k,p.s[2]*k))}
 function drawScene(time,cam){fxUpdate(time);const bl=Math.floor(time/400)%2==0;
  if(sc.decor&&(!arOn||decorAR))sc.decor.forEach(p=>{if(p.wn&&arOn)return;if(p.wn&&cam){const c=tp(place,p.p),w=nrm(tp(place,[p.wn[0]+p.p[0],p.wn[1]+p.p[1],p.wn[2]+p.p[2]]).map((v,k)=>v-c[k]));if(dot(sub(cam,c),w)>0)return}
@@ -459,7 +592,12 @@ function drawScene(time,cam){fxUpdate(time);const bl=Math.floor(time/400)%2==0;
   let c=p.c,e=p.e;if(p.blink){c=bl?[1,1,.6]:p.c;e=bl?1:0}if(p.haz){c=bl?[1,.7,.1]:[.45,.25,.05];e=bl?1:0}
   draw(p.m,M,c,p.a,e)});
  drawQuads(QS);fxDraw(time);guideDraw(time)}
-function guideDraw(time){const g=sc.guide&&sc.guide[step];if(!g||!sc.steps[step])return;const tpN=sc.parts.find(q=>q.n==g.n&&q.k!==0);if(!tpN)return;
+function aedVariant(sc){const s0=sc.steps[0],s1=sc.steps[1];
+ if(sc.av=='rain'){s0.fr='Il pleut à la gate et la victime est allongée sous la pluie. '+s0.fr;s0.en='It is raining at the gate and the casualty is lying in the rain. '+s0.en;
+  s1.fr='Notre AED est résistant à l\'eau (IP55) : essuyez la poitrine, puis posez les deux électrodes en diagonale sur la poitrine nue, sous la clavicule droite et sur le côté gauche sous l\'aisselle (touchez les électrodes).';s1.en='Our AED is water resistant (IP55): wipe the chest dry, then place both pads diagonally on the bare chest, below the right collarbone and on the left side below the armpit (tap the pads).';
+  const r0=sc.rig;sc.rig=(n,d)=>{r0(n,d);FX.acc.r=(FX.acc.r||0)+d*60;while(FX.acc.r>1){FX.acc.r--;spawn({p:W([rnd(-1.4,.8),1.6,rnd(-1.2,1)]),v:[0,-3.2,0],life:.5,s0:.008,s1:.008,c:[.75,.85,1],a:.5,e:1,g:0})}}}
+ if(sc.av=='pm'){s1.fr='Vous voyez une petite bosse sous la peau, sous la clavicule droite : c\'est un stimulateur cardiaque. Posez l\'électrode à quelques centimètres de la bosse, jamais dessus, et l\'autre sur le côté gauche sous l\'aisselle (touchez les électrodes).';s1.en='You see a small bulge under the skin, below the right collarbone: it is a pacemaker. Place the pad a few centimeters away from it, never on it, and the other on the left side below the armpit (tap the pads).'}}
+function guideDraw(time){if(!helpOn||!sc||!sc.steps[step])return;const s0=sc.steps[step];let g=sc.guide&&sc.guide[step];if(!g){if(s0.noG)return;const nm=s0.ok?s0.ok[0]:s0.n,pp=sc.parts.find(q=>q.n==nm&&q.k!==0&&avail(q));if(!pp)return;g={n:nm,o:[0,(pp.pick||.05)*.9+.03,0]}}const tpN=sc.parts.find(q=>q.n==g.n&&q.k!==0&&avail(q));if(!tpN)return;
  const Mt=partM(tpN),R=place.slice();R[12]=R[13]=R[14]=0;const dl=g.d=='z'?[0,0,-1]:[0,-1,0],gap=(g.gap||.05)+.03*(.5+.5*Math.sin(time/170)),sw=g.sw?.1*Math.sin(time/260):0,lp=[g.o[0]+sw-dl[0]*gap,g.o[1]-dl[1]*gap,g.o[2]-dl[2]*gap],ov=tp(R,lp),W=[Mt[12]+ov[0],Mt[13]+ov[1],Mt[14]+ov[2]],A=mul(T(...W),mul(R,RX(g.d=='z'?-Math.PI/2:Math.PI))),pu=.75+.25*Math.sin(time/120),c=[1,.82*pu+.1,.08];
  draw('cone',mul(A,mul(T(0,-.07,0),S(.12,.14,.12))),c,1,1);draw('cyl',mul(A,mul(T(0,-.22,0),S(.045,.17,.045))),c,1,1)}
 function fb(txt,bad){[$('fb'),$('fbAR')].forEach(e=>{e.textContent=txt;e.classList.toggle('bad',!!bad);e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)})}
@@ -518,7 +656,7 @@ function arFrame(tm,fr){if(!xs)return;xs.requestAnimationFrame(arFrame);const L=
   if(placed){const vm=v.transform.matrix;drawScene(tm,[vm[12],vm[13],vm[14]])}}}
 function stopAR(){if(xs)xs.end().catch(()=>{})}
 $('ov').addEventListener('beforexrselect',e=>e.preventDefault());
-$('arExit').onclick=stopAR;$('vV').onclick=$('arV').onclick=()=>{voice=!voice;if(!voice)hush();else{spoken='';narr()}ui()};$('arBig').onclick=()=>{const R=sc.real||1;if(placed)place=mul(place,big?S(1/R,1/R,1/R):S(R,R,R));big=!big;ui()};$('arNt').onclick=$('vN').onclick=()=>{night=!night;ui()};$('vL').onclick=()=>vw.yaw+=Math.PI/4;$('vR').onclick=()=>vw.yaw-=Math.PI/4;$('arDec').onclick=()=>{decorAR=!decorAR;ui()};$('arRot').onclick=()=>{rot+=Math.PI/4;if(placed)place=mul(place,RY(Math.PI/4))};$('arMove').onclick=()=>{placed=false;msn()};
+$('arExit').onclick=stopAR;$('vH').onclick=$('arH').onclick=()=>{helpOn=!helpOn;try{localStorage.setItem('bita-ar-help',helpOn?'1':'0')}catch(e){}ui();msn()};$('vV').onclick=$('arV').onclick=()=>{voice=!voice;if(!voice)hush();else{spoken='';narr()}ui()};$('arBig').onclick=()=>{const R=sc.real||1;if(placed)place=mul(place,big?S(1/R,1/R,1/R):S(R,R,R));big=!big;ui()};$('arNt').onclick=$('vN').onclick=()=>{night=!night;ui()};$('vL').onclick=()=>vw.yaw+=Math.PI/4;$('vR').onclick=()=>vw.yaw-=Math.PI/4;$('arDec').onclick=()=>{decorAR=!decorAR;ui()};$('arRot').onclick=()=>{rot+=Math.PI/4;if(placed)place=mul(place,RY(Math.PI/4))};$('arMove').onclick=()=>{placed=false;msn()};
 $('dRA').onclick=()=>{newScene();placed=true;place=place;msn()};$('dR').onclick=()=>newScene();
 // ---------- UI ----------
 let instEv=null;const PWA=location.protocol=='https:'&&!window.BITA_EMBED,standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -526,7 +664,7 @@ if(PWA&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.servi
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;ui()});addEventListener('appinstalled',()=>{instEv=null;ui();$('st').textContent=t('instOk');$('st').className='status ok'});
 function instClick(){if(instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;ui()})}else{$('st').textContent=t('instHow');$('st').className='status'}}
 function ui(){document.documentElement.lang=lang;{const b=$('bInst');if(b){b.hidden=!PWA||standalone();b.textContent='📲 '+t('inst');b.onclick=instClick}}try{buildTex()}catch(e){}document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
- $('tIntro').textContent=t('intro');$('bAR').textContent='🕶 '+t('bAR');$('b3D').textContent='🧊 '+t('b3D');$('bCam').textContent='📷 '+t('bCam');$('tHelp').textContent=t('help');$('tCopy').textContent=t('copy');$('arMove').textContent=t('move');$('arDec').textContent=(decorAR?'🏢 ':'🏠 ')+t('decor')+(decorAR?' ✓':'');$('arExit').textContent=t('exit');$('vV').textContent=$('arV').textContent=voice?'🔊':'🔇';$('arBig').textContent=big?'🔍 '+t('mini'):'📏 '+t('real');$('vN').textContent=$('arNt').textContent=(night?'☀️ ':'🌙 ')+t(night?'day':'nightB');['arBig','arNt','vN'].forEach(i=>$(i).style.display=cur=='veh'?'':'none');$('dR').textContent=$('dRA').textContent=t('again');
+ $('tIntro').textContent=t('intro');$('bAR').textContent='🕶 '+t('bAR');$('b3D').textContent='🧊 '+t('b3D');$('bCam').textContent='📷 '+t('bCam');$('tHelp').textContent=t('help');$('tCopy').textContent=t('copy');$('arMove').textContent=t('move');$('arDec').textContent=(decorAR?'🏢 ':'🏠 ')+t('decor')+(decorAR?' ✓':'');$('arExit').textContent=t('exit');$('vV').textContent=$('arV').textContent=voice?'🔊':'🔇';$('vH').textContent=$('arH').textContent='💡 '+(lang=='fr'?'Aide':'Help')+(helpOn?' ✓':' ✗');$('arBig').textContent=big?'🔍 '+t('mini'):'📏 '+t('real');$('vN').textContent=$('arNt').textContent=(night?'☀️ ':'🌙 ')+t(night?'day':'nightB');['arBig','arNt','vN'].forEach(i=>$(i).style.display=cur=='veh'?'':'none');$('dR').textContent=$('dRA').textContent=t('again');
  $('cards').innerHTML=Object.keys(t('M')).map(k=>`<button class="card" data-m="${k}" aria-pressed="${k==cur}"><b>${t('M')[k][0]}</b><span>${t('M')[k][1]}</span></button>`).join('');st();if(sc)msn()}
 function diag(extra){const L=[];L.push('Adresse : '+location.protocol+'//'+(location.host||'')+(location.protocol=='file:'||location.protocol=='content:'?' (fichier local)':''));L.push('Contexte sécurisé : '+(window.isSecureContext?'OUI':'NON'));L.push('WebXR (navigator.xr) : '+(navigator.xr?'OUI':'NON'));L.push('Navigateur : '+navigator.userAgent.replace(/^.*?\) /,'').slice(0,90));if(diag.ar!=null)L.push('Session immersive-ar supportée : '+(diag.ar?'OUI':'NON'));if(diag.cfg)L.push('Session démarrée avec : '+diag.cfg);if(diag.ref)L.push('Repère : '+diag.ref+' · Détection de surface : '+(diag.hit?'OUI':'NON'));if(diag.err)L.push('Configurations refusées : '+diag.err);$('diag').textContent=L.join('\n')}
 function st(){diag();const s=$('st');if(location.protocol!='https:'||window.BITA_EMBED){$('bAR').hidden=true;$('bOn').hidden=false;$('bOn').onclick=e=>{e.preventDefault();const u=$('bOn').href;try{parent.postMessage('bita-ar-online','*')}catch(x){}if(!window.BITA_EMBED){try{if(!window.open(u,'_blank'))location.href=u}catch(x){location.href=u}}};$('bOn').textContent='🌐 '+t('bOn');s.textContent=t('arOff');s.className='status';return}if(!window.isSecureContext){s.textContent=t('arNoSecure');s.className='status no';$('bAR').disabled=true;return}
