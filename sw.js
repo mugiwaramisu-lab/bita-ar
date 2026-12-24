@@ -1,5 +1,5 @@
 // BITA AR – offline cache. Bump VER on every release.
-const VER='bita-ar-3.3';
+const VER='bita-ar-3.4';
 const FILES=['./','./index.html','./live.html','./seance.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==VER).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
