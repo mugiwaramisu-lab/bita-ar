@@ -73,7 +73,7 @@ function form(msg){S.last=null;const me=LS.g('pad_me',{});const c=code0||S.code;
 function join(cd,nm,tm){if(S.net)S.net.close();S.code=cd;S.ok=false;S.nm=nm;S.tm=tm;const me=LS.g('pad_id',{});const id=me.c===cd&&me.id?me.id:'trs-'+cd+'-'+rnd(6);LS.s('pad_id',{c:cd,id});
  S.net=new Net(id,on);S.last=()=>view(`<div class="big">⏳ ${t('conn')}</div>`,true);S.last();clearTimeout(S.nr);S.nr=setTimeout(()=>{if(!S.up){S.last=()=>view(`<div class="big ko">${t('norelay')}</div>`,true);S.last()}},15000)}
 function on(m){const H='trs-'+S.code;
- if(m==='_open'){S.up=true;S.net.send(H,{t:'join',n:S.nm,tm:S.tm,pad:1});clearTimeout(S.lost);S.lost=setTimeout(()=>{if(!S.ok){S.last=null;form(t('lost'))}},9000);return}
+ if(m==='_open'){S.up=true;S.net.send(H,{t:'join',n:S.nm,tm:S.tm,pad:1,ln:(LS.g('pad_me',{}).ln||'').toUpperCase(),fn:LS.g('pad_me',{}).fn||''});clearTimeout(S.lost);S.lost=setTimeout(()=>{if(!S.ok){S.last=null;form(t('lost'))}},9000);return}
  if(m==='_expire'){if(!S.ok){clearTimeout(S.lost);S.net.close();S.net=null;form(t('lost'))}return}
  if(m==='_taken'){LS.s('pad_id',{});join(S.code,S.nm,S.tm);return}if(typeof m!=='object')return;
  if(m.t==='hi'){S.ok=true;clearTimeout(S.lost);if(!S.q){S.last=()=>view(`<div class="big">${t('in')}</div><p class="sub">${esc(S.nm)}</p>`,true);S.last()}}
@@ -85,7 +85,7 @@ function on(m){const H='trs-'+S.code;
   clearInterval(S.timer);S.timer=setInterval(()=>{const l=Math.max(0,m.T-Math.floor((Date.now()-S.t0)/1000)),e=$('tmr');if(e){e.textContent=l;e.classList.toggle('low',l<=5)}if(!l){clearInterval(S.timer);document.querySelectorAll('.o').forEach(x=>x.disabled=true)}},250)}
  else if(m.t==='r'){clearInterval(S.timer);const q=S.q||{},a=q.tf?(m.al?'✘ '+t('fa'):'✔ '+t('tr')):LET[m.al]||'?';
   S.last=()=>view(`<div class="big ${m.ok?'ok':'ko'}">${m.ok?t('ok',{p:m.g}):m.ans?t('ko',{a}):t('late',{a})}</div><p class="sub">${t('tot',{t:m.tot,r:ord(m.rk),n:m.na})}</p>`,true);S.last()}
- else if(m.t==='end'){clearInterval(S.timer);S.last=()=>view(`<div class="big ok">${t('end',{r:ord(m.rk),n:m.na,t:m.tot})}</div>${(m.top||[]).map((x,k)=>`<p class="sub">${['🥇','🥈','🥉'][k]} ${esc(x[0])} – ${x[1]} ${t('pts')}</p>`).join('')}`);S.last();setTimeout(()=>{if(S.net){S.net.close();S.net=null}},500)}
+ else if(m.t==='end'){clearInterval(S.timer);S.last=()=>view(`<div class="big ok">${t('end',{r:ord(m.rk),n:m.na,t:m.tot})}</div>${(m.top||[]).map((x,k)=>`<p class="sub">${['🥇','🥈','🥉'][k]} ${esc(x[0])} – ${x[1]} ${t('pts')}</p>`).join('')}`,true);S.last()}
  else if(m.t==='bye'){clearInterval(S.timer);S.last=()=>view(`<div class="big">${t('bye')}</div>`);S.last();setTimeout(()=>{if(S.net){S.net.close();S.net=null}},300)}}
 function quit(){clearInterval(S.timer);if(S.net){S.net.send('trs-'+S.code,{t:'bye'});const n=S.net;setTimeout(()=>n.close(),300);S.net=null}S.q=null;form()}
 lang();form();
