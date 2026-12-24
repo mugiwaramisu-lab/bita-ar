@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#1F3864">
+<title>Séance de formation</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#0d1a30;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1F3864;border-bottom:3px solid #C9A227}header b{flex:1;font-size:17px}
+.lg button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:14px;padding:3px 9px;font-weight:700;margin-left:4px}.lg button.on{background:#fff;color:#1F3864}
+main{flex:1;padding:16px;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column}
+label{display:block;font-weight:700;margin:12px 0 5px;color:#c8d6ee}input,select{width:100%;font-size:18px;padding:12px;border-radius:10px;border:0}
+.btn{display:block;width:100%;margin-top:18px;border:0;border-radius:12px;padding:15px;font-size:18px;font-weight:800;background:linear-gradient(180deg,#e0bd45,#a8861d);color:#0a1222}
+.btn.sec{background:rgba(255,255,255,.14);color:#fff;font-size:15px;padding:11px}
+.msg{min-height:1.3em;color:#ff9a8f;font-weight:700;margin-top:10px;text-align:center}
+.big{font-size:22px;font-weight:800;text-align:center;padding:26px 14px;border-radius:16px;background:rgba(255,255,255,.08);margin:12px 0}.big.ok{background:#1e7b34}.big.ko{background:#a3261e}
+.sub{text-align:center;font-weight:700;margin:8px 0;color:#c8d6ee}.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;margin-bottom:10px}
+.tm{font:800 30px Consolas,monospace;color:#7CFFB2}.tm.low{color:#ff6b6b}.hint{text-align:center;color:#9fb3d6;margin-bottom:10px}
+.opts{flex:1;display:grid;gap:12px;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(110px,1fr)}.opts.tf{grid-template-columns:1fr}
+.o{border:0;border-radius:18px;color:#fff;font:900 46px system-ui;display:flex;align-items:center;justify-content:center;gap:12px}.o small{font-size:22px}
+.c0{background:#1565c0}.c1{background:#c62828}.c2{background:#2e7d32}.c3{background:#b8860b}.c4{background:#6a1b9a}.c5{background:#00838f}
+.o:disabled{opacity:.35}.o.pick{opacity:1;outline:6px solid #fff}footer{text-align:center;font-size:11px;color:#6f82a3;padding:8px}
+</style></head><body>
+<header><b id="hT"></b><span class="lg"><button data-l="fr">FR</button><button data-l="nl">NL</button><button data-l="en">EN</button></span></header>
+<main id="m"></main><footer>© 2026 Ben.O</footer>
+<script>
+const TX={fr:{t:'Séance de formation',code:'Code de la séance',fn:'Prénom',ln:'Nom',tm:'Équipe',pick:'— choisir —',day:'Jour',night:'Nuit',go:'Rejoindre',need:'Remplissez le code, le prénom, le nom et l’équipe.',conn:'Connexion…',in:'✔ Vous êtes inscrit. Regardez le grand écran : la question arrive.',q:'Question {i} / {n}',look:'Lisez la question sur le grand écran, puis touchez votre réponse.',sent:'✔ Réponse envoyée. Attendez la correction.',ok:'✔ Bonne réponse ! +{p} pts',ko:'✘ Mauvaise réponse. Bonne réponse : {a}',late:'⏰ Temps écoulé. Bonne réponse : {a}',tot:'Total : {t} pts · {r} sur {n}',end:'🏁 Séance terminée. Vous êtes {r} sur {n} avec {t} pts.',bye:'Le formateur a terminé la séance.',lost:'Séance introuvable. Vérifiez le code et que le formateur a lancé la séance.',down:'Connexion perdue, nouvelle tentative…',leave:'Quitter la séance',tr:'Vrai',fa:'Faux',pts:'pts'},
+nl:{t:'Opleidingssessie',code:'Sessiecode',fn:'Voornaam',ln:'Naam',tm:'Ploeg',pick:'— kiezen —',day:'Dag',night:'Nacht',go:'Deelnemen',need:'Vul de code, voornaam, naam en ploeg in.',conn:'Verbinden…',in:'✔ U bent ingeschreven. Kijk naar het grote scherm: de vraag komt eraan.',q:'Vraag {i} / {n}',look:'Lees de vraag op het grote scherm en tik dan op uw antwoord.',sent:'✔ Antwoord verzonden. Wacht op de verbetering.',ok:'✔ Juist antwoord! +{p} ptn',ko:'✘ Fout antwoord. Juist antwoord: {a}',late:'⏰ Tijd om. Juist antwoord: {a}',tot:'Totaal: {t} ptn · {r} van {n}',end:'🏁 Sessie afgelopen. U bent {r} van {n} met {t} ptn.',bye:'De opleider heeft de sessie beëindigd.',lost:'Sessie niet gevonden. Controleer de code en of de opleider de sessie gestart heeft.',down:'Verbinding verbroken, nieuwe poging…',leave:'Sessie verlaten',tr:'Juist',fa:'Fout',pts:'ptn'},
+en:{t:'Training session',code:'Session code',fn:'First name',ln:'Last name',tm:'Team',pick:'— choose —',day:'Day',night:'Night',go:'Join',need:'Fill in the code, first name, last name and team.',conn:'Connecting…',in:'✔ You are in. Watch the big screen: the question is coming.',q:'Question {i} / {n}',look:'Read the question on the big screen, then tap your answer.',sent:'✔ Answer sent. Wait for the correction.',ok:'✔ Right answer! +{p} pts',ko:'✘ Wrong answer. Right answer: {a}',late:'⏰ Time is up. Right answer: {a}',tot:'Total: {t} pts · rank {r} of {n}',end:'🏁 Session over. You are rank {r} of {n} with {t} pts.',bye:'The trainer has ended the session.',lost:'Session not found. Check the code and that the trainer has started the session.',down:'Connection lost, retrying…',leave:'Leave the session',tr:'True',fa:'False',pts:'pts'}};
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let L=LS.g('pad_lang',(navigator.language||'fr').slice(0,2));if(!TX[L])L='fr';
+const t=(k,o)=>TX[L][k].replace(/\{(\w+)\}/g,(_,x)=>o&&o[x]!=null?o[x]:''),$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ord=r=>L==='fr'?(r===1?'1er':r+'e'):String(r),LET='ABCDEF';
+const RELAY=(()=>{const u=new URLSearchParams(location.search).get('relay');return u||LS.g('pad_relay','wss://0.peerjs.com/peerjs')})();
+function rnd(n){const A='abcdefghjkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(n));let s='';r.forEach(x=>s+=A[x%A.length]);return s}
+class Net{constructor(id,on){this.id=id;this.on=on;this.alive=true;this.q=[];this.open=false;this.tok=rnd(10);this.fails=0;this.conn()}
+ conn(){if(!this.alive)return;let ws;try{ws=new WebSocket(RELAY+'?key=peerjs&id='+encodeURIComponent(this.id)+'&token='+this.tok+'&version=1.5.4')}catch(e){this.retry();return}
+  this.ws=ws;ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+   if(m.type==='OPEN'){this.open=true;this.fails=0;this.on('_open');const q=this.q;this.q=[];q.forEach(x=>this.raw(x))}else if(m.type==='ID-TAKEN')this.on('_taken');else if(m.type==='EXPIRE')this.on('_expire');else if(m.type==='OFFER'&&m.payload&&m.payload.app)this.on(m.payload.app)};
+  ws.onclose=()=>{this.open=false;clearInterval(this.hb);if(this.alive){this.on('_down');this.retry()}};ws.onerror=()=>{};
+  clearInterval(this.hb);this.hb=setInterval(()=>{try{if(ws.readyState===1)ws.send('{"type":"HEARTBEAT"}')}catch(e){}},5000)}
+ retry(){this.fails++;setTimeout(()=>this.conn(),Math.min(8000,1000*this.fails))}
+ raw(x){if(this.open&&this.ws&&this.ws.readyState===1)this.ws.send(x);else this.q.push(x)}
+ send(d,app){this.raw(JSON.stringify({type:'OFFER',dst:d,payload:{app}}))}close(){this.alive=false;clearInterval(this.hb);try{this.ws.close()}catch(e){}}}
+const S={net:null,code:'',ok:false,q:null,t0:0,sent:false,timer:null,last:null};
+const qs=new URLSearchParams(location.search),code0=(qs.get('s')||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function lang(){document.documentElement.lang=L;$('hT').textContent='📡 '+t('t');document.title=t('t');document.querySelectorAll('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.l===L))}
+document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>{L=b.dataset.l;LS.s('pad_lang',L);lang();if(S.last)S.last();else form()});
+function view(h,leave){$('m').innerHTML=h+(leave?`<button class="btn sec" id="lv">${t('leave')}</button>`:'');if(leave)$('lv').onclick=quit}
+function form(msg){S.last=null;const me=LS.g('pad_me',{});const c=code0||S.code;
+ view(`<label for="cd">${t('code')}</label><input id="cd" autocomplete="off" maxlength="20" value="${esc(c?c.toUpperCase().replace(/^(...)(...)$/,'$1-$2'):'')}" style="font:800 24px Consolas,monospace;text-align:center;letter-spacing:.15em;text-transform:uppercase">
+ <label for="fn">${t('fn')}</label><input id="fn" autocomplete="given-name" value="${esc(me.fn||'')}"><label for="ln">${t('ln')}</label><input id="ln" autocomplete="family-name" value="${esc(me.ln||'')}">
+ <label for="tm">${t('tm')}</label><select id="tm"><option value="">${t('pick')}</option><option value="day">☀️ ${t('day')}</option><option value="night">🌙 ${t('night')}</option></select>
+ <button class="btn" id="go">${t('go')}</button><p class="msg" id="msg">${msg?esc(msg):''}</p>`);$('tm').value=me.tm||'';
+ $('go').onclick=()=>{const cd=$('cd').value.toLowerCase().replace(/^.*[?&]s=/,'').replace(/^\s*buslive1\s*\|/,'').replace(/[^a-z0-9]/g,''),fn=$('fn').value.trim(),ln=$('ln').value.trim(),tm=$('tm').value;
+  if(cd.length!==6||!fn||!ln||!tm){$('msg').textContent=t('need');return}LS.s('pad_me',{fn,ln,tm});join(cd,fn+' '+ln.toUpperCase(),tm)}}
+function join(cd,nm,tm){if(S.net)S.net.close();S.code=cd;S.ok=false;S.nm=nm;S.tm=tm;const me=LS.g('pad_id',{});const id=me.c===cd&&me.id?me.id:'trs-'+cd+'-'+rnd(6);LS.s('pad_id',{c:cd,id});
+ S.net=new Net(id,on);S.last=()=>view(`<div class="big">⏳ ${t('conn')}</div>`,true);S.last()}
+function on(m){const H='trs-'+S.code;
+ if(m==='_open'){S.net.send(H,{t:'join',n:S.nm,tm:S.tm,pad:1});clearTimeout(S.lost);S.lost=setTimeout(()=>{if(!S.ok){S.last=null;form(t('lost'))}},9000);return}
+ if(m==='_expire'){if(!S.ok){clearTimeout(S.lost);S.net.close();S.net=null;form(t('lost'))}return}
+ if(m==='_taken'){LS.s('pad_id',{});join(S.code,S.nm,S.tm);return}if(typeof m!=='object')return;
+ if(m.t==='hi'){S.ok=true;clearTimeout(S.lost);if(!S.q){S.last=()=>view(`<div class="big">${t('in')}</div><p class="sub">${esc(S.nm)}</p>`,true);S.last()}}
+ else if(m.t==='q'){S.ok=true;S.q=m;S.t0=Date.now();S.sent=false;S.pick=-1;const no=m.tf?2:(m.no||(m.p?m.p.length:4));
+  S.last=()=>{view(`<div class="top"><span>${t('q',{i:m.k+1,n:m.n})}</span><span class="tm" id="tmr">${Math.max(0,m.T-Math.floor((Date.now()-S.t0)/1000))}</span></div><p class="hint" id="hint">${S.sent?t('sent'):t('look')}</p>
+   <div class="opts${m.tf?' tf':''}">${Array.from({length:no},(_,k)=>`<button class="o c${m.tf?(k?1:2):k}${S.pick===k?' pick':''}" data-k="${k}" ${S.sent?'disabled':''}>${m.tf?(k?'✘':'✔')+` <small>${t(k?'fa':'tr')}</small>`:LET[k]}</button>`).join('')}</div>`);
+   document.querySelectorAll('.o').forEach(b=>b.onclick=()=>{if(S.sent)return;S.sent=true;S.pick=+b.dataset.k;S.net.send(H,{t:'a',k:m.k,pos:S.pick,ms:Date.now()-S.t0});try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
+    document.querySelectorAll('.o').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x===b)});$('hint').textContent=t('sent')})};S.last();
+  clearInterval(S.timer);S.timer=setInterval(()=>{const l=Math.max(0,m.T-Math.floor((Date.now()-S.t0)/1000)),e=$('tmr');if(e){e.textContent=l;e.classList.toggle('low',l<=5)}if(!l){clearInterval(S.timer);document.querySelectorAll('.o').forEach(x=>x.disabled=true)}},250)}
+ else if(m.t==='r'){clearInterval(S.timer);const q=S.q||{},a=q.tf?(m.al?'✘ '+t('fa'):'✔ '+t('tr')):LET[m.al]||'?';
+  S.last=()=>view(`<div class="big ${m.ok?'ok':'ko'}">${m.ok?t('ok',{p:m.g}):m.ans?t('ko',{a}):t('late',{a})}</div><p class="sub">${t('tot',{t:m.tot,r:ord(m.rk),n:m.na})}</p>`,true);S.last()}
+ else if(m.t==='end'){clearInterval(S.timer);S.last=()=>view(`<div class="big ok">${t('end',{r:ord(m.rk),n:m.na,t:m.tot})}</div>${(m.top||[]).map((x,k)=>`<p class="sub">${['🥇','🥈','🥉'][k]} ${esc(x[0])} – ${x[1]} ${t('pts')}</p>`).join('')}`);S.last();setTimeout(()=>{if(S.net){S.net.close();S.net=null}},500)}
+ else if(m.t==='bye'){clearInterval(S.timer);S.last=()=>view(`<div class="big">${t('bye')}</div>`);S.last();setTimeout(()=>{if(S.net){S.net.close();S.net=null}},300)}}
+function quit(){clearInterval(S.timer);if(S.net){S.net.send('trs-'+S.code,{t:'bye'});const n=S.net;setTimeout(()=>n.close(),300);S.net=null}S.q=null;form()}
+lang();form();
+</script></body></html>
