@@ -68,7 +68,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arH"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 2.9 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 3.0 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>(function(){if(window.__bitaShim)return;window.__bitaShim=1;
  function ok(n){try{var s=window[n],k='__bita_t';s.setItem(k,'1');s.removeItem(k);return true}catch(e){return false}}
  function mk(n){var par=null;try{if(window.parent!==window&&window.parent['__bitaMem_'+n])par=window.parent['__bitaMem_'+n]}catch(e){}
@@ -208,7 +208,7 @@ let gd,rs,wk,rb,wt;
 function fireRig(now,dt){const G=FX.G,sw=FX.spray&&!FX.out?(FX.sweep?-Math.sin(now*5)*.22:0):(FX.out?.12:0);FX.sq+=((FX.spray&&!FX.out?.16:0)-FX.sq)*Math.min(1,dt*8);FX.rc=Math.max(0,FX.rc-dt*1.5);
  G.na=(G.na||0)+(sw-(G.na||0))*Math.min(1,dt*12);const dn=FX.out?.35:0;G.nd=(G.nd||0)+(dn-(G.nd||0))*Math.min(1,dt*3);
  const pv=[-.22,.47,0],pv2=[-.29,.53,0];G.noz=mul(T(...pv),mul(RY(G.na),mul(RZ(-G.nd),T(-pv[0],-pv[1],-pv[2]))));G.hdl=mul(T(...pv2),mul(RZ(-FX.sq),T(-pv2[0],-pv2[1],-pv2[2])));
- let HL=tp(G.hdl,[-.2,.56,-.012]),HR=tp(G.noz,[-.11,.51,.03]);if(sc.multi){if(FX.sel==null){HL=[-.33,.5,-.13];HR=[-.33,.5,.13]}else{const E=G['e'+FX.sel];HL=tp(mul(E,G.hdl),[-.2,.56,-.012]);HR=tp(mul(E,G.noz),[-.11,.51,.03])}}
+ let HL=tp(G.hdl,[-.2,.56,-.012]),HR=tp(G.noz,[-.11,.51,.03]);if(!sc.multi){const on=step>=2?1:0;G.hb=(G.hb==null?on:G.hb)+(on-(G.hb==null?on:G.hb))*Math.min(1,dt*3);const rL=[-.4,.43,-.17],rR=[-.4,.43,.17];HL=vl(rL,HL,G.hb);HR=vl(rR,HR,G.hb)}if(sc.multi){if(FX.sel==null){HL=[-.33,.5,-.13];HR=[-.33,.5,.13]}else{const E=G['e'+FX.sel];HL=tp(mul(E,G.hdl),[-.2,.56,-.012]);HR=tp(mul(E,G.noz),[-.11,.51,.03])}}
  const br=.006*Math.sin(now*1.7),rc=FX.rc*Math.sin(FX.rc*20)*.02,tw=G.na*.35;
  pose(gd,{pel:[-.46-rc,.5+br*.3,0],neck:[-.44-rc*1.5,.92+br,tw*.08],lat:[-Math.sin(tw),0,-Math.cos(tw)],hup:[.12+(FX.out?-.1:0),1,0],
   hL:HL,hR:HR,kL:[-.2,.44,-.1],fL:[-.2,.07,-.1],ffL:[1,0,0],kR:[-.43,.07,.12],fR:[-.72,.07,.12],ffR:[-1,0,0],epL:[0,-1,-.6],epR:[0,-1,.8]})}
@@ -657,7 +657,7 @@ function act(p){FX.idle=0;if(p&&p.hg&&p.tog){p.hg.t=p.hg.t?0:p.hg.max;beep(p.hg.
  if(s.ok?s.ok.includes(p.n):p.n==s.n){step++;beep(880,.12);if(sc.onStep)sc.onStep(step,sc,p);fb(t('good'));if(step>=sc.steps.length)finish();else msn()}
  else{beep(220,.15);FX.hintT=3.5;if(sc.onWrong)sc.onWrong(p);const h=(sc.hintFn&&sc.hintFn(p))||sc.hints[p.n];fb(h?(typeof h=='string'?h:h[lang]):(lang=='fr'?'Pas encore : ':'Not yet: ')+s[lang],true)}}
 function finish(){try{const ag=JSON.parse(localStorage.getItem('bita-agent')||'null');if(ag&&ag.fn){const k=(ag.fn+' '+ag.ln).trim().toLowerCase().replace(/\s+/g,' '),D=JSON.parse(localStorage.getItem('bita-ar-done')||'{}');(D[k]=D[k]||{})[cur]=new Date().toISOString().slice(0,10);localStorage.setItem('bita-ar-done',JSON.stringify(D))}}catch(e){}msn();const tx=sc.endTxt?sc.endTxt[lang]:'',me=sc;clearTimeout(doneT);doneT=setTimeout(()=>{if(sc!==me)return;say(t('done')+'. '+tx);[['dT','dP','done'],['dTA','dPA','doneAR']].forEach(([a,b,c])=>{$(a).textContent=t('done');$(b).textContent=tx;$(c).classList.add('on')})},DONE_MS)}
-let doneT=0;const DONE_MS=25000;
+let doneT=0;const DONE_MS=10000;
 // ---------- 3D viewer (fallback) ----------
 let vw={yaw:.7,pitch:.55,dist:1.9,raf:0,on:false,cam:false},ptrs=new Map();
 function viewMat(){const c=sc.center,d=vw.dist*sc.radius,e=[c[0]+d*Math.cos(vw.pitch)*Math.sin(vw.yaw),c[1]+d*Math.sin(vw.pitch),c[2]+d*Math.cos(vw.pitch)*Math.cos(vw.yaw)];return{V:lookAt(e,c,[0,1,0]),e}}
