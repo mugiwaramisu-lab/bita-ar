@@ -68,7 +68,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arH"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 3.2 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 3.3 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>(function(){if(window.__bitaShim)return;window.__bitaShim=1;
  function ok(n){try{var s=window[n],k='__bita_t';s.setItem(k,'1');s.removeItem(k);return true}catch(e){return false}}
  function mk(n){var par=null;try{if(window.parent!==window&&window.parent['__bitaMem_'+n])par=window.parent['__bitaMem_'+n]}catch(e){}
@@ -813,74 +813,122 @@ function sceneChoke(){const vic=human({civil:1,u:'#6a4f8a',pn:'#2f3b4e'});wk=hum
   endTxt:{fr:'Étouffement : s\'il tousse, laissez-le tousser. S\'il ne peut plus : 5 claques dans le dos, puis 5 compressions abdominales, en alternance. Inconscient : RCP.',en:'Choking: if he can cough, let him cough. If he cannot: 5 back blows, then 5 abdominal thrusts, alternating. Unconscious: CPR.'}}}
 Object.assign(SC,{colis:sceneBag,pls:sceneRecovery,agress:sceneAggressive,ronde:scenePatrol,elec:sceneElec,etouf:sceneChoke});
 DECOR.colis=DECOR.fire;
-// ===================== v3.2: 3D exploded views of the equipment =====================
-// each part: P(...) plus {xo:[dx,dy,dz]} = offset when exploded; the rig moves parts between home and exploded
-function exScene(o){const parts=o.parts,Z=2.2;parts.forEach(p=>{p.home=p.p.slice();p.e0=p.e||0;p.grp='exg';if(p.xo)p.xo=vs(p.xo,1.6);if(p.pick)p.pick*=Z});FX.G=Object.assign(FX.G||{},{exg:S(Z,Z,Z)});FX.X=0;FX.Xt=1;FX.ex=1;
+// ===================== v3.3: detailed 3D exploded views =====================
+// helpers: flat strap segment, tube, strap/tube along a path, ring
+const XP={};
+XP.seg=(A,B,w,th,col,o)=>{const d=sub(B,A),L=Math.hypot(...d)||1e-4,m=vm(A,B),u=vs(d,1/L);return Object.assign(P('box',m,[1,1,1],col,{}),{M0:colM(u,m,th,L*1.04,w),pick:.025},o||{})};
+XP.tube=(A,B,r,col,o)=>{const p=limb(A,B,r,col,o);p.M0=p.M;p.pick=p.pick||.025;return p};
+XP.path=(pts,fn,o)=>{const out=[];for(let i=0;i<pts.length-1;i++)out.push(fn(pts[i],pts[i+1],Object.assign({},o||{},o&&o.xoPath?{xo:vs(o.xoPath,(i+.5)/(pts.length-1))}:{})));return out};
+XP.ring=(c,ax,r,n,a0,a1)=>{const pts=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n,cs=Math.cos(a)*r,sn=Math.sin(a)*r;pts.push(ax=='x'?[c[0],c[1]+sn,c[2]+cs]:ax=='y'?[c[0]+cs,c[1],c[2]+sn]:[c[0]+cs,c[1]+sn,c[2]])}return pts};
+function exTex(){if(!gl||TEX.x_gauge)return;const F='bold %spx Arial,sans-serif',fr=lang=='fr';
+ TEX.x_gauge=mkTex(128,128,(x,w,h)=>{x.fillStyle='#fff';x.beginPath();x.arc(64,64,62,0,7);x.fill();x.lineWidth=14;[['#c62828',Math.PI*.8,Math.PI*1.25],['#2e7d32',Math.PI*1.25,Math.PI*1.75],['#c62828',Math.PI*1.75,Math.PI*2.2]].forEach(([c,a,b])=>{x.strokeStyle=c;x.beginPath();x.arc(64,64,46,a,b);x.stroke()});x.strokeStyle='#111';x.lineWidth=5;x.beginPath();x.moveTo(64,64);x.lineTo(64,22);x.stroke();x.fillStyle='#111';x.beginPath();x.arc(64,64,7,0,7);x.fill();x.font=F.replace('%s',14);x.textAlign='center';x.fillText('bar',64,100)});
+ TEX.x_time=mkTex(256,64,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#111';x.font=F.replace('%s',34);x.fillText('TIME',10,44);x.strokeStyle='#111';x.lineWidth=3;x.beginPath();x.moveTo(120,48);x.lineTo(246,48);x.stroke();x.fillStyle='#c62828';x.font=F.replace('%s',30);x.fillText('14:32',140,42)});
+ TEX.x_aedf=mkTex(256,192,(x,w,h)=>{x.fillStyle='#2b3036';x.fillRect(0,0,w,h);x.textAlign='center';[['1','⏻','#2e7d32'],['2','▭▭','#f4f4f4'],['3','⚡','#e8501a']].forEach(([n,ic,c],i)=>{const X=44+i*84;x.fillStyle='#fff';x.font=F.replace('%s',26);x.fillText(n,X,40);x.fillStyle=c;x.font=F.replace('%s',34);x.fillText(ic,X,92)});x.fillStyle='#9aa0a6';x.font=F.replace('%s',20);x.fillText(fr?'Suivez la voix':'Follow the voice',w/2,150)});
+ TEX.x_pad=mkTex(128,160,(x,w,h)=>{x.fillStyle='#f4f4f4';x.fillRect(0,0,w,h);x.strokeStyle='#666';x.lineWidth=4;x.beginPath();x.moveTo(64,20);x.lineTo(64,40);x.moveTo(30,40);x.quadraticCurveTo(64,30,98,40);x.lineTo(92,140);x.lineTo(36,140);x.closePath();x.stroke();x.fillStyle='#c62828';x.fillRect(38,52,20,26);x.fillRect(74,100,20,26)});
+ TEX.x_ip=mkTex(128,64,(x,w,h)=>{x.fillStyle='#1b2430';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font=F.replace('%s',30);x.textAlign='center';x.fillText('IP55',64,44)});
+ TEX.x_cat=mkTex(256,48,(x,w,h)=>{x.fillStyle='#20262f';x.fillRect(0,0,w,h);x.fillStyle='#e0e0e0';x.font=F.replace('%s',28);x.textAlign='center';x.fillText('C-A-T ▶',w/2,36)})}
+function exScene(o){exTex();const parts=o.parts,Z=2.2;parts.forEach(p=>{p.home=p.p?p.p.slice():[0,0,0];p.e0=p.e||0;p.grp='exg';if(p.xo)p.xo=vs(p.xo,1.1);if(p.pick)p.pick*=Z;if(p.n&&!p.pick)p.pick=.05});FX.G=Object.assign(FX.G||{},{exg:o.rot?mul(RY(o.rot),S(Z,Z,Z)):S(Z,Z,Z)});FX.X=0;FX.Xt=1;FX.ex=1;
  const plinth=[P('cyl',[0,.02,0],[1.9,.04,1.9],'#d5dbe2'),P('cyl',[0,.045,0],[1.8,.01,1.8],'#eef1f5')],c=o.center||[0,.5,0];
- return{parts:[...plinth,...parts],center:[c[0]*Z,c[1]*Z+.12,c[2]*Z],radius:(o.radius||1.05)*2.05,
+ return{parts:[...plinth,...parts],center:[c[0]*Z,c[1]*Z+.12,c[2]*Z],radius:(o.radius||1.05)*1.5,
   rig(now,dt){const F=FX;if(step>=sc.steps.length)F.Xt=0;F.X+=(F.Xt-F.X)*Math.min(1,dt*1.6);const tg=sc.steps[step]&&sc.steps[step].n;
-   sc.parts.forEach(p=>{if(!p.home)return;p.p=p.xo?va(p.home,vs(p.xo,F.X)):p.home;p.e=p.n&&p.n==tg&&step<sc.steps.length?p.e0+.35+.35*Math.sin(now*5):p.e0})},
+   sc.parts.forEach(p=>{if(!p.home)return;const off=p.xo?vs(p.xo,F.X):[0,0,0];if(p.M0)p.M=mul(T(...off),p.M0);else p.p=va(p.home,off);p.e=p.n&&p.n==tg&&step<sc.steps.length?p.e0+.35+.35*Math.sin(now*5):p.e0})},
   steps:o.steps,hints:{},onStep(){},endTxt:o.end}}
-function sceneExExt(){const R='#c62828',D='#22272e';return exScene({center:[0,.42,0],radius:.95,parts:[
- P('cyl',[0,.34,0],[.2,.56,.2],R,{n:'corps',pick:.13}),P('sph',[0,.62,0],[.2,.1,.2],R,{n:'corps',pick:.1}),P('cyl',[0,.07,0],[.21,.04,.21],'#1b1b1b'),
- P('box',[0,.36,.101],[.13,.2,.004],'#f4f4f4',{n:'etiq',pick:.09,xo:[0,0,.22]}),P('box',[-.03,.42,.104],[.05,.025,.002],'#1b2430',{xo:[0,0,.22]}),P('box',[.02,.38,.104],[.07,.012,.002],'#9aa0a6',{xo:[0,0,.22]}),P('box',[.02,.355,.104],[.06,.012,.002],'#9aa0a6',{xo:[0,0,.22]}),
- P('cyl',[0,.69,0],[.07,.07,.07],'#b8bcc2'),P('box',[0,.74,0],[.09,.06,.07],D,{n:'tete',pick:.06}),
- P('cyl',[.0,.74,.05],[.05,.016,.05],'#f4f4f4',{n:'mano',pick:.05,r:[Math.PI/2,0,0],xo:[0,.05,.22]}),P('box',[.0,.75,.06],[.03,.008,.004],'#1d8a4a',{xo:[0,.05,.22]}),
- P('box',[.06,.8,0],[.2,.025,.05],D,{n:'poignee',pick:.07,r:[0,0,-.18],xo:[.02,.18,0]}),P('box',[.04,.715,0],[.16,.02,.045],D,{n:'poignee',pick:.06,xo:[.02,.05,0]}),
- P('cyl',[.06,.765,0],[.012,.08,.012],'#e0c040',{n:'goupille',pick:.05,r:[Math.PI/2,0,0],xo:[.22,.06,0]}),P('cyl',[.06,.765,.05],[.035,.008,.035],'#e0c040',{n:'goupille',pick:.05,r:[Math.PI/2,0,0],xo:[.22,.06,0]}),P('box',[.06,.74,.06],[.015,.03,.004],'#1d63c9',{n:'goupille',xo:[.22,.06,0]}),
- P('cyl',[-.07,.72,0],[.025,.06,.025],'#1b1b1b',{n:'tuyau',pick:.05,r:[0,0,.6],xo:[-.18,0,0]}),P('cyl',[-.11,.5,0],[.025,.36,.025],'#1b1b1b',{n:'tuyau',pick:.06,xo:[-.18,0,0]}),
- P('cyl',[-.11,.29,0],[.04,.1,.04],'#2b2b2b',{n:'lance',pick:.06,xo:[-.28,-.02,0]}),P('cone',[-.11,.225,0],[.05,.05,.05],'#2b2b2b',{n:'lance',r:[Math.PI,0,0],xo:[-.28,-.02,0]})],
- steps:[{n:'corps',fr:'Le corps (réservoir) : il contient l\'agent extincteur (eau, mousse, poudre ou CO2) et le gaz sous pression (touchez le corps).',en:'The body (cylinder): it holds the extinguishing agent (water, foam, powder or CO2) and the pressurised gas (tap the body).'},
-  {n:'etiq',fr:'L\'étiquette : classes de feu (A, B, C, F…), type d\'agent et mode d\'emploi. On la lit avant d\'agir (touchez l\'étiquette).',en:'The label: fire classes (A, B, C, F…), type of agent and instructions. Read it before acting (tap the label).'},
+// ---------- extinguisher (6 kg powder) ----------
+function sceneExExt(){const R='#c62828',D='#2b3036',CH='#9aa0a6',BR='#b8a26a',H={n:'tuyau',xo:[-.17,0,0]};
+ const hose=[[-.035,.612,0],[-.06,.6,0],[-.085,.56,.01],[-.098,.48,.02],[-.1,.36,.03],[-.1,.27,.035]];
+ return exScene({center:[0,.4,0],radius:.95,parts:[
+ P('cyl',[0,.3,0],[.16,.44,.16],R,{n:'corps',pick:.09}),P('sph',[0,.52,0],[.16,.1,.16],R,{n:'corps'}),P('cyl',[0,.085,0],[.163,.03,.163],'#1b1b1b'),P('cyl',[0,.06,0],[.15,.02,.15],'#1b1b1b'),
+ P('quad',[0,.3,.0815],[.115,.145,1],'#ffffff',{tex:'ext',n:'etiq',pick:.07,xo:[0,0,.16]}),
+ P('cyl',[0,.575,0],[.05,.03,.05],BR),P('cyl',[0,.6,0],[.058,.02,.058],D),
+ P('box',[0,.62,0],[.062,.05,.052],CH,{n:'tete',pick:.04}),P('cyl',[-.035,.612,0],[.02,.02,.02],CH,{r:[0,0,Math.PI/2]}),
+ P('cyl',[0,.62,.03],[.042,.012,.042],'#e9ecef',{n:'mano',pick:.035,r:[Math.PI/2,0,0],xo:[0,.04,.16]}),P('quad',[0,.62,.0375],[.034,.034,1],'#ffffff',{tex:'x_gauge',n:'mano',xo:[0,.04,.16]}),
+ P('box',[.06,.638,0],[.15,.012,.034],D,{n:'poignee',pick:.04,r:[0,0,-.06],xo:[.04,.08,0]}),P('box',[.065,.672,0],[.16,.012,.034],D,{n:'poignee',r:[0,0,-.22],xo:[.04,.18,0]}),P('box',[.13,.648,0],[.03,.03,.034],'#1b1b1b',{n:'poignee',r:[0,0,-.1],xo:[.04,.12,0]}),
+ P('cyl',[.025,.655,0],[.008,.09,.008],'#d9b432',{n:'goupille',pick:.035,r:[Math.PI/2,0,0],xo:[.2,.06,.04]}),
+ ...XP.path(XP.ring([.025,.655,.06],'x',.018,10,0,Math.PI*2),(A,B,oo)=>XP.tube(A,B,.003,'#d9b432',oo),{n:'goupille',xo:[.2,.06,.04]}),
+ P('box',[.025,.635,.058],[.012,.018,.006],'#1e88e5',{n:'goupille',xo:[.2,.06,.04]}),XP.tube([.025,.65,.05],[.025,.638,.058],.0015,'#1e88e5',{n:'goupille',xo:[.2,.06,.04]}),
+ ...XP.path(hose,(A,B,oo)=>XP.tube(A,B,.009,'#1b1b1b',oo),H),
+ P('box',[-.083,.3,.035],[.02,.022,.012],'#1b1b1b',{}),
+ P('cyl',[-.1,.235,.035],[.026,.05,.026],'#2b2b2b',{n:'lance',pick:.04,xo:[-.26,-.02,.06]}),P('cone',[-.1,.198,.035],[.034,.03,.034],'#1b1b1b',{n:'lance',r:[Math.PI,0,0],xo:[-.26,-.02,.06]}),P('cyl',[-.1,.265,.035],[.03,.012,.03],BR,{n:'lance',xo:[-.26,-.02,.06]})],
+ steps:[{n:'corps',fr:'Le corps (réservoir) : il contient l\'agent extincteur (ici 6 kg de poudre ABC) et le gaz sous pression (touchez le corps).',en:'The body (cylinder): it holds the extinguishing agent (here 6 kg of ABC powder) and the pressurised gas (tap the body).'},
+  {n:'etiq',fr:'L\'étiquette : classes de feu A, B, C, type d\'agent et mode d\'emploi. On la lit avant d\'agir (touchez l\'étiquette).',en:'The label: fire classes A, B, C, type of agent and instructions. Read it before acting (tap the label).'},
   {n:'mano',fr:'Le manomètre : l\'aiguille doit être dans le vert. Dans le rouge, l\'extincteur est à faire remplacer (touchez le manomètre).',en:'The pressure gauge: the needle must be in the green. In the red, the extinguisher must be replaced (tap the gauge).'},
-  {n:'goupille',fr:'La goupille et son scellé : ils empêchent un déclenchement accidentel. On la retire en premier : P de PASS (touchez la goupille).',en:'The pin and its seal: they prevent an accidental discharge. Pull it first: P of PASS (tap the pin).'},
-  {n:'tuyau',fr:'Le tuyau : il amène l\'agent vers la lance. Vérifiez qu\'il n\'est ni fendu ni bouché (touchez le tuyau).',en:'The hose: it carries the agent to the nozzle. Check it is not cracked or blocked (tap the hose).'},
+  {n:'goupille',fr:'La goupille, son anneau et le scellé bleu : ils empêchent un déclenchement accidentel. On tire l\'anneau en premier : P de PASS (touchez la goupille).',en:'The pin, its ring and the blue seal: they prevent an accidental discharge. Pull the ring first: P of PASS (tap the pin).'},
+  {n:'tuyau',fr:'Le tuyau : il amène la poudre vers la lance. Vérifiez qu\'il n\'est ni fendu ni bouché (touchez le tuyau).',en:'The hose: it carries the powder to the nozzle. Check it is not cracked or blocked (tap the hose).'},
   {n:'lance',fr:'La lance : on vise la base des flammes et on balaie de gauche à droite : A et S de PASS (touchez la lance).',en:'The nozzle: aim at the base of the flames and sweep from side to side: A and S of PASS (tap the nozzle).'},
-  {n:'poignee',fr:'La poignée : on la presse pour libérer l\'agent, on la relâche pour arrêter : S de PASS (touchez la poignée).',en:'The handle: squeeze it to release the agent, let go to stop: S of PASS (tap the handle).'}],
- end:{fr:'Extincteur : corps, étiquette, manomètre (vert), goupille, tuyau, lance et poignée. PASS = goupille, viser, presser, balayer.',en:'Extinguisher: body, label, gauge (green), pin, hose, nozzle and handle. PASS = pull, aim, squeeze, sweep.'}})}
-function sceneExAed(){const G='#2e7d32',Y='#f2c230';return exScene({center:[0,.3,0],radius:.9,parts:[
- P('box',[0,.2,0],[.5,.14,.4],Y,{n:'boitier',pick:.2}),P('box',[0,.275,0],[.46,.012,.36],'#1b1f24'),
- P('box',[0,.4,-.19],[.5,.28,.03],Y,{r:[-.35,0,0],xo:[0,.08,-.08]}),
- P('cyl',[-.12,.285,.05],[.07,.02,.07],G,{n:'bouton',pick:.06,xo:[0,.16,0]}),P('cyl',[-.12,.297,.05],[.03,.006,.03],'#fff',{e:.6,xo:[0,.16,0]}),
- P('cyl',[.12,.285,.05],[.08,.02,.08],'#e8501a',{n:'choc',pick:.06,xo:[0,.16,0]}),P('box',[.12,.298,.05],[.03,.004,.03],'#fff',{e:.4,xo:[0,.16,0]}),
- P('cyl',[0,.282,-.08],[.07,.012,.07],'#3a3f46',{n:'hp',pick:.05,xo:[0,.22,-.05]}),
- P('box',[.0,.283,.15],[.06,.01,.03],'#1d8a4a',{n:'voyant',pick:.04,e:.8,xo:[0,.12,.12]}),
- P('box',[-.1,.29,-.1],[.14,.012,.2],'#f4f4f4',{n:'electrodes',pick:.08,xo:[-.32,.12,.1]}),P('box',[.1,.29,-.1],[.14,.012,.2],'#f4f4f4',{n:'electrodes',pick:.08,xo:[.32,.12,.1]}),P('box',[-.1,.297,-.1],[.06,.002,.08],'#c62828',{xo:[-.32,.12,.1]}),P('box',[.1,.297,-.1],[.06,.002,.08],'#c62828',{xo:[.32,.12,.1]}),
- P('cyl',[0,.29,-.16],[.012,.3,.012],'#1b1b1b',{n:'cable',pick:.04,r:[0,0,Math.PI/2],xo:[0,.06,-.1]})],
- steps:[{n:'boitier',fr:'Le boîtier : résistant à l\'eau (IP55), on peut l\'utiliser sous la pluie. On sèche juste la poitrine (touchez le boîtier).',en:'The case: water-resistant (IP55), it can be used in the rain. Just dry the chest (tap the case).'},
-  {n:'bouton',fr:'Le bouton marche : on allume l\'AED, il parle et guide chaque étape (touchez le bouton vert).',en:'The on button: switch the AED on, it talks you through every step (tap the green button).'},
-  {n:'electrodes',fr:'Les électrodes : on les colle sur la poitrine nue, comme sur le dessin des électrodes (touchez les électrodes).',en:'The pads: stick them on the bare chest as shown on the pads (tap the pads).'},
-  {n:'cable',fr:'Le câble : il relie les électrodes à l\'AED. Il est souvent déjà branché (touchez le câble).',en:'The cable: it connects the pads to the AED. It is often already plugged in (tap the cable).'},
+  {n:'poignee',fr:'La poignée de portage et le levier : on presse le levier pour libérer la poudre, on le relâche pour arrêter : S de PASS (touchez le levier).',en:'The carrying handle and the lever: squeeze the lever to release the powder, let go to stop: S of PASS (tap the lever).'}],
+ end:{fr:'Extincteur : corps, étiquette, manomètre (vert), goupille et scellé, tuyau, lance, levier. PASS = goupille, viser, presser, balayer.',en:'Extinguisher: body, label, gauge (green), pin and seal, hose, nozzle, lever. PASS = pull, aim, squeeze, sweep.'}})}
+// ---------- AED ----------
+function sceneExAed(){const Y='#f2c230',YD='#c99a1a',G='#2e7d32';const conn=[.15,.2,-.1];
+ const padL=[-.07,.28,-.06],padR=[.07,.28,-.06];
+ return exScene({center:[0,.27,0],radius:.9,parts:[
+ P('box',[0,.2,0],[.32,.08,.25],Y,{n:'boitier',pick:.12}),P('box',[0,.155,0],[.33,.012,.26],YD,{n:'boitier'}),P('box',[0,.2,-.13],[.3,.07,.012],YD,{n:'boitier'}),
+ ...XP.path(XP.ring([0,.2,-.15],'x',.035,8,-Math.PI*.5,Math.PI*.5),(A,B,oo)=>XP.tube(A,B,.009,'#1b1f24',oo),{n:'boitier'}),
+ P('quad',[.12,.2,.1255],[.05,.025,1],'#ffffff',{tex:'x_ip',n:'boitier'}),
+ P('box',[0,.2405,.02],[.27,.002,.18],'#2b3036'),P('quad',[0,.2425,.03],[.2,.15,1],'#ffffff',{tex:'x_aedf',r:[-Math.PI/2,0,0]}),
+ P('cyl',[-.085,.246,.075],[.04,.014,.04],G,{n:'bouton',pick:.035,xo:[0,.12,.04]}),P('cyl',[-.085,.254,.075],[.018,.004,.018],'#e8f5e9',{e:.6,n:'bouton',xo:[0,.12,.04]}),
+ P('cyl',[.0,.246,.075],[.045,.014,.045],'#e8501a',{n:'choc',pick:.035,xo:[0,.15,.06]}),P('box',[.0,.255,.075],[.012,.003,.025],'#fff',{r:[0,.5,0],e:.4,n:'choc',xo:[0,.15,.06]}),
+ P('cyl',[.085,.244,.075],[.05,.008,.05],'#3a3f46',{n:'hp',pick:.035,xo:[.06,.12,.04]}),...[-.015,0,.015].map(dz=>P('box',[.085,.249,.075+dz],[.035,.002,.004],'#111',{n:'hp',xo:[.06,.12,.04]})),
+ P('box',[.085,.243,-.035],[.03,.004,.016],'#43a047',{n:'voyant',pick:.03,e:.9,xo:[.04,.1,-.03]}),
+ P('box',[.155,.2,-.1],[.03,.03,.03],'#1b1f24',{n:'cable',pick:.03}),
+ ...XP.path([conn,[.16,.24,-.08],[.12,.27,-.06],[.06,.28,-.06]],(A,B,oo)=>XP.tube(A,B,.004,'#1b1b1b',oo),{n:'cable',xo:[.1,.16,.06]}),
+ ...XP.path([[.06,.28,-.06],padR],(A,B,oo)=>XP.tube(A,B,.004,'#1b1b1b',oo),{n:'cable',xo:[.32,.14,.12]}),
+ ...XP.path([[.06,.28,-.06],[-.02,.28,-.06],padL],(A,B,oo)=>XP.tube(A,B,.004,'#1b1b1b',oo),{n:'cable',xo:[-.32,.14,.12]}),
+ P('box',padL,[.1,.008,.12],'#f4f4f4',{n:'electrodes',pick:.05,xo:[-.32,.14,.12]}),P('quad',va(padL,[0,.0045,0]),[.08,.1,1],'#ffffff',{tex:'x_pad',r:[-Math.PI/2,0,0],n:'electrodes',xo:[-.32,.14,.12]}),
+ P('box',padR,[.1,.008,.12],'#f4f4f4',{n:'electrodes',pick:.05,xo:[.32,.14,.12]}),P('quad',va(padR,[0,.0045,0]),[.08,.1,1],'#ffffff',{tex:'x_pad',r:[-Math.PI/2,0,0],n:'electrodes',xo:[.32,.14,.12]})],
+ steps:[{n:'boitier',fr:'Le boîtier, avec sa poignée de transport : résistant à l\'eau (IP55), on peut l\'utiliser sous la pluie. On sèche juste la poitrine (touchez le boîtier).',en:'The case, with its carrying handle: water-resistant (IP55), it can be used in the rain. Just dry the chest (tap the case).'},
+  {n:'bouton',fr:'Le bouton marche (vert, 1) : on allume l\'AED, il parle et guide chaque étape (touchez le bouton vert).',en:'The on button (green, 1): switch the AED on, it talks you through every step (tap the green button).'},
+  {n:'electrodes',fr:'Les électrodes (2) : on les colle sur la poitrine nue, comme sur le dessin imprimé sur chaque électrode (touchez une électrode).',en:'The pads (2): stick them on the bare chest as shown on the drawing printed on each pad (tap a pad).'},
+  {n:'cable',fr:'Le câble et sa prise : ils relient les électrodes à l\'AED. Ils sont souvent déjà branchés (touchez le câble).',en:'The cable and its plug: they connect the pads to the AED. They are often already plugged in (tap the cable).'},
   {n:'hp',fr:'Le haut-parleur : il donne les consignes et le rythme des compressions. Écoutez-le (touchez le haut-parleur).',en:'The speaker: it gives the instructions and the compression rhythm. Listen to it (tap the speaker).'},
-  {n:'choc',fr:'Le bouton choc : on appuie seulement si l\'AED le demande, quand personne ne touche la victime (touchez le bouton orange).',en:'The shock button: press it only when the AED asks, with nobody touching the casualty (tap the orange button).'},
-  {n:'voyant',fr:'Le voyant d\'état : il montre que l\'AED est prêt. S\'il signale un défaut, prévenez le SSO (touchez le voyant).',en:'The status light: it shows the AED is ready. If it shows a fault, inform the SSO (tap the light).'}],
- end:{fr:'AED : allumer, coller les électrodes, écouter, choc seulement sur demande et personne ne touche. IP55 : utilisable sous la pluie.',en:'AED: switch on, stick the pads, listen, shock only when asked with nobody touching. IP55: usable in the rain.'}})}
-function sceneExCat(){const B='#26324a';return exScene({center:[0,.3,0],radius:.85,parts:[
- P('cyl',[0,.2,0],[.34,.08,.34],B,{n:'sangle',pick:.16}),P('cyl',[0,.2,0],[.28,.09,.28],'#eef1f5'),
- P('box',[.2,.2,.02],[.14,.07,.02],B,{n:'sangle',pick:.06,xo:[.14,0,0]}),P('box',[.29,.2,.02],[.05,.05,.025],'#d32f2f',{n:'boucle',pick:.05,xo:[.26,0,0]}),
- P('box',[0,.2,.18],[.12,.1,.04],'#1b1f24',{n:'boucle',pick:.05,xo:[0,0,.08]}),
- P('cyl',[0,.27,.18],[.02,.24,.02],'#111',{n:'tige',pick:.06,r:[0,0,Math.PI/2],xo:[0,.18,.12]}),
- P('box',[-.15,.27,.17],[.03,.06,.06],'#1b1f24',{n:'clips',pick:.05,xo:[-.12,.12,.12]}),P('box',[.15,.27,.17],[.03,.06,.06],'#1b1f24',{n:'clips',pick:.05,xo:[.12,.12,.12]}),
- P('box',[0,.31,.18],[.16,.02,.07],'#f4f4f4',{n:'time',pick:.06,xo:[0,.32,.1]}),P('box',[0,.318,.2],[.07,.004,.02],'#c62828',{xo:[0,.32,.1]})],
- steps:[{n:'sangle',fr:'La sangle : on la passe autour du membre, 5 à 8 cm au-dessus de la plaie, jamais sur une articulation (touchez la sangle).',en:'The band: put it around the limb, 5–8 cm above the wound, never on a joint (tap the band).'},
-  {n:'boucle',fr:'La boucle et la languette rouge : on tire fort sur la sangle puis on la referme sur elle-même. Trois bouts de doigts ne doivent pas passer dessous (touchez la boucle).',en:'The buckle and the red tip: pull the band tight, then fasten it back on itself. Three fingertips must not slide under it (tap the buckle).'},
+  {n:'choc',fr:'Le bouton choc (orange, 3) : on appuie seulement si l\'AED le demande, quand personne ne touche la victime (touchez le bouton orange).',en:'The shock button (orange, 3): press it only when the AED asks, with nobody touching the casualty (tap the orange button).'},
+  {n:'voyant',fr:'Le voyant d\'état : vert, l\'AED est prêt. S\'il signale un défaut, prévenez le SSO (touchez le voyant).',en:'The status light: green, the AED is ready. If it shows a fault, inform the SSO (tap the light).'}],
+ end:{fr:'AED : boîtier IP55, bouton marche, électrodes et câble, haut-parleur, bouton choc seulement sur demande, voyant d\'état.',en:'AED: IP55 case, on button, pads and cable, speaker, shock button only when asked, status light.'}})}
+// ---------- CAT tourniquet, applied on an arm ----------
+function sceneExCat(){const B='#20262f',BV='#2c3440',r=.064,yc=.25,w=.038;
+ const ring=XP.ring([0,yc,0],'x',r,22,Math.PI*.62,Math.PI*2.38);
+ const tail=[[0,yc+.018,r+.006],[0,yc-.03,r+.03],[.0,yc-.08,r+.06],[0,yc-.12,r+.07]];
+ return exScene({center:[0,.3,0],radius:.85,parts:[
+ XP.tube([-.3,yc,0],[.3,yc,0],.055,'#e0b48a',{a:.55}),P('sph',[.32,yc,0],[.1,.09,.12],'#e0b48a',{a:.55}),P('box',[-.2,yc+.0,0.0],[.02,.02,.002],'#8f0f15',{}),
+ P('box',[-.13,yc+.054,0],[.03,.004,.02],'#8f0f15',{}),
+ ...XP.path(ring,(A,B2,oo)=>XP.seg(A,B2,w,.006,B,oo),{n:'sangle'}),
+ ...XP.path(XP.ring([0,yc,0],'x',r+.006,12,Math.PI*1.1,Math.PI*1.9),(A,B2,oo)=>XP.seg(A,B2,w*.92,.003,BV,oo),{n:'sangle'}),
+ P('quad',[0,yc-.004,r+.007],[.034,.006,1],'#ffffff',{tex:'x_cat',r:[0,0,Math.PI/2],n:'sangle'}),
+ P('box',[0,yc+.012,r+.008],[.046,.03,.01],'#3a3f46',{n:'boucle',pick:.035,xo:[0,-.02,.13]}),...[-.006,.006].map(dy=>P('box',[0,yc+.012+dy,r+.0135],[.04,.004,.002],'#111',{n:'boucle',xo:[0,-.02,.13]})),
+ ...XP.path(tail,(A,B2,oo)=>XP.seg(A,B2,w,.005,B,oo),{n:'boucle',xo:[0,-.04,.15]}),P('box',[0,yc-.135,r+.072],[w,.03,.006],'#d32f2f',{n:'boucle',xo:[0,-.04,.15]}),
+ P('box',[0,yc+r+.009,0],[.05,.008,.09],'#3a3f46',{n:'clips',pick:.03}),
+ ...[-1,1].flatMap(sg=>[P('box',[0,yc+r+.02,sg*.05],[.05,.022,.008],'#2b3036',{n:'clips',pick:.03,xo:[0,.08,sg*.05]}),P('box',[0,yc+r+.032,sg*.043],[.05,.006,.02],'#2b3036',{n:'clips',xo:[0,.08,sg*.05]})]),
+ ...XP.path(XP.ring([0,yc+r+.016,0],'z',.012,6,0,Math.PI),(A,B2,oo)=>XP.seg(A,B2,.03,.003,'#5f666e',oo),{xo:[0,.04,0]}),
+ XP.tube([0,yc+r+.03,-.075],[0,yc+r+.03,.075],.007,'#111',{n:'tige',pick:.04,xo:[0,.16,0]}),P('cyl',[0,yc+r+.03,-.077],[.016,.006,.016],'#2b3036',{n:'tige',r:[Math.PI/2,0,0],xo:[0,.16,0]}),P('cyl',[0,yc+r+.03,.077],[.016,.006,.016],'#2b3036',{n:'tige',r:[Math.PI/2,0,0],xo:[0,.16,0]}),
+ P('box',[0,yc+r+.042,0],[.035,.004,.11],'#f4f4f4',{n:'time',pick:.035,xo:[0,.25,0]}),P('quad',[0,yc+r+.0445,0],[.09,.022,1],'#ffffff',{tex:'x_time',r:[-Math.PI/2,Math.PI/2,0],n:'time',xo:[0,.25,0]})],
+ steps:[{n:'sangle',fr:'La sangle auto-agrippante : on la passe autour du membre, 5 à 8 cm au-dessus de la plaie, jamais sur une articulation (touchez la sangle).',en:'The self-adhering band: put it around the limb, 5–8 cm above the wound, never on a joint (tap the band).'},
+  {n:'boucle',fr:'La boucle et la languette rouge : on tire fort sur la languette, puis on referme la sangle sur elle-même. Trois bouts de doigts ne doivent pas passer dessous (touchez la boucle).',en:'The buckle and the red tip: pull the tip hard, then fasten the band back on itself. Three fingertips must not slide under it (tap the buckle).'},
   {n:'tige',fr:'La tige (barre de serrage) : on la tourne jusqu\'à l\'arrêt du saignement (touchez la tige).',en:'The windlass rod: twist it until the bleeding stops (tap the rod).'},
-  {n:'clips',fr:'Les clips : on y bloque la tige pour qu\'elle ne se déroule pas, puis on vérifie le saignement et le pouls sous le garrot (touchez un clip).',en:'The clips: lock the rod in them so it cannot unwind, then check the bleeding and the pulse below the tourniquet (tap a clip).'},
-  {n:'time',fr:'La bande TIME : elle maintient la tige et la sangle, et on y écrit l\'heure de pose (touchez la bande TIME).',en:'The TIME strap: it holds the rod and the band, and you write the time of application on it (tap the TIME strap).'}],
- end:{fr:'Garrot CAT : sangle 5–8 cm au-dessus de la plaie, serrer, tourner la tige, la bloquer dans un clip, bande TIME et heure.',en:'CAT tourniquet: band 5–8 cm above the wound, pull tight, twist the rod, lock it in a clip, TIME strap and time.'}})}
-function sceneExMask(){const K='#2b2f36';return exScene({center:[0,.42,0],radius:.85,parts:[
- P('sph',[0,.42,0],[.3,.36,.26],K,{n:'masque',pick:.16}),P('sph',[0,.47,.09],[.22,.16,.12],'#9cc7e6',{n:'visiere',pick:.09,a:.75,xo:[0,.06,.18]}),
- P('cyl',[0,.32,.13],[.11,.07,.11],'#5f666e',{n:'filtre',pick:.07,r:[Math.PI/2,0,0],xo:[0,-.04,.28]}),P('cyl',[0,.32,.17],[.08,.01,.08],'#c9a227',{xo:[0,-.04,.28]}),
- P('cyl',[0,.29,.08],[.05,.03,.05],'#1b1b1b',{n:'soupape',pick:.05,r:[Math.PI/2,0,0],xo:[0,-.16,.16]}),
- P('cyl',[0,.42,-.02],[.34,.04,.3],'#3a3f46',{n:'joint',pick:.1,r:[Math.PI/2,0,0],xo:[0,0,-.12]}),
- ...[[-.13,.52],[.13,.52],[-.14,.36],[.14,.36]].map(([x,y])=>P('box',[x,y,-.14],[.03,.02,.18],'#1b1f24',{n:'sangles',pick:.05,xo:[x*.6,0,-.16]})),P('box',[0,.6,-.12],[.1,.02,.16],'#1b1f24',{n:'sangles',pick:.05,xo:[0,.06,-.16]})],
- steps:[{n:'masque',fr:'Le masque complet : il protège le visage et les voies respiratoires contre les agents chimiques (touchez le masque).',en:'The full-face mask: it protects the face and the airway against chemical agents (tap the mask).'},
-  {n:'visiere',fr:'La visière : elle protège les yeux et doit rester propre et sans fissure (touchez la visière).',en:'The visor: it protects the eyes and must stay clean and free of cracks (tap the visor).'},
+  {n:'clips',fr:'Les clips (en forme de C) : on y bloque une extrémité de la tige pour qu\'elle ne se déroule pas, puis on vérifie le saignement et le pouls sous le garrot (touchez un clip).',en:'The C-shaped clips: lock one end of the rod in them so it cannot unwind, then check the bleeding and the pulse below the tourniquet (tap a clip).'},
+  {n:'time',fr:'La bande TIME : elle passe par-dessus la tige et les clips pour tout maintenir, et on y écrit l\'heure de pose (touchez la bande TIME).',en:'The TIME strap: it goes over the rod and the clips to hold everything, and you write the time of application on it (tap the TIME strap).'}],
+ end:{fr:'Garrot CAT : sangle 5–8 cm au-dessus de la plaie, tirer la languette, tourner la tige, la bloquer dans un clip, bande TIME et heure.',en:'CAT tourniquet: band 5–8 cm above the wound, pull the tip, twist the rod, lock it in a clip, TIME strap and time.'}})}
+// ---------- full-face mask ----------
+function sceneExMask(){const K='#2b2f36',K2='#3a3f46',yc=.45;
+ const rim=XP.ring([0,yc+.035,.06],'z',.08,20,0,Math.PI*2).map(p=>[p[0],yc+.035+(p[1]-yc-.035)*.66,p[2]-.012*Math.abs(p[0])/.08]);
+ const seal=XP.ring([0,yc,-.02],'z',.11,22,0,Math.PI*2).map(p=>[p[0]*.95,yc+(p[1]-yc)*1.25,p[2]]);
+ const strapEnd=[0,yc+.03,-.2];
+ const straps=[[[0,yc+.13,-.04],[0,yc+.16,-.12],strapEnd],[[-.1,yc+.08,-.04],[-.11,yc+.07,-.13],strapEnd],[[.1,yc+.08,-.04],[.11,yc+.07,-.13],strapEnd],[[-.1,yc-.08,-.03],[-.1,yc-.07,-.14],strapEnd],[[.1,yc-.08,-.03],[.1,yc-.07,-.14],strapEnd]];
+ return exScene({center:[0,.45,0],radius:.85,rot:.75,parts:[
+ P('sph',[0,yc,.0],[.2,.28,.1],K,{n:'masque',pick:.1}),P('sph',[0,yc-.085,.035],[.12,.09,.07],K2,{n:'masque'}),P('sph',[0,yc+.0,-.03],[.215,.3,.08],'#24282e',{n:'masque'}),P('sph',[0,yc+.1,.02],[.14,.06,.06],K2,{n:'masque'}),
+ P('sph',[0,yc+.035,.045],[.16,.11,.045],'#9cc7e6',{n:'visiere',pick:.06,a:.7,xo:[0,.05,.16]}),...XP.path(rim,(A,B2,oo)=>XP.tube(A,B2,.006,'#1b1f24',oo),{n:'visiere',xo:[0,.05,.16]}),
+ P('sph',[0,yc-.005,.03],[.08,.05,.04],'#6b7280',{a:.9}),
+ P('cyl',[-.09,yc-.06,.04],[.085,.05,.085],'#5f666e',{n:'filtre',pick:.05,r:[Math.PI/2,-.9,0],xo:[-.18,-.03,.1]}),P('cyl',[-.075,yc-.06,.03],[.089,.012,.089],'#c9a227',{r:[Math.PI/2,-.9,0],xo:[-.18,-.03,.1],n:'filtre'}),
+ ...[0,1,2,3,4].map(i=>P('box',[-.085-.03*Math.sin(.9)+.0,yc-.06+.0,.06],[.06,.004,.004],'#3a3f46',{r:[0,0,-.9+i*.0],n:'filtre',xo:[-.2-.01*i,-.03,.13]})).slice(0,1),
+ P('cyl',[0,yc-.11,.065],[.05,.03,.05],'#1b1b1b',{n:'soupape',pick:.035,r:[Math.PI/2,0,0],xo:[0,-.12,.12]}),...[-.012,0,.012].map(dx=>P('box',[dx,yc-.11,.081],[.006,.03,.004],'#5f666e',{n:'soupape',xo:[0,-.12,.12]})),
+ ...XP.path(seal,(A,B2,oo)=>XP.seg(A,B2,.022,.012,'#4a4f57',oo),{n:'joint',xo:[0,0,-.1]}),
+ P('sph',strapEnd,[.07,.07,.025],'#1b1f24',{n:'sangles',pick:.04,xo:[0,0,-.18]}),
+ ...straps.flatMap((pts,i)=>[...XP.path(pts,(A,B2,oo)=>XP.seg(A,B2,.016,.004,'#1b1f24',oo),{n:'sangles',xo:[0,0,-.18]}),P('box',vm(pts[0],pts[1]),[.02,.012,.008],'#8a929c',{n:'sangles',xo:[0,0,-.18]})])],
+ steps:[{n:'masque',fr:'Le masque complet (pièce faciale) : il protège le visage et les voies respiratoires contre les agents chimiques (touchez le masque).',en:'The full-face mask (facepiece): it protects the face and the airway against chemical agents (tap the mask).'},
+  {n:'visiere',fr:'La visière et son cadre : elle protège les yeux et doit rester propre et sans fissure (touchez la visière).',en:'The visor and its frame: it protects the eyes and must stay clean and free of cracks (tap the visor).'},
   {n:'filtre',fr:'La cartouche filtrante : vissée à fond, bouchons retirés. Elle filtre l\'air que vous inspirez (touchez le filtre).',en:'The filter canister: screwed in fully, caps removed. It filters the air you breathe in (tap the filter).'},
   {n:'soupape',fr:'La soupape d\'expiration : elle laisse sortir l\'air que vous expirez (touchez la soupape).',en:'The exhalation valve: it lets out the air you breathe out (tap the valve).'},
   {n:'joint',fr:'La jupe d\'étanchéité : elle doit être collée à la peau, sans cheveux, barbe ni lunettes dessous (touchez la jupe).',en:'The face seal: it must sit against the skin, with no hair, beard or glasses under it (tap the seal).'},
-  {n:'sangles',fr:'Les sangles du harnais : on les serre en tirant vers l\'arrière, puis on fait le contrôle d\'étanchéité : main sur le filtre, inspirez, le masque se colle au visage (touchez une sangle).',en:'The harness straps: tighten them by pulling backwards, then do the seal check: hand over the filter, breathe in, the mask sticks to your face (tap a strap).'}],
- end:{fr:'Masque : visière, cartouche vissée à fond, soupape, jupe collée à la peau, sangles serrées, puis contrôle d\'étanchéité.',en:'Mask: visor, canister fully screwed in, valve, seal against the skin, straps tightened, then the seal check.'}})}
+  {n:'sangles',fr:'Le harnais (5 sangles et leurs boucles) : on serre en tirant vers l\'arrière, puis contrôle d\'étanchéité : main sur le filtre, inspirez, le masque se colle au visage (touchez le harnais).',en:'The harness (5 straps and their buckles): tighten by pulling backwards, then the seal check: hand over the filter, breathe in, the mask sticks to your face (tap the harness).'}],
+ end:{fr:'Masque : visière, cartouche vissée à fond, soupape, jupe collée à la peau, harnais serré, puis contrôle d\'étanchéité.',en:'Mask: visor, canister fully screwed in, valve, seal against the skin, harness tightened, then the seal check.'}})}
 Object.assign(SC,{ex_ext:sceneExExt,ex_aed:sceneExAed,ex_cat:sceneExCat,ex_mask:sceneExMask});
 ['ex_ext','ex_aed','ex_cat','ex_mask'].forEach(k=>DECOR[k]=()=>[...ROOM('#e7e3da','#f2efe8')]);
 
@@ -986,7 +1034,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id=='bAR')startAR();if(b.id=='b3D')start3D(false);if(b.id=='bCam')start3D(true)});
 $('bCam').hidden=!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
 ui();start3D(false);
-window.__dbg={get sc(){return sc},get step(){return step},screenOf(n){const p=sc.parts.find(q=>q.n==n&&(!q.in||avail(q))&&q.k!==0)||sc.parts.find(q=>q.n==n),c=tp(mul(vw.P,vw.V),tp(partM(p),[0,0,0])),r=cv.getBoundingClientRect();return[r.left+(c[0]+1)/2*r.width,r.top+(1-c[1])/2*r.height]},view(y,p){vw.yaw=y;vw.pitch=p}};
+window.__dbg={get sc(){return sc},get step(){return step},screenOf(n){const p=sc.parts.find(q=>q.n==n&&(!q.in||avail(q))&&q.k!==0)||sc.parts.find(q=>q.n==n),c=tp(mul(vw.P,vw.V),tp(partM(p),[0,0,0])),r=cv.getBoundingClientRect();return[r.left+(c[0]+1)/2*r.width,r.top+(1-c[1])/2*r.height]},view(y,p,d){vw.yaw=y;vw.pitch=p;if(d)vw.dist=d},get dist(){return vw.dist}};
 }
 </script>
 </body>
