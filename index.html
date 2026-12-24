@@ -68,7 +68,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arH"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 2.7 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 2.8 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>(function(){if(window.__bitaShim)return;window.__bitaShim=1;
  function ok(n){try{var s=window[n],k='__bita_t';s.setItem(k,'1');s.removeItem(k);return true}catch(e){return false}}
  function mk(n){var par=null;try{if(window.parent!==window&&window.parent['__bitaMem_'+n])par=window.parent['__bitaMem_'+n]}catch(e){}
@@ -78,6 +78,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
   try{Object.defineProperty(window,n,{value:st,configurable:true})}catch(e){}return st}
  var bad=false;if(!ok('localStorage')){mk('localStorage');bad=true}if(!ok('sessionStorage'))mk('sessionStorage');
  if(bad){window.__bitaNoStore=1;if(window.parent===window)addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='position:sticky;top:0;z-index:99999;background:#b3121a;color:#fff;padding:10px 14px;font:700 14px/1.4 system-ui,sans-serif;text-align:center';var fr=(navigator.language||'fr').slice(0,2)!='en';d.textContent=fr?'⚠️ Ce lecteur bloque l’enregistrement : les noms et résultats seront perdus à la fermeture. Ouvrez le fichier dans Chrome (pas dans un aperçu).':'⚠️ This viewer blocks saving: names and results will be lost when you close it. Open the file in Chrome (not in a preview).';document.body.prepend(d)})}
+ document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button,input[type=submit]'):null;if(!b||!b.form)return;if((b.getAttribute('type')||'submit').toLowerCase()!=='submit')return;e.preventDefault();var f=b.form;if(f.reportValidity&&!f.reportValidity())return;f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))},true);
 })();</script>
 <script>
 {
