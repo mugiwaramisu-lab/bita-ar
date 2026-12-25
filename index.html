@@ -68,7 +68,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arH"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 3.4 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 3.5 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>(function(){if(window.__bitaShim)return;window.__bitaShim=1;
  function ok(n){try{var s=window[n],k='__bita_t';s.setItem(k,'1');s.removeItem(k);return true}catch(e){return false}}
  function mk(n){var par=null;try{if(window.parent!==window&&window.parent['__bitaMem_'+n])par=window.parent['__bitaMem_'+n]}catch(e){}
@@ -485,7 +485,7 @@ DECOR.out=()=>[P('box',[0,-.012,0],[3.6,.02,3.6],'#8e978b'),P('box',[0,-.004,1.2
  P('box',[1.35,.2,-1.2],[.5,.4,.35],'#4f6d4a'),P('box',[1.35,.41,-1.2],[.52,.02,.37],'#3c5238')];
 // ---------- WIND / toxic cloud (v2.5: building, emergency door and stairs, radio facing the viewer) ----------
 let wa,lastCam=null;
-const HA=[[.04,.075,.07],[-.04,.075,.07],[.09,.02,.08],[-.09,.02,.08],[.075,-.09,.09],[-.075,-.09,.09]],HP=[[.022,-.108,0],[-.022,-.108,0],[.032,-.108,.012],[-.032,-.108,.012],[.02,-.108,.022],[-.02,-.108,.022]];
+const HA=[[0,.088,.07],[.09,.02,.08],[-.09,.02,.08],[.075,-.09,.09],[-.075,-.09,.09]],HP=[[0,-.108,-.004],[.032,-.108,.012],[-.032,-.108,.012],[.02,-.108,.022],[-.02,-.108,.022]];
 function hpts(i,back){const a=HA[i],b=[HP[i][0],HP[i][1],back+HP[i][2]],m=[(a[0]+b[0])/2*1.15,Math.min(a[1],b[1])+.004,a[2]+(b[2]-a[2])*.42];return[a,m,b]}
 function harness(LWf,back,col,tag){const o=[];HA.forEach((_,i)=>{const[a,m,b]=hpts(i,back);[[a,m],[m,b]].forEach(([u,v],j)=>{const p=limb(LWf(u),LWf(v),.006,col);p.hi=i;p.hj=j;p[tag]=1;o.push(p)})});return o}
 function harnessSet(ps,LWf,back,col){ps.forEach(p=>{if(p.hi==null)return;const q=hpts(p.hi,back);setLimb(p,LWf(q[p.hj]),LWf(q[p.hj+1]),.006);if(col)p.c=C(col)})}
@@ -557,35 +557,40 @@ function windRig(now,dt){const F=FX,w=sc.w,kk=wa.k;
 let mm;
 function sceneMask(){const f=nrm([.6,0,.8]),lat=crs([0,1,0],f),a=Math.atan2(f[0],f[2]),A=[-.1,0,-.1],H=va(A,[0,1.37,0]);
  const LW=(B,o)=>va(B,va(vs(lat,o[0]),va([0,o[1],0],vs(f,o[2])))),TB=va(va(A,vs(f,.34)),vs(lat,-.4)),TH=[TB[0],1.2,TB[2]];
- const MP=[['sph',[0,-.03,.115],[.17,.2,.09],'#2a2e34',{n:'mface',pick:.1}],['box',[0,.015,.158],[.12,.07,.01],'#bfe3ff',{a:.75}],['cyl',[.088,-.07,.13],[.07,.035,.07],'#b0306a',{n:'filt',pick:.06,r:[0,a,Math.PI/2]}],['cyl',[-.088,-.07,.13],[.07,.035,.07],'#b0306a',{n:'filt',pick:.06,r:[0,a,Math.PI/2]}],['cyl',[0,-.115,.15],[.04,.02,.04],'#1b1b1b',{r:[Math.PI/2,a,0]}]];
+ const RX=-.84,MP=[['sph',[0,-.02,.105],[.18,.23,.095],'#1d2024',{n:'mface',pick:.1}],['sph',[0,.03,.158],[.162,.15,.06],'#d4ecff',{a:.5}],['box',[0,.106,.15],[.13,.014,.032],'#121417',{}],['box',[.083,.03,.14],[.014,.13,.03],'#121417',{}],['box',[-.083,.03,.14],[.014,.13,.03],'#121417',{}],
+  ['sph',[0,-.105,.162],[.075,.06,.05],'#16181b',{}],['box',[0,-.11,.197],[.07,.05,.008],'#2a2e33',{}],...[-.016,-.004,.008].map(y=>['box',[0,-.11+y,.202],[.06,.004,.004],'#0d0f11',{}]),
+  ['cyl',[0,-.142,.205],[.042,.03,.042],'#101214',{r:[RX,a,0]}],['cyl',[0,-.19,.25],[.086,.075,.086],'#b9bec4',{n:'filt',pick:.07,r:[RX,a,0]}],['cyl',[0,-.19,.25],[.089,.03,.089],'#f4f4f4',{n:'filt',r:[RX,a,0]}],['cyl',[0,-.19,.25],[.09,.007,.09],'#8a5a2b',{n:'filt',r:[RX,a,0]}]];
  const parts=[P('box',[TB[0],.535,TB[2]],[.34,1.07,.3],'#6b7280',{r:[0,a,0]}),P('box',[TB[0],1.075,TB[2]],[.36,.02,.32],'#4b5058',{r:[0,a,0]}),...MP.map(([m,o,sz,c,x])=>P(m,LW(TH,o),sz,c,Object.assign({mk:1,mo:o,r:[0,a,0]},x))),
   P('box',LW(TH,[0,-.108,-.15]),[.075,.012,.06],'#1b1b1b',{n:'straps',pick:.08,r:[0,a,0],sb:1}),...harness(o=>LW(TH,o),-.15,'#1b1b1b','hn')];
  const segs=(nm,pts)=>{const o=[];[1,-1].forEach(sg=>{for(let i=0;i<pts.length-1;i++){const p=limb(LW(H,[pts[i][0]*sg,pts[i][1],pts[i][2]]),LW(H,[pts[i+1][0]*sg,pts[i+1][1],pts[i+1][2]]),.009,'#5d6166');p.n=nm;p.pick=.06;p.k=0;p.hs=1;o.push(p)}});return o};
  parts.push(...segs('temple',[[.085,.03,.07],[.112,.04,-.01],[.075,.05,-.09],[0,.055,-.118]]),...segs('neck',[[.08,-.1,.08],[.095,-.13,-.01],[.06,-.15,-.075],[0,-.155,-.09]]));
+ {const tp=[[0,.1,.09],[0,.135,.02],[0,.125,-.06],[0,.07,-.118]];for(let i=0;i<tp.length-1;i++){const p=limb(LW(H,tp[i]),LW(H,tp[i+1]),.009,'#5d6166');p.n='top';p.pick=.06;p.k=0;p.hs=1;parts.push(p)}}
  parts.push(...(mm=human()).parts);
  FX.mt=0;FX.mph=-1;
  return{parts,f,lat,a,A,H,LW,TH,center:[-.05,1.28,0],radius:.72,rig:maskRig,
   steps:[{n:'straps',fr:'Alerte chimique : préparez votre masque. Desserrez complètement les cinq sangles du harnais (touchez les sangles noires).',en:'Chemical alert: get your respirator ready. Fully loosen the five head straps (tap the black straps).'},
-   {n:'mface',fr:'Placez le harnais à l\'arrière de la tête, puis le masque sur le visage (touchez le masque).',en:'Put the harness at the back of the head, then the facepiece on the face (tap the respirator).'},
+   {n:'mface',fr:'Placez d\'abord le menton dans le masque, puis passez le harnais derrière la tête (touchez le masque).',en:'Put your chin into the mask first, then pull the harness over the back of the head (tap the respirator).'},
    {n:'neck',fr:'Serrez d\'abord les sangles du cou (touchez les sangles du bas, vers la nuque).',en:'Tighten the neck straps first (tap the lower straps, toward the back of the neck).'},
    {n:'temple',fr:'Puis serrez les sangles des tempes (touchez les sangles du haut).',en:'Then tighten the temple straps (tap the upper straps).'},
-   {n:'filt',fr:'Contrôle d\'étanchéité par pression négative : couvrez les deux filtres avec les paumes et inspirez doucement (touchez un filtre).',en:'Negative pressure check: cover both filters with your palms and inhale gently (tap a filter).'}],
-  hints:{},hintFn(p){if(p.n=='temple'&&step==2)return fr2()?'D\'abord les sangles du cou, ensuite les tempes.':'Neck straps first, then the temples.';if(p.n=='mface'&&step==0)return fr2()?'Desserrez d\'abord toutes les sangles.':'Loosen all the straps first.';if(p.n=='filt'&&step<4)return fr2()?'Le contrôle d\'étanchéité se fait une fois le masque en place et les sangles serrées.':'The fit check comes once the respirator is on and the straps are tight.'},
+   {n:'top',fr:'Enfin, serrez la sangle du dessus, sans trop serrer (touchez la sangle sur le haut de la tête).',en:'Finally, tighten the top strap, without overtightening (tap the strap on top of the head).'},
+   {n:'filt',fr:'Contrôle d\'étanchéité par pression négative : couvrez l\'entrée du filtre Bartels Rieger avec la paume et inspirez doucement (touchez le filtre).',en:'Negative pressure check: cover the inlet of the Bartels Rieger filter with your palm and inhale gently (tap the filter).'}],
+  hints:{},hintFn(p){if(p.n=='temple'&&step==2)return fr2()?'D\'abord les sangles du cou, ensuite les tempes.':'Neck straps first, then the temples.';if(p.n=='mface'&&step==0)return fr2()?'Desserrez d\'abord toutes les sangles.':'Loosen all the straps first.';if(p.n=='top'&&step<4)return fr2()?'La sangle du dessus se serre en dernier, après le cou et les tempes.':'The top strap comes last, after the neck and the temples.';if(p.n=='filt'&&step<5)return fr2()?'Le contrôle d\'étanchéité se fait une fois le masque en place et les sangles serrées.':'The fit check comes once the respirator is on and the straps are tight.'},
   onStep(k,sc){FX.mt=0;FX.mph=k;
    if(k==1){const sb=sc.parts.find(p=>p.sb),TH=sc.TH;sb.p=sc.LW(TH,[0,-.108,-.25]);sb.c=C('#5d6166');harnessSet(sc.parts.filter(p=>p.hn),o=>sc.LW(TH,o),-.25,'#5d6166')}
    if(k==2){sc.parts.forEach(p=>{if(p.mk){p.from=p.p.slice();p.to=sc.LW(sc.H,p.mo);p.tt=-.2}if(p.sb||p.hn)p.grow=null,p.k=0;if(p.hs)p.grow=-1.2})}
-   if(k==3||k==4){const nm=k==3?'neck':'temple';sc.parts.forEach(p=>{if(p.n==nm){p.c=C('#111111');p.e=1;setTimeout(()=>p.e=0,700)}})}
-   if(k==5){setTimeout(()=>say(fr2()?'Le masque se creuse légèrement et reste en place : il est étanche.':'The facepiece collapses slightly and stays in place: it seals.'),1600)}},
-  endTxt:{fr:'Masque prêt : sangles desserrées, harnais derrière la tête, sangles du cou puis des tempes, contrôle par pression négative à chaque mise en place. S\'il fuit, réajustez et recommencez ; sinon n\'entrez pas en zone contaminée et prévenez le SSO.',en:'Respirator ready: straps loosened, harness behind the head, neck straps then temple straps, negative pressure check every time you put it on. If it leaks, readjust and check again; otherwise stay out of the contaminated area and inform the SSO.'}}}
+   if(k==3||k==4||k==5){const nm=k==3?'neck':k==4?'temple':'top';sc.parts.forEach(p=>{if(p.n==nm){p.c=C('#111111');p.e=1;setTimeout(()=>p.e=0,700)}})}
+   if(k==6){setTimeout(()=>say(fr2()?'Le masque se creuse légèrement et reste en place : il est étanche.':'The facepiece collapses slightly and stays in place: it seals.'),1600)}},
+  endTxt:{fr:'Masque TR 82 prêt : cinq sangles desserrées, menton d\'abord, harnais derrière la tête, sangles du cou, puis des tempes, puis du dessus, contrôle par pression négative à chaque mise en place. S\'il fuit, réajustez et recommencez ; sinon n\'entrez pas en zone contaminée et prévenez le SSO.',en:'TR 82 mask ready: five straps loosened, chin first, harness behind the head, neck straps, then temple straps, then the top strap, negative pressure check every time you put it on. If it leaks, readjust and check again; otherwise stay out of the contaminated area and inform the SSO.'}}}
 function maskRig(now,dt){const F=FX,s=sc,f=s.f,lat=s.lat,H=s.H;F.mt+=dt;const J0={hL:null,hR:null};let tgt=null;
  const up=[0,1,0],side=(sg,o)=>va(H,va(vs(lat,o[0]*sg),va([0,o[1],0],vs(f,o[2]))));
  if(F.mph==2&&F.mt<1.6)tgt=[side(1,[.1,-.03,.1]),side(-1,[.1,-.03,.1])];
  if(F.mph==3&&F.mt<1.6)tgt=[side(1,[.08,-.15,-.08]),side(-1,[.08,-.15,-.08])];
  if(F.mph==4&&F.mt<1.6)tgt=[side(1,[.11,.04,-.04]),side(-1,[.11,.04,-.04])];
- if(F.mph==5)tgt=[side(1,[.1,-.07,.17]),side(-1,[.1,-.07,.17])];
+ if(F.mph==5&&F.mt<1.6)tgt=[side(1,[.03,.15,-.03]),side(-1,[.03,.15,-.06])];
+ if(F.mph==6){const pel=va(s.A,[0,.8,0]);tgt=[va(va(pel,vs(lat,.22)),[0,-.13,0]),side(-1,[0,-.24,.3])]}
  if(tgt&&tgt.length==2){F.hL=vl(F.hL||tgt[0],tgt[0],Math.min(1,dt*6));F.hR=vl(F.hR||tgt[1],tgt[1],Math.min(1,dt*6))}else{const pel=va(s.A,[0,.8,0]),iL=va(va(pel,vs(lat,.22)),[0,-.13,0]),iR=va(va(pel,vs(lat,-.22)),[0,-.13,0]);F.hL=vl(F.hL||iL,iL,Math.min(1,dt*5));F.hR=vl(F.hR||iR,iR,Math.min(1,dt*5))}
  standPose(mm,s.A,f,{hL:F.hL,hR:F.hR,epL:va(lat,[0,-.4,0]),epR:va(vs(lat,-1),[0,-.4,0])});
- if(F.mph==5){const sq=1-.08*ease(F.mt/1.2)*(F.mt<3.5?1:ease((4.5-F.mt)));const fp=s.parts.find(p=>p.n=='mface');if(fp)fp.s=[.17,.2,.09*sq]}}
+ if(F.mph==6){const sq=1-.08*ease(F.mt/1.2)*(F.mt<3.5?1:ease((4.5-F.mt)));const fp=s.parts.find(p=>p.n=='mface');if(fp)fp.s=[.17,.2,.09*sq]}}
 // ---------- PLATES (Level IV) ----------
 let pm;
 function scenePlates(){const f=nrm([.6,0,.8]),lat=crs([0,1,0],f),a=Math.atan2(f[0],f[2]),A=[0,0,0],tcY=1.01;
@@ -813,6 +818,7 @@ function sceneChoke(){const vic=human({civil:1,u:'#6a4f8a',pn:'#2f3b4e'});wk=hum
   endTxt:{fr:'Étouffement : s\'il tousse, laissez-le tousser. S\'il ne peut plus : 5 claques dans le dos, puis 5 compressions abdominales, en alternance. Inconscient : RCP.',en:'Choking: if he can cough, let him cough. If he cannot: 5 back blows, then 5 abdominal thrusts, alternating. Unconscious: CPR.'}}}
 Object.assign(SC,{colis:sceneBag,pls:sceneRecovery,agress:sceneAggressive,ronde:scenePatrol,elec:sceneElec,etouf:sceneChoke});
 DECOR.colis=DECOR.fire;
+// v3.5: Spasciani TR 82 model (panoramic visor, central threaded Bartels Rieger filter, grille, 5-strap harness with top strap) in the mask mission and the exploded view.
 // v3.4: mask mission text: five straps (Spasciani TR 82).
 // ===================== v3.3: detailed 3D exploded views =====================
 // helpers: flat strap segment, tube, strap/tube along a path, ring
@@ -917,16 +923,15 @@ function sceneExMask(){const K='#2b2f36',K2='#3a3f46',yc=.45;
  P('sph',[0,yc,.0],[.2,.28,.1],K,{n:'masque',pick:.1}),P('sph',[0,yc-.085,.035],[.12,.09,.07],K2,{n:'masque'}),P('sph',[0,yc+.0,-.03],[.215,.3,.08],'#24282e',{n:'masque'}),P('sph',[0,yc+.1,.02],[.14,.06,.06],K2,{n:'masque'}),
  P('sph',[0,yc+.035,.045],[.16,.11,.045],'#9cc7e6',{n:'visiere',pick:.06,a:.7,xo:[0,.05,.16]}),...XP.path(rim,(A,B2,oo)=>XP.tube(A,B2,.006,'#1b1f24',oo),{n:'visiere',xo:[0,.05,.16]}),
  P('sph',[0,yc-.005,.03],[.08,.05,.04],'#6b7280',{a:.9}),
- P('cyl',[-.09,yc-.06,.04],[.085,.05,.085],'#5f666e',{n:'filtre',pick:.05,r:[Math.PI/2,-.9,0],xo:[-.18,-.03,.1]}),P('cyl',[-.075,yc-.06,.03],[.089,.012,.089],'#c9a227',{r:[Math.PI/2,-.9,0],xo:[-.18,-.03,.1],n:'filtre'}),
- ...[0,1,2,3,4].map(i=>P('box',[-.085-.03*Math.sin(.9)+.0,yc-.06+.0,.06],[.06,.004,.004],'#3a3f46',{r:[0,0,-.9+i*.0],n:'filtre',xo:[-.2-.01*i,-.03,.13]})).slice(0,1),
+ P('cyl',[0,yc-.185,.12],[.095,.085,.095],'#b9bec4',{n:'filtre',pick:.06,r:[-.84,0,0],xo:[0,-.03,.17]}),P('cyl',[0,yc-.135,.078],[.046,.03,.046],'#101214',{n:'filtre',r:[-.84,0,0],xo:[0,-.03,.17]}),P('cyl',[0,yc-.185,.12],[.098,.034,.098],'#f4f4f4',{n:'filtre',r:[-.84,0,0],xo:[0,-.03,.17]}),P('cyl',[0,yc-.185,.12],[.099,.008,.099],'#8a5a2b',{n:'filtre',r:[-.84,0,0],xo:[0,-.03,.17]}),
  P('cyl',[0,yc-.11,.065],[.05,.03,.05],'#1b1b1b',{n:'soupape',pick:.035,r:[Math.PI/2,0,0],xo:[0,-.12,.12]}),...[-.012,0,.012].map(dx=>P('box',[dx,yc-.11,.081],[.006,.03,.004],'#5f666e',{n:'soupape',xo:[0,-.12,.12]})),
  ...XP.path(seal,(A,B2,oo)=>XP.seg(A,B2,.022,.012,'#4a4f57',oo),{n:'joint',xo:[0,0,-.1]}),
  P('sph',strapEnd,[.07,.07,.025],'#1b1f24',{n:'sangles',pick:.04,xo:[0,0,-.18]}),
  ...straps.flatMap((pts,i)=>[...XP.path(pts,(A,B2,oo)=>XP.seg(A,B2,.016,.004,'#1b1f24',oo),{n:'sangles',xo:[0,0,-.18]}),P('box',vm(pts[0],pts[1]),[.02,.012,.008],'#8a929c',{n:'sangles',xo:[0,0,-.18]})])],
- steps:[{n:'masque',fr:'Le masque complet (pièce faciale) : il protège le visage et les voies respiratoires contre les agents chimiques (touchez le masque).',en:'The full-face mask (facepiece): it protects the face and the airway against chemical agents (tap the mask).'},
+ steps:[{n:'masque',fr:'Le masque complet Spasciani TR 82 (pièce faciale) : il protège le visage et les voies respiratoires contre les agents chimiques (touchez le masque).',en:'The Spasciani TR 82 full-face mask (facepiece): it protects the face and the airway against chemical agents (tap the mask).'},
   {n:'visiere',fr:'La visière et son cadre : elle protège les yeux et doit rester propre et sans fissure (touchez la visière).',en:'The visor and its frame: it protects the eyes and must stay clean and free of cracks (tap the visor).'},
-  {n:'filtre',fr:'La cartouche filtrante : vissée à fond, bouchons retirés. Elle filtre l\'air que vous inspirez (touchez le filtre).',en:'The filter canister: screwed in fully, caps removed. It filters the air you breathe in (tap the filter).'},
-  {n:'soupape',fr:'La soupape d\'expiration : elle laisse sortir l\'air que vous expirez (touchez la soupape).',en:'The exhalation valve: it lets out the air you breathe out (tap the valve).'},
+  {n:'filtre',fr:'Le filtre Bartels Rieger ABEK2HgP3 : vissé à fond sur le raccord central sous le menton, plastique et bouchons retirés. Il filtre l\'air que vous inspirez (touchez le filtre).',en:'The Bartels Rieger ABEK2HgP3 filter: screwed fully onto the central connector under the chin, plastic and caps removed. It filters the air you breathe in (tap the filter).'},
+  {n:'soupape',fr:'La soupape d\'expiration, derrière la grille sous le menton : elle laisse sortir l\'air que vous expirez (touchez la soupape).',en:'The exhalation valve, behind the grille under the chin: it lets out the air you breathe out (tap the valve).'},
   {n:'joint',fr:'La jupe d\'étanchéité : elle doit être collée à la peau, sans cheveux, barbe ni lunettes dessous (touchez la jupe).',en:'The face seal: it must sit against the skin, with no hair, beard or glasses under it (tap the seal).'},
   {n:'sangles',fr:'Le harnais (5 sangles et leurs boucles) : on serre en tirant vers l\'arrière, puis contrôle d\'étanchéité : main sur le filtre, inspirez, le masque se colle au visage (touchez le harnais).',en:'The harness (5 straps and their buckles): tighten by pulling backwards, then the seal check: hand over the filter, breathe in, the mask sticks to your face (tap the harness).'}],
  end:{fr:'Masque : visière, cartouche vissée à fond, soupape, jupe collée à la peau, harnais serré, puis contrôle d\'étanchéité.',en:'Mask: visor, canister fully screwed in, valve, seal against the skin, harness tightened, then the seal check.'}})}
