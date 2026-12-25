@@ -68,7 +68,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arH"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>ARGOS AR 3.8 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>ARGOS AR 3.9 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>(function(){if(window.__bitaShim)return;window.__bitaShim=1;
  function ok(n){try{var s=window[n],k='__bita_t';s.setItem(k,'1');s.removeItem(k);return true}catch(e){return false}}
  function mk(n){var par=null;try{if(window.parent!==window&&window.parent['__bitaMem_'+n])par=window.parent['__bitaMem_'+n]}catch(e){}
@@ -1063,7 +1063,10 @@ $('arExit').onclick=stopAR;$('vH').onclick=$('arH').onclick=()=>{helpOn=!helpOn;
 $('dRA').onclick=()=>{newScene();placed=true;place=place;msn()};$('dR').onclick=()=>newScene();
 // ---------- UI ----------
 let instEv=null;const PWA=location.protocol=='https:'&&!window.BITA_EMBED,standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(PWA&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(PWA&&'serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__swr){window.__swr=1;location.reload()}})}
+// v3.9: the online button opens the same mission; ?m=<mission> starts it directly
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-m]');if(!c)return;const b=document.getElementById('bOn');if(b)b.href='https://mugiwaramisu-lab.github.io/bita-ar/?m='+encodeURIComponent(c.dataset.m)},true);
+addEventListener('load',()=>{const qm=new URLSearchParams(location.search).get('m');if(qm)setTimeout(()=>{const c=document.querySelector('[data-m="'+qm.replace(/[^\w-]/g,'')+'"]');if(c)c.click()},400)});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;ui()});addEventListener('appinstalled',()=>{instEv=null;ui();$('st').textContent=t('instOk');$('st').className='status ok'});
 function instClick(){if(instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;ui()})}else{$('st').textContent=t('instHow');$('st').className='status'}}
 function ui(){document.documentElement.lang=lang;{const b=$('bInst');if(b){b.hidden=!PWA||standalone();b.textContent='📲 '+t('inst');b.onclick=instClick}}try{buildTex()}catch(e){}document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
