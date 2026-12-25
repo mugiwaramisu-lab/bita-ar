@@ -68,7 +68,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arH"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 3.5 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 3.6 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>(function(){if(window.__bitaShim)return;window.__bitaShim=1;
  function ok(n){try{var s=window[n],k='__bita_t';s.setItem(k,'1');s.removeItem(k);return true}catch(e){return false}}
  function mk(n){var par=null;try{if(window.parent!==window&&window.parent['__bitaMem_'+n])par=window.parent['__bitaMem_'+n]}catch(e){}
@@ -512,12 +512,13 @@ function sceneWind(){const G=[.25,0,.55];let ang,w,pp,S,MS0;for(const a of [1,3,
   P('cyl',[S[0]+w[0]*.16,.003,S[2]+w[2]*.16],[.42,.004,.3],'#9acd32',{a:.65,r:[0,ang,0]}),
   P('cyl',[MS0[0],.55,MS0[2]],[.03,1.1,.03],'#c8ccd2'),P('sph',[MS0[0],1.1,MS0[2]],[.05,.05,.05],'#c8ccd2'),
   ...[0,1,2,3].map(i=>P('cyl',[0,0,0],[1,1,1],i%2?'#f4f4f4':'#e8501a',{sock:i})),
-  ...(()=>{const B=[-.1,1.1,-1.06],K=.6,L=o=>va(B,[o[0]*K,o[1]*K,o[2]*K]);return[P('sph',L([0,-.03,.115]),[.17*K,.2*K,.09*K],'#2a2e34',{n:'mask',pick:.1,wbag:1}),P('box',L([0,.015,.158]),[.12*K,.07*K,.01*K],'#bfe3ff',{a:.75,wbag:1}),
-   P('cyl',L([.088,-.07,.13]),[.07*K,.035*K,.07*K],'#b0306a',{r:[0,0,Math.PI/2],wbag:1}),P('cyl',L([-.088,-.07,.13]),[.07*K,.035*K,.07*K],'#b0306a',{r:[0,0,Math.PI/2],wbag:1}),
+  ...(()=>{const B=[-.1,1.1,-1.06],K=.6,L=o=>va(B,[o[0]*K,o[1]*K,o[2]*K]);const Z=(o,sz)=>[L(o),sz.map(v=>v*K)];return[P('sph',...Z([0,-.02,.105],[.18,.23,.095]),'#1d2024',{n:'mask',pick:.1,wbag:1}),P('sph',...Z([0,.03,.158],[.162,.15,.06]),'#d4ecff',{a:.5,wbag:1}),P('box',...Z([0,.106,.15],[.13,.014,.032]),'#121417',{wbag:1}),
+   P('sph',...Z([0,-.105,.162],[.075,.06,.05]),'#16181b',{wbag:1}),P('box',...Z([0,-.11,.197],[.07,.05,.008]),'#2a2e33',{wbag:1}),P('cyl',...Z([0,-.142,.205],[.042,.03,.042]),'#101214',{r:[-.84,0,0],wbag:1}),
+   P('cyl',...Z([0,-.19,.25],[.086,.075,.086]),'#b9bec4',{r:[-.84,0,0],wbag:1}),P('cyl',...Z([0,-.19,.25],[.089,.03,.089]),'#f4f4f4',{r:[-.84,0,0],wbag:1}),P('cyl',...Z([0,-.19,.25],[.09,.007,.09]),'#8a5a2b',{r:[-.84,0,0],wbag:1}),
    P('box',L([0,-.108,-.15]),[.075*K,.012*K,.06*K],'#1b1b1b',{wbag:1}),...harness(L,-.15,'#1b1b1b','wbag')]})(),
   ...sign(eD,'exD','exit'),...sign(eU,'exU','exit'),...sign(eL,'exL','exit'),...sign(eR,'exR','exit'),
   ...sign(G,'rlU','rally','#e9eef3'),...sign(G,'rlD','rally','#e9eef3'),
-  P('sph',[0,0,0],[.15,.17,.09],'#2a2e34',{wmask:1,k:0}),
+  P('sph',[0,0,0],[.15,.17,.09],'#1d2024',{wmask:1,k:0}),P('sph',[0,0,0],[1,1,1],'#d4ecff',{wmv:1,k:0,a:.55}),P('cyl',[0,0,0],[1,1,1],'#b9bec4',{wmf:1,k:0}),P('cyl',[0,0,0],[1,1,1],'#f4f4f4',{wmf2:1,k:0}),
   P('box',[0,0,0],[1,1,1],'#1b1b1b',{n:'radio',pick:.09,wradio:1,k:0}),P('cyl',[0,0,0],[1,1,1],'#111111',{wrant:1,k:0}),P('sph',[0,0,0],[1,1,1],'#2ee07a',{wrled:1,k:0,e:1}),
   ...(wa=human({k:.6})).parts];
  parts.forEach(p=>{const t=p.n||p.lbl||p.pole;if(t=='rlU'||t=='rlD'){p.k=0;p.rl=t}});
@@ -552,7 +553,10 @@ function windRig(now,dt){const F=FX,w=sc.w,kk=wa.k;
   const up=[0,1,0],rf=nrm(vl(f,lat,-.25));rd.M=frame(vs(crs(up,rf),.055*kk*1.8),vs(up,.13*kk*1.8),vs(rf,.035*kk*1.8),va(hp,[0,.04*kk,0]));
   an.k=rd.k;an.M=colM(up,va(va(hp,[0,.22*kk,0]),vs(crs(up,rf),.02*kk)),.014*kk,.13*kk,.014*kk);led.k=rd.k;const on=talk||Math.floor(now*2)%2==0;led.M=mul(T(...va(hp,va([0,.14*kk,0],vs(rf,.034*kk)))),S(.022*kk,.022*kk,.022*kk));led.c=on?[.2,1,.5]:[.1,.35,.2]}
  standPose(wa,F.wp,f,{sp,ph:F.ph,hL,hR,epL:eL,epR:eR});
- const mk=sc.parts.find(p=>p.wmask);if(tm!=null){mk.k=1;sc.parts.forEach(p=>{if(p.wbag)p.k=0});mk.M=frame(vs(lat,.15*kk),[0,.17*kk,0],vs(f,.09*kk),va(va(H,vs(f,.1*kk)),[0,-.03*kk,0]))}}
+ const mk=sc.parts.find(p=>p.wmask);if(tm!=null){mk.k=1;sc.parts.forEach(p=>{if(p.wbag)p.k=0});mk.M=frame(vs(lat,.15*kk),[0,.17*kk,0],vs(f,.09*kk),va(va(H,vs(f,.1*kk)),[0,-.03*kk,0]));
+  const mv=sc.parts.find(p=>p.wmv),mf=sc.parts.find(p=>p.wmf),mf2=sc.parts.find(p=>p.wmf2),dir=nrm(va(vs(f,.67),[0,-.74,0])),cx=nrm(crs(lat,dir));
+  mv.k=1;mv.M=frame(vs(lat,.135*kk),[0,.125*kk,0],vs(f,.05*kk),va(va(H,vs(f,.142*kk)),[0,.015*kk,0]));
+  const fc=va(va(H,vs(f,.22*kk)),[0,-.2*kk,0]);mf.k=1;mf.M=frame(vs(lat,.075*kk),vs(dir,.065*kk),vs(cx,.075*kk),fc);mf2.k=1;mf2.M=frame(vs(lat,.078*kk),vs(dir,.026*kk),vs(cx,.078*kk),fc)}}
 // ---------- MASK (full-face respirator) ----------
 let mm;
 function sceneMask(){const f=nrm([.6,0,.8]),lat=crs([0,1,0],f),a=Math.atan2(f[0],f[2]),A=[-.1,0,-.1],H=va(A,[0,1.37,0]);
@@ -818,6 +822,7 @@ function sceneChoke(){const vic=human({civil:1,u:'#6a4f8a',pn:'#2f3b4e'});wk=hum
   endTxt:{fr:'Étouffement : s\'il tousse, laissez-le tousser. S\'il ne peut plus : 5 claques dans le dos, puis 5 compressions abdominales, en alternance. Inconscient : RCP.',en:'Choking: if he can cough, let him cough. If he cannot: 5 back blows, then 5 abdominal thrusts, alternating. Unconscious: CPR.'}}}
 Object.assign(SC,{colis:sceneBag,pls:sceneRecovery,agress:sceneAggressive,ronde:scenePatrol,elec:sceneElec,etouf:sceneChoke});
 DECOR.colis=DECOR.fire;
+// v3.6: toxic cloud mission: the mask behind the window and the worn mask are now the TR 82 with its single central filter.
 // v3.5: Spasciani TR 82 model (panoramic visor, central threaded Bartels Rieger filter, grille, 5-strap harness with top strap) in the mask mission and the exploded view.
 // v3.4: mask mission text: five straps (Spasciani TR 82).
 // ===================== v3.3: detailed 3D exploded views =====================
