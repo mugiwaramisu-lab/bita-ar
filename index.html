@@ -68,7 +68,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arH"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>BITA AR 3.3 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>BITA AR 3.4 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>(function(){if(window.__bitaShim)return;window.__bitaShim=1;
  function ok(n){try{var s=window[n],k='__bita_t';s.setItem(k,'1');s.removeItem(k);return true}catch(e){return false}}
  function mk(n){var par=null;try{if(window.parent!==window&&window.parent['__bitaMem_'+n])par=window.parent['__bitaMem_'+n]}catch(e){}
@@ -565,7 +565,7 @@ function sceneMask(){const f=nrm([.6,0,.8]),lat=crs([0,1,0],f),a=Math.atan2(f[0]
  parts.push(...(mm=human()).parts);
  FX.mt=0;FX.mph=-1;
  return{parts,f,lat,a,A,H,LW,TH,center:[-.05,1.28,0],radius:.72,rig:maskRig,
-  steps:[{n:'straps',fr:'Alerte chimique : préparez votre masque. Desserrez complètement les six sangles du harnais (touchez les sangles noires).',en:'Chemical alert: get your respirator ready. Fully loosen the six head straps (tap the black straps).'},
+  steps:[{n:'straps',fr:'Alerte chimique : préparez votre masque. Desserrez complètement les cinq sangles du harnais (touchez les sangles noires).',en:'Chemical alert: get your respirator ready. Fully loosen the five head straps (tap the black straps).'},
    {n:'mface',fr:'Placez le harnais à l\'arrière de la tête, puis le masque sur le visage (touchez le masque).',en:'Put the harness at the back of the head, then the facepiece on the face (tap the respirator).'},
    {n:'neck',fr:'Serrez d\'abord les sangles du cou (touchez les sangles du bas, vers la nuque).',en:'Tighten the neck straps first (tap the lower straps, toward the back of the neck).'},
    {n:'temple',fr:'Puis serrez les sangles des tempes (touchez les sangles du haut).',en:'Then tighten the temple straps (tap the upper straps).'},
@@ -813,6 +813,7 @@ function sceneChoke(){const vic=human({civil:1,u:'#6a4f8a',pn:'#2f3b4e'});wk=hum
   endTxt:{fr:'Étouffement : s\'il tousse, laissez-le tousser. S\'il ne peut plus : 5 claques dans le dos, puis 5 compressions abdominales, en alternance. Inconscient : RCP.',en:'Choking: if he can cough, let him cough. If he cannot: 5 back blows, then 5 abdominal thrusts, alternating. Unconscious: CPR.'}}}
 Object.assign(SC,{colis:sceneBag,pls:sceneRecovery,agress:sceneAggressive,ronde:scenePatrol,elec:sceneElec,etouf:sceneChoke});
 DECOR.colis=DECOR.fire;
+// v3.4: mask mission text: five straps (Spasciani TR 82).
 // ===================== v3.3: detailed 3D exploded views =====================
 // helpers: flat strap segment, tube, strap/tube along a path, ring
 const XP={};
