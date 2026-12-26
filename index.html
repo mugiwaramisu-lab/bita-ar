@@ -6,10 +6,10 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b3121a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <title>ARGOS AR – Agent Readiness &amp; Guard Operations System</title>
 <style>
-:root{--red:#e6261f;--ink:#111418;--mut:#5b636e;--bg:#f5f6f8;--card:#fff;--line:#e3e6ea}
+:root{--red:#b3121a;--ink:#111418;--mut:#5b636e;--bg:#f5f6f8;--card:#fff;--line:#e3e6ea}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Figtree,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-header{background:linear-gradient(135deg,#8e1410,#e6261f);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:4px solid #c9a227}
+header{background:linear-gradient(135deg,#8e1410,#b3121a);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:4px solid #c9a227}
 header h1{margin:0;font-size:20px;line-height:1.1}header small{display:block;font-weight:600;opacity:.9;font-size:12px}
 header .sp{flex:1}
 button{font:inherit;cursor:pointer}
@@ -68,7 +68,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:18px 12px}
 </main>
 <div id="ov"><div class="hud"><div class="msn" id="msnAR"></div><div class="fb" id="fbAR"></div></div><div class="btns"><button id="arRot">⟳</button><button id="arV"></button><button id="arH"></button><button id="arBig"></button><button id="arNt"></button><button id="arDec"></button><button id="arMove"></button><button class="red" id="arExit"></button></div>
  <div class="done" id="doneAR"><div><div style="font-size:44px">✅</div><h2 id="dTA"></h2><p id="dPA"></p><button class="go" id="dRA"></button></div></div></div>
-<footer>ARGOS AR 3.10 · © 2026 Ben.O – <span id="tCopy"></span></footer>
+<footer>ARGOS AR 3.11 · © 2026 Ben.O – <span id="tCopy"></span></footer>
 <script>(function(){if(window.__bitaShim)return;window.__bitaShim=1;
  function ok(n){try{var s=window[n],k='__bita_t';s.setItem(k,'1');s.removeItem(k);return true}catch(e){return false}}
  function mk(n){var par=null;try{if(window.parent!==window&&window.parent['__bitaMem_'+n])par=window.parent['__bitaMem_'+n]}catch(e){}
@@ -217,7 +217,7 @@ function sceneFire(){const parts=[
  P('cyl',[-.33,.5,.04],[.045,.014,.045],'#f2c200',{n:'pin',pick:.05,r:[Math.PI/2,0,0]}),P('cyl',[-.15,.47,0],[.022,.18,.022],'#111111',{r:[0,0,-1.1],hose:1,ext:1,grp:'noz'}),P('cyl',[-.07,.505,0],[.035,.05,.035],'#2a2a2a',{r:[0,0,-1.3],nozzle:1,ext:1,grp:'noz'}),
  P('quad',[-.25,.25,.0815],[.115,.145,1],'#ffffff',{tex:'ext',ext:1}),P('cyl',[-.19,.495,.03],[.03,.008,.03],'#e9eef3',{r:[Math.PI/2,0,0]}),
  P('cyl',[.25,.13,0],[.26,.26,.26],'#8b939c',{n:'base',pick:.15}),P('cyl',[.25,.265,0],[.25,.01,.25],'#2a2e34'),
- P('cone',[.25,.40,0],[.22,.28,.22],'#ff7a1a',{n:'flame',pick:.13,fl:1}),P('cone',[.25,.36,0],[.14,.2,.14],'#ffcf3a',{n:'flame2',fl:1,e:1}),P('cone',[.3,.46,.03],[.08,.18,.08],'#e6261f',{n:'flame3',fl:1}),
+ P('cone',[.25,.40,0],[.22,.28,.22],'#ff7a1a',{n:'flame',pick:.13,fl:1}),P('cone',[.25,.36,0],[.14,.2,.14],'#ffcf3a',{n:'flame2',fl:1,e:1}),P('cone',[.3,.46,.03],[.08,.18,.08],'#b3121a',{n:'flame3',fl:1}),
  ...(gd=human()).parts];
  return{parts,rig:fireRig,steps:[{n:'pin',fr:'L\'agent tient un extincteur à poudre ABC (feux de solides, liquides et gaz). Retirez la goupille (touchez l\'anneau jaune).',en:'The officer holds an ABC powder extinguisher (fires of solids, liquids and gases). Pull the pin (tap the yellow ring).'},{n:'base',fr:'Visez la base des flammes (touchez le bas du feu, au niveau de la poubelle).',en:'Aim at the base of the flames (tap the bottom of the fire, at the bin).'},{n:'handle',fr:'Appuyez sur la poignée (touchez la poignée noire).',en:'Squeeze the handle (tap the black handle).'},{n:'base',fr:'Balayez de gauche à droite à la base : touchez encore la base du feu.',en:'Sweep from side to side at the base: tap the base of the fire again.'}],
   hints:{flame:{fr:'Ne visez pas les flammes : visez leur base.',en:'Do not aim at the flames: aim at their base.'},flame2:{fr:'Visez la base, pas les flammes.',en:'Aim at the base, not the flames.'},flame3:{fr:'Visez la base, pas les flammes.',en:'Aim at the base, not the flames.'},body:{fr:'Commencez par la goupille.',en:'Start with the pin.'}},
@@ -242,7 +242,7 @@ function helperPose(now,dt){FX.hb=FX.hb==null?0:FX.hb;if(step>=3)FX.hb=Math.min(
  Object.keys(K).forEach(q=>J[q]=vl(K[q],S2[q],e));J.pel[1]+=.12*Math.sin(Math.PI*e);pose(hp,Object.assign(J,{lat:[0,0,1],ffL:[-1,0,0],ffR:[-1,0,0],epL:[0,-1,.5],epR:[0,-1,-.5]}))}
 function sc0fix(ps){ps.forEach(p=>{if(p.n=='person')p.pick=.16})}
 function sceneAED(){FX.cpr=1;FX.ph=2;const parts=[
- P('box',[.15,.14,0],[.34,.28,.12],'#1d9a4f',{n:'case',pick:.12}),P('box',[.15,.18,.061],[.2,.09,.004],'#e9fff1'),P('box',[.13,.18,.064],[.03,.06,.004],'#e6261f'),P('box',[.13,.18,.064],[.06,.025,.004],'#e6261f'),P('quad',[.15,.255,.0605],[.13,.04,1],'#ffffff',{tex:'aed'}),
+ P('box',[.15,.14,0],[.34,.28,.12],'#1d9a4f',{n:'case',pick:.12}),P('box',[.15,.18,.061],[.2,.09,.004],'#e9fff1'),P('box',[.13,.18,.064],[.03,.06,.004],'#b3121a'),P('box',[.13,.18,.064],[.06,.025,.004],'#b3121a'),P('quad',[.15,.255,.0605],[.13,.04,1],'#ffffff',{tex:'aed'}),
  P('cyl',[.05,.07,.065],[.05,.012,.05],'#2ee07a',{n:'power',pick:.045,r:[Math.PI/2,0,0]}),P('cyl',[.25,.07,.065],[.055,.012,.055],'#ff8a00',{n:'shock',pick:.045,r:[Math.PI/2,0,0]}),
  P('box',[.47,.02,.05],[.1,.01,.12],'#f4f1e8',{n:'pads',pick:.1,pad:1}),P('box',[.47,.035,.17],[.1,.01,.12],'#f4f1e8',{n:'pads',pick:.1,pad:2}),
  P('cyl',[-.5,.004,-.02],[1.15,.004,2.1],'#ff2a1a',{a:.3,e:1,ring:1,k:0}),P('quad',[-.45,.85,0],[.5,.12,1],'#ffffff',{tex:'zap',r:[0,.75,0],zq:1,k:0}),
@@ -300,7 +300,7 @@ function sceneVeh(){const W='#15181c',B='#3c6fae',G='#cfe3f7',IN='#2b2f36';
   P('cyl',[.09,.27,.13],[.08,.01,.08],'#111111',{r:[-1.0,0,0]}),P('box',[0,.24,.17],[.36,.05,.04],'#22262d'),
   ...door(.205,.19,dfr,'dfr'),...door(-.205,.19,dfl,'dfl'),...door(.205,-.03,drr,'drr'),...door(-.205,-.03,drl,'drl'),
   P('box',sp.p,[.06,.035,.045],'#3d3426',{n:'pkg',pick:.07,in:sp.in}),...(wk=human({k:.27})).parts,P('cyl',[0,0,0],[1,1,1],'#2a2a2a',{torch:1}),P('cone',[0,0,0],[1,1,1],'#fff3b0',{beam:1,a:.32,e:1}),...(dv=human({civil:1,k:.27,u:'#7a5c3e',pn:'#2f4a6e'})).parts,P('box',[0,0,0],[1,1,1],'#1b1b1b',{n:'radio',pick:.09,radio:1}),P('box',[0,0,0],[1,1,1],'#3dff6a',{e:1,rled:1}),
-  ...Array.from({length:8},(_,i)=>P('cone',[-.52,.05+i*.016,.62],[.07,.1,.07],'#ff6a00',{n:'cones',pick:.1,cone:i})),...Array.from({length:8},(_,i)=>P('box',[0,0,0],[1,1,1],i%2?'#ffffff':'#e6261f',{tape:i,k:0})),P('box',[sp.p[0]+.035,sp.p[1],sp.p[2]],[.012,.012,.03],'#a8322b')];
+  ...Array.from({length:8},(_,i)=>P('cone',[-.52,.05+i*.016,.62],[.07,.1,.07],'#ff6a00',{n:'cones',pick:.1,cone:i})),...Array.from({length:8},(_,i)=>P('box',[0,0,0],[1,1,1],i%2?'#ffffff':'#b3121a',{tape:i,k:0})),P('box',[sp.p[0]+.035,sp.p[1],sp.p[2]],[.012,.012,.03],'#a8322b')];
  dv.torso.n='driver';dv.torso.pick=.1;
  return{parts,real:5,steps:[{n:'pkg',fr:'Faites le tour du véhicule (avant, côtés, arrière, bas de caisse). Touchez les portières, le coffre et le capot pour les ouvrir, et trouvez l\'objet suspect.',en:'Walk around the vehicle (front, sides, rear, sills). Tap the doors, trunk and hood to open them, and find the suspicious object.'},
   {n:'driver',fr:'Objet suspect ! N\'y touchez pas. Reculez et faites éloigner le conducteur (touchez le conducteur).',en:'Suspicious object! Do not touch it. Move back and get the driver away (tap the driver).'},
@@ -327,12 +327,12 @@ function extUnit(i,type,x,z){const band={eau:null,mousse:'#e9d9a6',co2:'#111111'
  ps.forEach(p=>{p.grp='e'+i;p.ei=i;p.et=type});return ps}
 const FIRES={
  A:()=>({fp:[.3,.3,-.05],fh:.5,fr:.08,ok:['x_eau','x_mousse','x_poudre'],parts:[P('cyl',[.3,.13,-.05],[.26,.26,.26],'#8b939c',{n:'base',pick:.15}),P('cyl',[.3,.265,-.05],[.25,.01,.25],'#2a2e34'),
-   P('cone',[.3,.40,-.05],[.22,.28,.22],'#ff7a1a',{fl:1}),P('cone',[.3,.36,-.05],[.14,.2,.14],'#ffcf3a',{fl:1,e:1}),P('cone',[.35,.46,-.02],[.08,.18,.08],'#e6261f',{fl:1})],
+   P('cone',[.3,.40,-.05],[.22,.28,.22],'#ff7a1a',{fl:1}),P('cone',[.3,.36,-.05],[.14,.2,.14],'#ffcf3a',{fl:1,e:1}),P('cone',[.35,.46,-.02],[.08,.18,.08],'#b3121a',{fl:1})],
    txt:{fr:'Une corbeille à papier brûle (feu de classe A). ',en:'A waste-paper bin is on fire (class A fire). '}}),
  E:()=>({fp:[.32,.56,-.1],fh:.25,fr:.1,smk:[.16,.16,.18],ok:['x_co2','x_poudre'],pre:{n:'power',fr:'Un écran d\'ordinateur prend feu (feu électrique). Coupez d\'abord le courant si c\'est sans danger (touchez l\'interrupteur rouge de la multiprise).',en:'A computer screen catches fire (electrical fire). First cut the power if it is safe (tap the red switch on the power strip).'},
    parts:[P('box',[.32,.3,-.05],[.44,.03,.3],'#8d6c4a'),...LEGS(.32,.29,-.05,.44,.3,'#5a4430'),P('box',[.32,.46,-.1],[.3,.2,.04],'#1b1f24',{n:'base',pick:.14}),P('box',[.32,.46,-.078],[.27,.17,.004],'#2f6fd6',{e:1,scr:1}),P('box',[.32,.34,-.1],[.05,.06,.04],'#333333'),
-    P('box',[.55,.016,.18],[.18,.03,.05],'#eeeeee'),P('box',[.61,.036,.18],[.035,.015,.03],'#e6261f',{n:'power',pick:.07,e:1,psw:1}),limb([.48,.02,.18],[.32,.31,-.15],.008,'#222222'),
-    P('cone',[.32,.62,-.1],[.12,.16,.12],'#ff7a1a',{fl:1}),P('cone',[.26,.6,-.1],[.07,.12,.07],'#ffcf3a',{fl:1,e:1}),P('cone',[.38,.6,-.11],[.07,.13,.07],'#e6261f',{fl:1})],
+    P('box',[.55,.016,.18],[.18,.03,.05],'#eeeeee'),P('box',[.61,.036,.18],[.035,.015,.03],'#b3121a',{n:'power',pick:.07,e:1,psw:1}),limb([.48,.02,.18],[.32,.31,-.15],.008,'#222222'),
+    P('cone',[.32,.62,-.1],[.12,.16,.12],'#ff7a1a',{fl:1}),P('cone',[.26,.6,-.1],[.07,.12,.07],'#ffcf3a',{fl:1,e:1}),P('cone',[.38,.6,-.11],[.07,.13,.07],'#b3121a',{fl:1})],
    txt:{fr:'Le courant est coupé. ',en:'The power is off. '}}),
  B:()=>({fp:[.3,.02,-.03],fh:.25,fr:.15,smk:[.14,.14,.15],ok:['x_mousse','x_co2','x_poudre'],parts:[P('box',[.5,.07,-.22],[.12,.2,.2],'#c0201a',{r:[0,0,1.25]}),P('cyl',[.6,.04,-.22],[.04,.04,.04],'#222222',{r:[0,0,1.25]}),
    P('cyl',[.3,.004,-.03],[.44,.006,.36],'#2a2418',{n:'base',pick:.18}),...[[.25,-.05,.22],[.35,.02,.18],[.3,-.12,.16],[.2,.06,.15],[.41,-.08,.17],[.3,.03,.2]].map(([x,z,h],q)=>P('cone',[x,h/2,z],[.12,h,.12],q%2?'#ffcf3a':'#ff7a1a',{fl:1,e:q%2}))],
@@ -427,8 +427,8 @@ aed:()=>[...ROOM('#d6d9de','#eef0f3'),
  P('box',[1.1,.4,-.3],[.4,.8,.7],'#8d6c4a'),P('box',[1.1,.81,-.3],[.46,.04,.76],'#e7e3da'),P('box',[1.02,.9,-.3],[.03,.16,.28],'#1b1f24')],
 veh:()=>[P('box',[0,-.014,0],[3,.02,3.6],'#8c9a76'),P('box',[0,-.006,0],[1.0,.02,3.6],'#3a3f46'),P('box',[.49,.006,0],[.02,.01,3.6],'#f4f4f4'),P('box',[-.49,.006,0],[.02,.01,3.6],'#f4f4f4'),
  P('box',[0,.006,.82],[1.0,.01,.05],'#f4f4f4'),...[-1.4,-1.0,-.6].map(z=>P('box',[0,.006,z],[.02,.01,.2],'#f2c200')),
- P('box',[-.85,.31,.95],[.42,.62,.42],'#f4f4f4'),P('box',[-.85,.645,.95],[.52,.05,.52],'#e6261f'),P('box',[-.635,.42,.95],[.01,.2,.3],'#bcd6ee'),P('box',[-.85,.42,.735],[.3,.2,.01],'#bcd6ee'),P('box',[-.85,.2,.735],[.14,.36,.01],'#7a5a3a'),
- P('box',[-.58,.16,1.12],[.08,.32,.08],'#555b63'),P('box',[-.08,.29,1.12],[1.0,.045,.045],'#ffffff'),...[-.45,-.25,-.05,.15,.35].map(x=>P('box',[x,.29,1.12],[.1,.05,.05],'#e6261f')),
+ P('box',[-.85,.31,.95],[.42,.62,.42],'#f4f4f4'),P('box',[-.85,.645,.95],[.52,.05,.52],'#b3121a'),P('box',[-.635,.42,.95],[.01,.2,.3],'#bcd6ee'),P('box',[-.85,.42,.735],[.3,.2,.01],'#bcd6ee'),P('box',[-.85,.2,.735],[.14,.36,.01],'#7a5a3a'),
+ P('box',[-.58,.16,1.12],[.08,.32,.08],'#555b63'),P('box',[-.08,.29,1.12],[1.0,.045,.045],'#ffffff'),...[-.45,-.25,-.05,.15,.35].map(x=>P('box',[x,.29,1.12],[.1,.05,.05],'#b3121a')),
  P('box',[.64,.36,1.1],[.06,.72,.06],'#333'),P('box',[.64,.66,1.07],[.1,.18,.05],'#111'),P('cyl',[.64,.7,1.042],[.05,.01,.05],'#ff3b30',{e:1,r:[Math.PI/2,0,0]}),
  P('box',[1.15,.22,1.35],[.9,.44,.02],'#9aa4ae',{a:.55}),P('box',[-1.15,.22,1.35],[.9,.44,.02],'#9aa4ae',{a:.55}),...[.7,1.6,-.7,-1.6].map(x=>P('box',[x,.24,1.35],[.04,.48,.04],'#6c7682')),
  P('cyl',[-.85,.69,.95],[.07,.05,.07],'#ff9d1a',{beacon:1}),
@@ -652,7 +652,7 @@ const phoneP=(p,r)=>[P('box',p,[.08,.012,.15],'#16191e',{n:'phone',pick:.08,phon
 function sceneBag(){const C1=[-.55,0,-.3],C2=[-.15,0,-.55],A0=[.7,0,.6],DOOR=[.72,0,-1.2],AG=[.45,0,-1.05];
  const parts=[P('box',[-.08,.15,.12],[.27,.3,.16],'#2c3a4b',{n:'bag',pick:.17}),P('box',[-.08,.11,.205],[.18,.14,.03],'#3c4f66'),P('box',[-.08,.32,.12],[.12,.04,.1],'#1d2733'),P('box',[-.08,.005,.12],[.3,.01,.2],'#00000033',{a:.25}),
   P('box',[.72,.004,-1.12],[.5,.008,.28],'#2fd06a',{n:'exit',pick:.22,e:.6,a:.7,ex:1}),P('cone',[.72,.03,-1.02],[.12,.06,.12],'#2fd06a',{e:.6,r:[-Math.PI/2,0,0],ex:1}),
-  ...[.42,1.02].map(x=>P('cyl',[x,.45,-1.32],[.05,.9,.05],'#e9e9e9',{post:1,grow:null,k:0})),...Array.from({length:6},(_,i)=>P('box',[.47+i*.1,.78,-1.32],[.1,.05,.012],i%2?'#ffffff':'#e6261f',{tp:i,k:0})),
+  ...[.42,1.02].map(x=>P('cyl',[x,.45,-1.32],[.05,.9,.05],'#e9e9e9',{post:1,grow:null,k:0})),...Array.from({length:6},(_,i)=>P('box',[.47+i*.1,.78,-1.32],[.1,.05,.012],i%2?'#ffffff':'#b3121a',{tp:i,k:0})),
   ...radioParts()];
  const c1=human({civil:1,u:'#7a5c3e',pn:'#2f4a6e'}),c2=human({civil:1,u:'#5b7a4a',pn:'#3a3a3a'});wk=human();parts.push(...c1.parts,...c2.parts,...wk.parts);
  c1.torso.n=c2.torso.n='people';c1.torso.pick=c2.torso.pick=.2;FX.c1=c1;FX.c2=c2;
@@ -713,8 +713,8 @@ function sceneRecovery(){const vic=human({civil:1,u:'#a0453a',pn:'#2f3b4e'});wk=
   endTxt:{fr:'PLS : ne réagit pas mais respire normalement → sur le côté, tête basculée, 112, et surveillez la respiration. Si elle ne respire plus normalement : RCP.',en:'Recovery position: unresponsive but breathing normally → on the side, head tilted back, 112, and watch the breathing. If breathing stops being normal: CPR.'}}}
 // ---------- mission: aggressive visitor ----------
 function sceneAggressive(){const ag=human({civil:1,u:'#8a4b3c',pn:'#3b3b3b'});wk=human();const PV=[.0,.92,-.72];
- const parts=[P('box',[0,.45,-.78],[.12,.9,.12],'#d9d9d9'),P('box',[0,.93,-.78],[.14,.06,.14],'#e6261f'),
-  ...Array.from({length:7},(_,i)=>P('box',[0,0,0],[1,1,1],i%2?'#ffffff':'#e6261f',{barm:i,n:'barrier',pick:.12})),
+ const parts=[P('box',[0,.45,-.78],[.12,.9,.12],'#d9d9d9'),P('box',[0,.93,-.78],[.14,.06,.14],'#b3121a'),
+  ...Array.from({length:7},(_,i)=>P('box',[0,0,0],[1,1,1],i%2?'#ffffff':'#b3121a',{barm:i,n:'barrier',pick:.12})),
   P('cyl',[.95,.004,0],[.38,.008,.38],'#2fd06a',{n:'zone',pick:.22,e:.5,a:.75,zone:1}),P('box',[.6,.45,-.9],[.5,.9,.5],'#6b7280'),P('box',[.6,.95,-.9],[.56,.1,.56],'#3a3f46'),...radioParts(),...ag.parts,...wk.parts];
  ag.torso.n='aggr';ag.torso.pick=.17;wk.torso.n='agent';wk.torso.pick=.17;FX.ag=ag;
  return{parts,center:[.35,.75,0],radius:1.3,rig(now,dt){const F=FX,k=1;
@@ -764,7 +764,7 @@ function scenePatrol(){wk=human();const AN={win:[-1.3,.95,.25],door:[.62,.6,-1.3
 // ---------- mission: electrical accident ----------
 function sceneElec(){const vic=human({civil:1,u:'#4f6d8f',pn:'#2b2f36'});wk=human();const MC=[-.45,.45,-.35];
  const parts=[P('box',MC,[.42,.9,.55],'#8a929c'),P('box',[-.235,.62,-.35],[.01,.26,.36],'#2b3036'),P('box',[-.234,.62,-.35],[.006,.2,.3],'#53e07a',{e:.6,scr:1}),P('cone',[-.235,.86,-.15],[.1,.09,.02],'#ffd23a',{r:[0,0,-Math.PI/2]}),
-  P('box',[-.1,.55,-.95],[.12,1.1,.12],'#cfd4da'),P('box',[-.1,.95,-.88],[.1,.14,.03],'#ffd23a'),P('cyl',[-.1,.95,-.85],[.07,.05,.07],'#e6261f',{n:'breaker',pick:.12,r:[Math.PI/2,0,0],estop:1}),
+  P('box',[-.1,.55,-.95],[.12,1.1,.12],'#cfd4da'),P('box',[-.1,.95,-.88],[.1,.14,.03],'#ffd23a'),P('cyl',[-.1,.95,-.85],[.07,.05,.07],'#b3121a',{n:'breaker',pick:.12,r:[Math.PI/2,0,0],estop:1}),
   ...phoneP([-.8,.43,-.95],[0,.3,0]),P('cyl',[.55,.11,.15],[.07,.22,.07],'#7fc4ff',{a:.75,n:'water',pick:.1,bottle:1}),P('cyl',[.55,.24,.15],[.04,.04,.04],'#1d63c9',{bottle:1}),...vic.parts,...wk.parts];
  vic.torso.n='victim';vic.torso.pick=.18;FX.vic=vic;FX.pw=0;
  return{parts,center:[.05,.5,-.2],radius:1.4,rig(now,dt){const F=FX,k=1;
